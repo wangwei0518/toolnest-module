@@ -8,7 +8,7 @@ import "./styles.css";
 
 const module: ToolNestReactFrontendModule = {
   id: "ff14-subvoyage-income",
-  version: "0.1.16",
+  version: "0.1.17",
   layout: { content: "padded" },
   install(context) {
     setModuleApiClient(context.apiClient);
