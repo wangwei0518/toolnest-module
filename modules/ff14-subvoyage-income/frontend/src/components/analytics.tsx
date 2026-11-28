@@ -10,7 +10,14 @@ import type { Dashboard, TrendPoint } from "@/types";
 import { calendar, displayMonth, gil, number, shiftDay } from "@/lib/income";
 import { Panel, SelectField } from "./presentation";
 
-const colors = ["< 20,000,000", "20,000,000 – 39,999,999", "40,000,000 – 59,999,999", "≥ 60,000,000"];
+const heatBands = [1, 250_000, 500_000, 750_000].map((min, index, bounds) => {
+  const next = bounds[index + 1];
+  return {
+    min,
+    level: index + 1,
+    label: next === undefined ? "≥ " + number.format(min) : number.format(min) + " – " + number.format(next - 1),
+  };
+}).reverse();
 const weekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
 
 export function HeatMap({ view, today, month, total, onMonth, onDay }: {
@@ -29,7 +36,7 @@ export function HeatMap({ view, today, month, total, onMonth, onDay }: {
         {dates.cells.map(date => {
           const usable = date.startsWith(month) && date <= today;
           const value = values.get(date);
-          const level = !usable ? "outside" : value === undefined ? "missing" : value === 0 ? "zero" : value >= 60e6 ? 4 : value >= 40e6 ? 3 : value >= 20e6 ? 2 : 1;
+          const level = !usable ? "outside" : value === undefined ? "missing" : (heatBands.find(band => value >= band.min)?.level ?? "zero");
           const label = date + (date > today ? " 未到日期" : !view ? " 等待首次上报" : value === undefined ? " 未上报" : " " + gil(value));
           return <Button variant="ghost" size="sm" key={date} type="button" data-heat={level} className="subv-day"
             disabled={!view || !usable} aria-current={date === today ? "date" : undefined} aria-label={label} title={label}
@@ -39,7 +46,7 @@ export function HeatMap({ view, today, month, total, onMonth, onDay }: {
       <dl className="subv-heat-legend">
         <dt>当月总收入</dt><dd className="subv-gold subv-month-total">{total === null ? "—" : gil(total)}</dd>
         <dt>已上报日均</dt><dd>{total !== null && received ? gil(Math.round(total / received)) : "—"}</dd>
-        <div className="subv-colors">{[...colors].reverse().map((label, index) => <div key={label}><i data-heat={4 - index} />{label}</div>)}</div>
+        <div className="subv-colors">{heatBands.map(({ level, label }) => <div key={level}><i data-heat={level}/>{label}</div>)}</div>
       </dl>
     </div>
   </Panel>;
@@ -118,9 +125,17 @@ export function Trend({ view, today, month, range, onRange, onDay, custom, resul
             {days.map(({ date }, index) => index % skip === 0 && <line className="subv-gridline" key={date} x1={x(index)} x2={x(index)} y1="0" y2="100" vectorEffect="non-scaling-stroke"/>)}
             {groups.map((points, index) => {
               const first = points[0], last = points.at(-1);
-              if (!first || !last || points.length < 2) return null;
+              if (!first || !last) return null;
+              const previous = groups[index - 1]?.at(-1);
               const list = points.map(p => p.x + "," + p.y).join(" ");
-              return <Fragment key={index}><polygon fill="url(#subv-fill)" points={first.x + ",100 " + list + " " + last.x + ",100"}/><polyline className="subv-plot-line" points={list} vectorEffect="non-scaling-stroke"/></Fragment>;
+              return <Fragment key={index}>
+                {points.length > 1 && <>
+                  <polygon fill="url(#subv-fill)" points={first.x + ",100 " + list + " " + last.x + ",100"}/>
+                  <polyline className="subv-plot-line" points={list} vectorEffect="non-scaling-stroke"/>
+                </>}
+                {previous && <line className="subv-plot-line" x1={previous.x} y1={previous.y} x2={first.x} y2={first.y}
+                  strokeDasharray="4 4" vectorEffect="non-scaling-stroke"/>}
+              </Fragment>;
             })}
           </svg>
           {!data.length && <div className="subv-chart-empty"><p>{view ? "所选日期范围暂无上报" : "收到收益上报后显示趋势"}</p></div>}
@@ -131,6 +146,7 @@ export function Trend({ view, today, month, range, onRange, onDay, custom, resul
         </div>
         <div className="subv-axis-x" aria-hidden="true">{days.map((point, index) => (index === days.length - 1 || index % skip === 0 && index < days.length - skip)
           && <span key={point.date} style={{ left: x(index) + "%" }}>{point.date.slice(5)}</span>)}</div>
+        {groups.length > 1 && <p className="subv-muted subv-small subv:mt-2">虚线跨过缺报日</p>}
       </div>
     </div>}
   </Panel>;
