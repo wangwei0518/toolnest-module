@@ -130,8 +130,8 @@ export function FleetRows({ view, now }: { view: Dashboard | undefined; now: num
         <CardContent><dl>
           <div><dt>预计返航</dt><dd>{info.time}</dd></div>
           <div><dt>剩余时间</dt><dd className="subv-countdown">{info.remaining}</dd></div>
-          <div><dt>配装</dt><dd title="船体·船尾·船首·舰桥">{parts.loadout}</dd></div>
-          <div><dt>耐久度</dt><dd title="船体·船尾·船首·舰桥">{parts.condition}</dd></div>
+          <div><dt>配装</dt><dd title="船体 · 船尾 · 船首 · 舰桥">{parts.loadout}</dd></div>
+          <div><dt>耐久度</dt><dd title="船体 · 船尾 · 船首 · 舰桥">{parts.condition}</dd></div>
         </dl></CardContent>
       </Card>;
     })}</div> : <p className="subv-empty">暂无已登记的潜水艇。</p>}

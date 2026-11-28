@@ -78,9 +78,9 @@ export function vesselPartSummary(parts: Vessel["parts"]) {
   if (!parts?.length) return { loadout: "—", condition: "—" };
   const ordered = vesselPositions.map(position => parts.find(part => part.position === position));
   return {
-    loadout: ordered.map(part => part ? vesselPartCode(part.itemId) : "—").join("·"),
+    loadout: ordered.map(part => part ? vesselPartCode(part.itemId) : "—").join(" · "),
     condition: ordered.map(part => part?.condition == null ? "—" :
-      Math.floor(part.condition * 100 / fullPartCondition) + "%").join("·"),
+      Math.floor(part.condition * 100 / fullPartCondition) + "%").join(" · "),
   };
 }
 export function downloadReports(rows: readonly Report[], id: string, month: string) {
