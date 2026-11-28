@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/compone
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Dashboard, TrendPoint } from "@/types";
 import { calendar, displayMonth, gil, number, shiftDay } from "@/lib/income";
-import { Panel, SelectField } from "./presentation";
+import { GilAmount, Panel, SelectField } from "./presentation";
 
 const heatBands = [1, 250_000, 500_000, 750_000].map((min, index, bounds) => {
   const next = bounds[index + 1];
@@ -44,7 +44,7 @@ export function HeatMap({ view, today, month, total, onMonth, onDay }: {
         })}
       </div>
       <dl className="subv-heat-legend">
-        <dt>当月总收入</dt><dd className="subv-gold subv-month-total">{total === null ? "—" : gil(total)}</dd>
+        <dt>当月总收入</dt><dd className="subv-gold subv-month-total"><GilAmount value={total}/></dd>
         <dt>已上报日均</dt><dd>{total !== null && received ? gil(Math.round(total / received)) : "—"}</dd>
         <div className="subv-colors">{heatBands.map(({ level, label }) => <div key={level}><i data-heat={level}/>{label}</div>)}</div>
       </dl>

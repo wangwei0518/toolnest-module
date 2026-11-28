@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { RiArchiveStackLine, RiArrowRightLine, RiBarChartLine, RiCalendarLine, RiCoinsLine, RiCompass3Line, RiShipLine } from "@remixicon/react";
+import gilIcon from "@/assets/ffxiv-gil.png";
 import meteorIcon from "@/assets/ffxiv-meteor.png";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +35,14 @@ export function StatusTag({ tone = "neutral", children }: {
   tone?: "neutral" | "warning" | "accent" | "success"; children: ReactNode;
 }) {
   return <Badge variant="outline" className="subv-status" data-tone={tone}>{children}</Badge>;
+}
+
+export function GilAmount({ value, format = gil }: { value: number | null; format?: (value: number) => string }) {
+  if (value === null) return "—";
+  return <span className="subv-gil-amount">
+    <img src={gilIcon} alt="" width={72} height={72}/>
+    <span>{format(value)}</span>
+  </span>;
 }
 
 export function CurrentIncomeCard({ income, today, yesterday, onOpen, configured }: {
@@ -90,10 +99,10 @@ export function SummaryCard({ count, total, peak, next }: {
   return <Card className="subv-panel subv-summary" aria-label="统计摘要"><CardContent className="subv-panel-content"><dl>
     <div><dt><RiCalendarLine aria-hidden/>已上报天数</dt><dd><strong>{count ?? "—"}</strong>{count !== null && " 天"}</dd></div>
     <div><dt><RiCoinsLine aria-hidden/>累计收益</dt><dd title={total === null ? undefined : gil(total)}>
-      <strong>{total === null ? "—" : compactGil(total)}</strong>
+      <strong><GilAmount value={total} format={compactGil}/></strong>
     </dd></div>
     <div><dt><RiBarChartLine aria-hidden/>单日最高收益</dt><dd title={peak ? peak.date + " · " + gil(peak.totalGil) : undefined}>
-      <strong>{peak ? compactGil(peak.totalGil) : "—"}</strong>
+      <strong><GilAmount value={peak?.totalGil ?? null} format={compactGil}/></strong>
     </dd></div>
     <div><dt><RiCompass3Line aria-hidden/>下一艘返航</dt><dd className="subv-gold">{next?.nextCompletionTimestamp != null ?
       next.name + " · " + displayTime(next.nextCompletionTimestamp * 1000) : "—"}</dd></div>
@@ -158,6 +167,6 @@ export function LootTable({ rows, total, onPrice, limit }: {
       </TableRow>;
     })}</TableBody>
     <TableFooter><TableRow><TableCell>合计</TableCell><TableCell>{rows.length ? number.format(rows.reduce((sum, row) => sum + row.quantity, 0)) : "—"}</TableCell>
-      <TableCell>—</TableCell><TableCell>{total === null ? "—" : number.format(total)}</TableCell><TableCell>{total !== null && total > 0 ? "100%" : "—"}</TableCell></TableRow></TableFooter>
+      <TableCell>—</TableCell><TableCell><GilAmount value={total} format={number.format}/></TableCell><TableCell>{total !== null && total > 0 ? "100%" : "—"}</TableCell></TableRow></TableFooter>
   </Table></TableContainer>;
 }

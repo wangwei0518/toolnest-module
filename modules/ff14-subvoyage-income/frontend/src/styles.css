@@ -168,6 +168,11 @@
 .tn-ff14-subvoyage-income .subv-summary dt svg { color: var(--muted-foreground); width: 1rem; height: 1rem; }
 .tn-ff14-subvoyage-income .subv-summary dd { text-align: right; overflow-wrap: anywhere; }
 .tn-ff14-subvoyage-income .subv-summary dd strong { font-size: 1rem; color: var(--subv-gold); }
+.tn-ff14-subvoyage-income .subv-gil-amount {
+  display: inline-flex; align-items: center; gap: var(--subv-spacing); max-inline-size: 100%; vertical-align: middle;
+}
+.tn-ff14-subvoyage-income .subv-gil-amount img { inline-size: 1.15em; block-size: 1.15em; flex: none; }
+.tn-ff14-subvoyage-income .subv-gil-amount > span { min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; }
 .tn-ff14-subvoyage-income .subv-gold { color: var(--subv-gold); }
 .tn-ff14-subvoyage-income .subv-muted { color: var(--muted-foreground); }
 .tn-ff14-subvoyage-income .subv-small { font-size: .73rem; }
