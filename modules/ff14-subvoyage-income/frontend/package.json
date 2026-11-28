@@ -1,6 +1,6 @@
 {
   "name": "@toolnest/ff14-subvoyage-income-react-frontend",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "private": true,
   "type": "module",
   "scripts": {
