@@ -58,6 +58,31 @@ export function schedule(vessel: Vessel, now: number) {
   const nearReturn = minutes <= 2 * 60;
   return { status: nearReturn ? "临近返航" : "航行中", time, remaining, tone: nearReturn ? "accent" as const : "success" as const };
 }
+
+const vesselPositions = ["hull", "stern", "bow", "bridge"] as const;
+// Shark, Unkiu, Whale, Coelacanth and Syldra, each with four consecutive item IDs.
+const standardPartStarts = [21792, 21796, 22526, 23903, 24344];
+const firstModifiedPart = 24348;
+const fullPartCondition = 30000;
+
+function vesselPartCode(itemId: number) {
+  const standardIndex = standardPartStarts.findIndex(start => itemId >= start && itemId < start + 4);
+  if (standardIndex >= 0) return String(standardIndex + 1);
+  if (itemId >= firstModifiedPart && itemId < firstModifiedPart + 20) {
+    return (Math.floor((itemId - firstModifiedPart) / 4) + 1) + "改";
+  }
+  return "—";
+}
+
+export function vesselPartSummary(parts: Vessel["parts"]) {
+  if (!parts?.length) return { loadout: "—", condition: "—" };
+  const ordered = vesselPositions.map(position => parts.find(part => part.position === position));
+  return {
+    loadout: ordered.map(part => part ? vesselPartCode(part.itemId) : "—").join("·"),
+    condition: ordered.map(part => part?.condition == null ? "—" :
+      Math.floor(part.condition * 100 / fullPartCondition) + "%").join("·"),
+  };
+}
 export function downloadReports(rows: readonly Report[], id: string, month: string) {
   const entries: unknown[][] = [["日期", "生成时间（北京时间）", "触发来源", "部队 ID", "道具 ID", "道具名", "数量", "NPC 单价 (Gil)", "道具小计 (Gil)", "当日已估价总额 (Gil)"]];
   for (const report of rows) {

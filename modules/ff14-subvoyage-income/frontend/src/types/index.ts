@@ -17,10 +17,18 @@ export interface Item {
   npcUnitPriceGil: number | null;
   subtotalGil: number | null;
 }
+export interface VesselPart {
+  position: "hull" | "stern" | "bow" | "bridge";
+  itemId: number;
+  name: string;
+  condition: number | null;
+  repairMaterials: number;
+}
 export interface Vessel {
   slot: number;
   name: string;
   nextCompletionTimestamp: number | null;
+  parts?: VesselPart[] | null;
 }
 export interface Report extends CompanyProfile {
   companyId: string;

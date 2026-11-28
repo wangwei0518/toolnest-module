@@ -29,9 +29,17 @@ type item struct {
 	Subtotal *int64 `json:"subtotalGil"`
 }
 type vessel struct {
-	Slot int    `json:"slot"`
-	Name string `json:"name"`
-	Next *int64 `json:"nextCompletionTimestamp"`
+	Slot  int          `json:"slot"`
+	Name  string       `json:"name"`
+	Next  *int64       `json:"nextCompletionTimestamp"`
+	Parts []vesselPart `json:"parts,omitempty"`
+}
+type vesselPart struct {
+	Position        string  `json:"position"`
+	ID              uint32  `json:"itemId"`
+	Name            string  `json:"name"`
+	Condition       *uint16 `json:"condition"`
+	RepairMaterials uint16  `json:"repairMaterials"`
 }
 type snapshot struct {
 	Version   int    `json:"schemaVersion"`
@@ -143,6 +151,18 @@ func (s *snapshot) normalize(now time.Time) error {
 			return errors.New("潜水艇槽位、名称或时间无效")
 		}
 		slots[v.Slot] = true
+		positions := map[string]bool{}
+		for _, part := range v.Parts {
+			switch part.Position {
+			case "hull", "stern", "bow", "bridge":
+			default:
+				return errors.New("潜水艇配件位置无效")
+			}
+			if positions[part.Position] || part.ID == 0 || !validLabel(part.Name, 128) {
+				return errors.New("潜水艇配件重复或资料无效")
+			}
+			positions[part.Position] = true
+		}
 	}
 	sort.Slice(s.Items, func(i, j int) bool { return s.Items[i].ID < s.Items[j].ID })
 	sort.Slice(s.Vessels, func(i, j int) bool { return s.Vessels[i].Slot < s.Vessels[j].Slot })

@@ -239,6 +239,14 @@
 .tn-ff14-subvoyage-income .subv-vessel dd { text-align: right; overflow-wrap: anywhere; }
 .tn-ff14-subvoyage-income .subv-countdown { color: var(--subv-blue); font-weight: 650; }
 .tn-ff14-subvoyage-income .subv-fleet-source { margin-top: var(--subv-s2); }
+@container subv-shell (width > 906px) {
+  .tn-ff14-subvoyage-income .subv-bottom #subv-loot { flex: 1; }
+  .tn-ff14-subvoyage-income .subv-bottom > #subv-fleet > .subv-panel-content { display: flex; flex: 1; flex-direction: column; }
+  .tn-ff14-subvoyage-income .subv-bottom #subv-fleet .subv-vessels { flex: 1; grid-auto-rows: 1fr; }
+  .tn-ff14-subvoyage-income .subv-bottom #subv-fleet .subv-vessel > [data-slot="card-content"] { display: flex; flex: 1; }
+  .tn-ff14-subvoyage-income .subv-bottom #subv-fleet .subv-vessel dl { display: grid; flex: 1; align-content: space-evenly; }
+  .tn-ff14-subvoyage-income .subv-bottom #subv-fleet .subv-panel-content > .subv-empty { margin-block: auto; }
+}
 .tn-ff14-subvoyage-income .subv-table-container { min-width: 0; overflow-x: auto; }
 .tn-ff14-subvoyage-income .subv-loot-table { min-width: 34rem; font-size: .76rem; table-layout: fixed; }
 .tn-ff14-subvoyage-income .subv-loot-table col { width: 18%; }

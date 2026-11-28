@@ -251,7 +251,7 @@ export function ModuleApp() {
     <Trend view={view} today={today} month={activeMonth} range={range} custom={custom} result={customTrend} onCustom={setCustom} onRange={value => { setRange(value); setCustom(null); }} onDay={openDay}/>
   </div>;
   const fleet = <FleetPanel view={view} now={now} onOpen={tab === "overview" ? () => setTab("fleet") : undefined}/>;
-  const itemsPreview = tab === "overview" ? { limit: 5 } : {};
+  const itemsPreview = tab === "overview" ? { limit: 7 } : {};
   const items = <ItemsPanel scope={itemsScope} onScope={setItemsScope} hasItems={(itemsScope === "current" ? currentRows : rows).length > 0}
     onOpen={tab === "overview" ? () => setTab("items") : undefined} current={<>
       {currentDate && <p className="subv:mb-2 subv-muted subv-small"><time dateTime={currentDate}>收益日 {currentDate}</time></p>}

@@ -58,10 +58,15 @@ func TestSnapshotsThroughRoutes(t *testing.T) {
 	next := now.Add(time.Hour).Unix()
 	price, subtotal := int64(2000), int64(6000)
 	members := 42
+	hullCondition, broken := uint16(12000), uint16(0)
 	s := snapshot{Version: 1, Event: "subvoyage.income.summary", CompanyID: id, Date: "2026-11-27", GeneratedAt: time.Date(2026, 11, 27, 1, 0, 0, 0, beijing),
 		profile: profile{TotalMembers: &members},
 		Trigger: "manual", Total: 6000, Items: []item{{ID: 5060, Name: "玄钢锭", Quantity: 3, Price: &price, Subtotal: &subtotal}, {ID: 100, Name: "待估价", Quantity: 1}},
-		Vessels: []vessel{{Slot: 1, Name: "苍蓝号", Next: &next}}}
+		Vessels: []vessel{{Slot: 1, Name: "苍蓝号", Next: &next, Parts: []vesselPart{
+			{Position: "hull", ID: 22528, Name: "须鲸级船体", Condition: &hullCondition, RepairMaterials: 3},
+			{Position: "stern", ID: 21795, Name: "鲨鱼级船尾", Condition: &broken, RepairMaterials: 1},
+			{Position: "bow", ID: 21796, Name: "甲鲎级船首", RepairMaterials: 2},
+		}}}}
 	call("POST", "/public/reports", s, false, "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG", http.StatusUnauthorized)
 	malformed := s
 	malformed.Total++
@@ -97,6 +102,12 @@ func TestSnapshotsThroughRoutes(t *testing.T) {
 	}
 	if view.TodayReport == nil || view.TodayReport.Total != 0 || view.Fleet == nil || len(view.Fleet.Vessels) != 1 || view.Company.ID != id {
 		t.Fatalf("unexpected view: %+v", view)
+	}
+	parts := view.Fleet.Vessels[0].Parts
+	if len(parts) != 3 || parts[0].ID != 22528 || parts[0].Position != "hull" || parts[0].RepairMaterials != 3 ||
+		parts[0].Condition == nil || *parts[0].Condition != hullCondition ||
+		parts[1].Condition == nil || *parts[1].Condition != broken || parts[2].Condition != nil {
+		t.Fatalf("fleet snapshot must preserve part data and distinguish broken from unreadable: %+v", parts)
 	}
 	if view.Company.TotalMembers == nil || *view.Company.TotalMembers != members {
 		t.Fatalf("dashboard must retain the latest known member count: %+v", view.Company)

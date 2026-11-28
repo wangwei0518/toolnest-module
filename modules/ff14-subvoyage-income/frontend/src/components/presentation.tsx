@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { iconUrl } from "@/api/subvoyage";
-import { compactGil, companyName, displayTime, gil, number, percent, schedule, triggerName, type Loot } from "@/lib/income";
+import { compactGil, companyName, displayTime, gil, number, percent, schedule, triggerName, vesselPartSummary, type Loot } from "@/lib/income";
 import type { Company, Dashboard, IncomeSummary, TrendPoint, Vessel } from "@/types";
 
 type Icon = typeof RiCalendarLine;
@@ -123,10 +123,16 @@ export function FleetRows({ view, now }: { view: Dashboard | undefined; now: num
   return <>
     {view.fleet.submersibles.length ? <div className="subv-vessels">{view.fleet.submersibles.map(vessel => {
       const info = schedule(vessel, now);
+      const parts = vesselPartSummary(vessel.parts);
       return <Card className="subv-vessel" key={vessel.slot}>
         <CardHeader className="subv-vessel-header"><CardTitle><h3 title={vessel.name}>{vessel.name || "槽位 " + vessel.slot}</h3></CardTitle>
           <StatusTag tone={info.tone}>{info.status}</StatusTag></CardHeader>
-        <CardContent><dl><div><dt>预计返航</dt><dd>{info.time}</dd></div><div><dt>剩余时间</dt><dd className="subv-countdown">{info.remaining}</dd></div></dl></CardContent>
+        <CardContent><dl>
+          <div><dt>预计返航</dt><dd>{info.time}</dd></div>
+          <div><dt>剩余时间</dt><dd className="subv-countdown">{info.remaining}</dd></div>
+          <div><dt>配装</dt><dd title="船体·船尾·船首·舰桥">{parts.loadout}</dd></div>
+          <div><dt>耐久度</dt><dd title="船体·船尾·船首·舰桥">{parts.condition}</dd></div>
+        </dl></CardContent>
       </Card>;
     })}</div> : <p className="subv-empty">暂无已登记的潜水艇。</p>}
     <p className="subv-muted subv-small subv-fleet-source">{inherited ? "沿用历史快照 · " : "潜水艇快照 · "}{displayTime(view.fleet.generatedAt)}</p>
