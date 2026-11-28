@@ -37,32 +37,32 @@
     {
       "id": "ff14-subvoyage-income",
       "name": "潜航控制台",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "description": "最终幻想14部队潜水艇收益、返航与道具分析",
       "author": "ToolNest",
       "icon": "box",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-91-1-2e0b604 发布。",
+      "release_notes": "由 module-release-92-1-fdc5015 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-28T14:19:14.005Z",
+      "published_at": "2026-11-28T15:49:48.529Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-91-1-2e0b604/ff14-subvoyage-income-0.1.15-linux-amd64.tnmod",
-          "sha256": "6420d1ca6cbbd26c48faf1d697c9cb9a656b2f4e33869add9919d779684c100a",
-          "size_bytes": 5214360
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-92-1-fdc5015/ff14-subvoyage-income-0.1.16-linux-amd64.tnmod",
+          "sha256": "85f0b749c4353b1c24b532d70bd656b61a01da48d023b8ee70c57b0837b67194",
+          "size_bytes": 5222932
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-91-1-2e0b604/ff14-subvoyage-income-0.1.15-linux-arm64.tnmod",
-          "sha256": "c6a23643960b61f720a8a0860605cb1c95d8ca6be8cd2a3400f4880437eb44ec",
-          "size_bytes": 4799864
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-92-1-fdc5015/ff14-subvoyage-income-0.1.16-linux-arm64.tnmod",
+          "sha256": "0df8326ff4eea65c815139c71f6831d027107c2f7dc5b8722bf2fb99d8f39d25",
+          "size_bytes": 4808436
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-91-1-2e0b604/ff14-subvoyage-income-0.1.15-windows-amd64.tnmod",
-          "sha256": "8401be6de152cee578244c7d6c032c43acaf3c64dc1d26844bcf1a33c3f6c5c7",
-          "size_bytes": 5238878
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-92-1-fdc5015/ff14-subvoyage-income-0.1.16-windows-amd64.tnmod",
+          "sha256": "c99d98fb7ea305c16d417d3537cf1e2b437918654c7d6fcf548a1cae4f9ebdc3",
+          "size_bytes": 5247456
         }
       }
     },
