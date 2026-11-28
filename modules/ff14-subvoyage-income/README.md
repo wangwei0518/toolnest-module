@@ -37,3 +37,5 @@ ToolNest FF14 部队潜水艇模块。查看最近一日的打捞收入、部队
 | GET /items/{id}/icon | 代理道具 PNG |
 
 模块由 React Module SDK 安装，通过宿主 Gateway 访问独立的原生 Go 进程。
+
+部队概况所用陨石图标来自 [FINAL FANTASY XIV 官方 Lodestone](https://na.finalfantasyxiv.com/lodestone/)。© SQUARE ENIX。[素材使用条款](https://support.na.square-enix.com/rule.php?id=5382&la=1&tag=authc)

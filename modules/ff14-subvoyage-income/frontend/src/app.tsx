@@ -14,12 +14,12 @@ import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TabsContent } from "@/components/ui/tabs";
-import { aggregate, calendar, chinaToday, companyName, displayMonth, displayTime, downloadReports, gil, number,
+import { aggregate, chinaToday, compactGil, companyName, displayMonth, displayTime, downloadReports, gil, number,
   triggerName, type Loot } from "@/lib/income";
 import type { Credential, Report } from "@/types";
 
 type Result<T> = { key: string; data?: T; error?: string };
-function useLoad<T>(key: string, refresh: number, load: () => Promise<T>, message: string) {
+function useLoad<T>(key: string, refresh: number, load: () => Promise<T>, message: string, keepPrevious = false) {
   const [result, setResult] = useState<Result<T>>();
   useEffect(() => {
     if (!key) return;
@@ -30,7 +30,7 @@ function useLoad<T>(key: string, refresh: number, load: () => Promise<T>, messag
     // The key and refresh revision identify the request; callback identity follows render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, refresh]);
-  return key && result?.key === key ? result : undefined;
+  return key && (keepPrevious || result?.key === key) ? result : undefined;
 }
 function useClock() {
   const [now, setNow] = useState(Date.now);
@@ -206,7 +206,9 @@ export function ModuleApp() {
   const companies = useLoad("companies", revision, api.companies, "部队列表加载失败。");
   const companyId = selected || companies?.data?.[0]?.companyId || "";
   const needsCompany = companies?.data?.length === 0 && !companyId;
-  const data = useLoad(companyId && companyId + ":" + month, revision, () => api.dashboard(companyId, month), "看板数据加载失败。");
+  const dashboardKey = companyId && companyId + ":" + month;
+  const lastDashboard = useLoad(dashboardKey, revision, () => api.dashboard(companyId, month), "看板数据加载失败。", true);
+  const data = lastDashboard?.key === dashboardKey ? lastDashboard : undefined;
   const view = data?.data;
   const customTrend = useLoad(custom && companyId ? companyId + ":" + custom.from + ":" + custom.to : "", revision,
     () => api.trend(companyId, custom!.from, custom!.to), "自定义日期趋势加载失败。");
@@ -223,12 +225,13 @@ export function ModuleApp() {
   const currentRows = currentReport ? aggregate([currentReport]) : [];
   const received = view?.reports.length ?? null;
   const monthlyTotal = view?.reports.length ? view.reports.reduce((sum, row) => sum + row.totalGil, 0) : null;
+  const peakReport = view?.reports.reduce<Report | null>((peak, report) =>
+    peak === null || report.totalGil >= peak.totalGil ? report : peak, null) ?? null;
   const rows = aggregate(view?.reports ?? []);
-  const pending = received ? rows.reduce((sum, row) => sum + row.pending, 0) : null;
-  const missing = view?.latest && received !== null ? Math.max(0, (activeMonth === today.slice(0, 7) ? Number(today.slice(8)) : calendar(activeMonth).days) - received) : null;
   const next = view?.fleet?.submersibles.filter(vessel => (vessel.nextCompletionTimestamp ?? 0) * 1000 > now)
     .sort((a, b) => (a.nextCompletionTimestamp ?? 0) - (b.nextCompletionTimestamp ?? 0))[0];
-  const months = [...new Set([today.slice(0, 7), activeMonth, ...(view?.months ?? [])])].sort().reverse();
+  const knownMonths = lastDashboard?.data?.company.companyId === companyId ? lastDashboard.data.months : [];
+  const months = [...new Set([today.slice(0, 7), activeMonth, ...knownMonths])].sort().reverse();
   const yesterday = view?.yesterdayTotalGil ?? undefined;
 
   useEffect(() => {
@@ -277,8 +280,12 @@ export function ModuleApp() {
         <div className="subv-toolbar-end">
           {view && <div className="subv-filter-tags">
             <StatusTag><RiCheckLine/>已上报 {received} 天</StatusTag>
-            {missing !== null && <StatusTag tone={missing ? "warning" : "neutral"}>缺报 {missing} 天</StatusTag>}
-            {pending !== null && <StatusTag>待估价 {number.format(pending)} 件</StatusTag>}
+            <StatusTag><span title={monthlyTotal === null ? undefined : gil(monthlyTotal)}>
+              累计收益 {monthlyTotal === null ? "—" : compactGil(monthlyTotal)}
+            </span></StatusTag>
+            <StatusTag><span title={peakReport ? peakReport.date + " · " + gil(peakReport.totalGil) : undefined}>
+              单日最高收益 {peakReport ? compactGil(peakReport.totalGil) : "—"}
+            </span></StatusTag>
           </div>}
           <div className="subv-actions">
             <Button variant="outline" size="sm" disabled={!view?.reports.length} onClick={exportData}>
@@ -297,7 +304,7 @@ export function ModuleApp() {
                 <CurrentIncomeCard income={currentIncome ?? null} today={today}
                   yesterday={yesterday} configured={!needsCompany} onOpen={openDay}/>
                 <CompanyCard company={company} onSettings={() => setTab("settings")}/>
-                <SummaryCard count={received} missing={missing} pending={pending} next={next}/>
+                <SummaryCard count={received} total={monthlyTotal} peak={peakReport} next={next}/>
               </div>
               {analysis}
               <div className="subv-bottom">{fleet}{items}</div>

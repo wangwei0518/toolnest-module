@@ -3,6 +3,8 @@ import type { Company, Report, Vessel } from "@/types";
 export const number = new Intl.NumberFormat("zh-CN");
 export const percent = new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 1 });
 export const gil = (value: number) => number.format(value) + " Gil";
+const compactNumber = new Intl.NumberFormat("zh-CN", { notation: "compact", maximumFractionDigits: 2 });
+export const compactGil = (value: number) => value < 10_000 ? gil(value) : compactNumber.format(value) + " Gil";
 export const shiftDay = (date: string, offset: number) => new Date(Date.parse(date) + offset * 86400000).toISOString().slice(0, 10);
 const chinaTime = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", dateStyle: "short", timeStyle: "short" });
 export const displayTime = (value: string | number) => chinaTime.format(new Date(value));
@@ -26,19 +28,17 @@ export interface Loot {
   quantity: number;
   subtotal: number | null;
   prices: Map<number | null, number>;
-  pending: number;
 }
 export function aggregate(rows: readonly Report[]) {
   const all = new Map<number, Loot>();
   for (const report of rows) {
     for (const item of report.items) {
       const row: Loot = all.get(item.itemId) ?? {
-        itemId: item.itemId, name: item.name, quantity: 0, subtotal: null, prices: new Map(), pending: 0,
+        itemId: item.itemId, name: item.name, quantity: 0, subtotal: null, prices: new Map(),
       };
       row.name = item.name;
       row.quantity += item.quantity;
-      if (item.subtotalGil === null) row.pending += item.quantity;
-      else row.subtotal = (row.subtotal ?? 0) + item.subtotalGil;
+      if (item.subtotalGil !== null) row.subtotal = (row.subtotal ?? 0) + item.subtotalGil;
       row.prices.set(item.npcUnitPriceGil, (row.prices.get(item.npcUnitPriceGil) ?? 0) + item.quantity);
       all.set(row.itemId, row);
     }
@@ -55,7 +55,8 @@ export function schedule(vessel: Vessel, now: number) {
   const days = Math.floor(hours / 24);
   const remaining = days ? "约 " + days + " 天 " + hours % 24 + " 小时"
     : hours ? "约 " + hours + " 小时 " + minutes % 60 + " 分" : minutes + " 分钟";
-  return { status: hours < 30 ? "临近返航" : "航行中", time, remaining, tone: hours < 30 ? "accent" as const : "success" as const };
+  const nearReturn = minutes <= 2 * 60;
+  return { status: nearReturn ? "临近返航" : "航行中", time, remaining, tone: nearReturn ? "accent" as const : "success" as const };
 }
 export function downloadReports(rows: readonly Report[], id: string, month: string) {
   const entries: unknown[][] = [["日期", "生成时间（北京时间）", "触发来源", "部队 ID", "道具 ID", "道具名", "数量", "NPC 单价 (Gil)", "道具小计 (Gil)", "当日已估价总额 (Gil)"]];

@@ -1,15 +1,16 @@
-import { useState, type ReactNode } from "react";
-import { RiAnchorLine, RiArchiveStackLine, RiArrowRightLine, RiCalendarLine, RiCompass3Line, RiErrorWarningLine, RiShipLine, RiStackLine } from "@remixicon/react";
+import { useId, useState, type ReactNode } from "react";
+import { RiArchiveStackLine, RiArrowRightLine, RiBarChartLine, RiCalendarLine, RiCoinsLine, RiCompass3Line, RiShipLine } from "@remixicon/react";
+import meteorIcon from "@/assets/ffxiv-meteor.png";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { iconUrl } from "@/api/subvoyage";
-import { companyName, displayTime, gil, number, percent, schedule, triggerName, type Loot } from "@/lib/income";
-import type { Company, Dashboard, IncomeSummary, Vessel } from "@/types";
+import { compactGil, companyName, displayTime, gil, number, percent, schedule, triggerName, type Loot } from "@/lib/income";
+import type { Company, Dashboard, IncomeSummary, TrendPoint, Vessel } from "@/types";
 
-type Icon = typeof RiAnchorLine;
+type Icon = typeof RiCalendarLine;
 export function Panel({ title, id, icon: Mark, action, children, className = "" }: {
   title: string; id?: string; icon?: Icon; action?: ReactNode; children: ReactNode; className?: string;
 }) {
@@ -55,10 +56,19 @@ export function CurrentIncomeCard({ income, today, yesterday, onOpen, configured
   </Card>;
 }
 export function CompanyCard({ company, onSettings }: { company: Company | undefined; onSettings: () => void }) {
+  const meteorFilterId = useId();
   const name = company ? companyName(company) : "尚未收到部队上报";
   return <Card className="subv-panel" aria-label="部队概况">
     <CardContent className="subv-panel-content subv-company-body"><div className="subv-company-profile">
-    <RiAnchorLine aria-hidden className="subv-company-icon"/>
+    <svg width={0} height={0} aria-hidden className="subv:absolute">
+      <defs>
+        <filter id={meteorFilterId} colorInterpolationFilters="sRGB">
+          {/* Derive alpha from the source icon's red–green contrast so gray pixels are transparent. */}
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.95 -1.95 0 0 0"/>
+        </filter>
+      </defs>
+    </svg>
+    <img src={meteorIcon} alt="最终幻想 XIV" width={144} height={144} className="subv-company-icon" style={{ filter: `url("#${meteorFilterId}")` }}/>
     <div>
       <h2 title={name}>{name}</h2>
       <dl className="subv-profile-list">
@@ -68,17 +78,24 @@ export function CompanyCard({ company, onSettings }: { company: Company | undefi
         <div><dt>会长</dt><dd>{company?.companyLeaderName ?? "—"}</dd></div>
         <div><dt>部队 ID</dt><dd>{company?.companyId ?? "—"}</dd></div>
       </dl>
+      <p className="subv:mt-2 subv-muted subv-small">© SQUARE ENIX</p>
     </div>
     </div>
     {!company && <Button size="sm" className="subv-company-settings" onClick={onSettings}>配置上报</Button>}
     </CardContent>
   </Card>;
 }
-export function SummaryCard({ count, missing, pending, next }: { count: number | null; missing: number | null; pending: number | null; next: Vessel | undefined }) {
+export function SummaryCard({ count, total, peak, next }: {
+  count: number | null; total: number | null; peak: TrendPoint | null; next: Vessel | undefined;
+}) {
   return <Card className="subv-panel subv-summary" aria-label="统计摘要"><CardContent className="subv-panel-content"><dl>
     <div><dt><RiCalendarLine aria-hidden/>已上报天数</dt><dd><strong>{count ?? "—"}</strong>{count !== null && " 天"}</dd></div>
-    <div><dt><RiErrorWarningLine aria-hidden/>缺报天数</dt><dd><strong>{missing ?? "—"}</strong>{missing !== null && " 天"}</dd></div>
-    <div><dt><RiStackLine aria-hidden/>待估价数量</dt><dd><strong>{pending === null ? "—" : number.format(pending)}</strong>{pending !== null && " 件"}</dd></div>
+    <div><dt><RiCoinsLine aria-hidden/>累计收益</dt><dd title={total === null ? undefined : gil(total)}>
+      <strong>{total === null ? "—" : compactGil(total)}</strong>
+    </dd></div>
+    <div><dt><RiBarChartLine aria-hidden/>单日最高收益</dt><dd title={peak ? peak.date + " · " + gil(peak.totalGil) : undefined}>
+      <strong>{peak ? compactGil(peak.totalGil) : "—"}</strong>
+    </dd></div>
     <div><dt><RiCompass3Line aria-hidden/>下一艘返航</dt><dd className="subv-gold">{next?.nextCompletionTimestamp != null ?
       next.name + " · " + displayTime(next.nextCompletionTimestamp * 1000) : "—"}</dd></div>
   </dl></CardContent></Card>;

@@ -136,7 +136,7 @@
 .tn-ff14-subvoyage-income .subv-company-profile { display: flex; align-items: center; gap: var(--subv-s3); }
 .tn-ff14-subvoyage-income .subv-company-profile > div { min-width: 0; }
 .tn-ff14-subvoyage-income .subv-company-settings { padding-inline: var(--subv-s3); border-radius: var(--radius); }
-.tn-ff14-subvoyage-income .subv-company-icon { width: 2.6rem; height: 2.6rem; flex: none; color: var(--subv-gold); }
+.tn-ff14-subvoyage-income .subv-company-icon { width: 2.6rem; height: 2.6rem; flex: none; }
 .tn-ff14-subvoyage-income .subv-company-profile h2 { font-size: 1.04rem; font-weight: 670; margin-bottom: var(--subv-s2); overflow-wrap: anywhere; }
 .tn-ff14-subvoyage-income .subv-profile-list > div { display: grid; grid-template-columns: 4.55rem minmax(0,1fr); gap: var(--subv-s2); }
 .tn-ff14-subvoyage-income .subv-profile-list dt { color: var(--muted-foreground); }
