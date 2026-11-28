@@ -58,30 +58,29 @@ export function CurrentIncomeCard({ income, today, yesterday, onOpen, configured
 export function CompanyCard({ company, onSettings }: { company: Company | undefined; onSettings: () => void }) {
   const meteorFilterId = useId();
   const name = company ? companyName(company) : "尚未收到部队上报";
-  return <Card className="subv-panel" aria-label="部队概况">
-    <CardContent className="subv-panel-content subv-company-body"><div className="subv-company-profile">
-    <svg width={0} height={0} aria-hidden className="subv:absolute">
-      <defs>
-        <filter id={meteorFilterId} colorInterpolationFilters="sRGB">
-          {/* Derive alpha from the source icon's red–green contrast so gray pixels are transparent. */}
-          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.95 -1.95 0 0 0"/>
-        </filter>
-      </defs>
-    </svg>
-    <img src={meteorIcon} alt="最终幻想 XIV" width={144} height={144} className="subv-company-icon" style={{ filter: `url("#${meteorFilterId}")` }}/>
-    <div>
-      <h2 title={name}>{name}</h2>
-      <dl className="subv-profile-list">
-        <div><dt>服务器</dt><dd>{company?.companyWorld || "—"}</dd></div>
-        <div><dt>部队人数</dt><dd>{company?.companyTotalMembers != null ? company.companyTotalMembers + " 人" : "—"}</dd></div>
-        <div><dt>等级／军队</dt><dd>{company?.companyRank ?? "—"} ／ {company?.companyGrandCompany ?? "—"}</dd></div>
-        <div><dt>会长</dt><dd>{company?.companyLeaderName ?? "—"}</dd></div>
-        <div><dt>部队 ID</dt><dd>{company?.companyId ?? "—"}</dd></div>
-      </dl>
-      <p className="subv:mt-2 subv-muted subv-small">© SQUARE ENIX</p>
-    </div>
-    </div>
-    {!company && <Button size="sm" className="subv-company-settings" onClick={onSettings}>配置上报</Button>}
+  return <Card className="subv-panel subv-company-card" aria-label="部队概况">
+    <CardContent className="subv-company-body">
+      <svg width={0} height={0} aria-hidden className="subv:absolute">
+        <defs>
+          <filter id={meteorFilterId} colorInterpolationFilters="sRGB">
+            {/* Derive alpha from the source icon's red–green contrast so gray pixels are transparent. */}
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.95 -1.95 0 0 0"/>
+          </filter>
+        </defs>
+      </svg>
+      <img src={meteorIcon} alt="最终幻想 XIV" width={144} height={144} className="subv-company-icon" style={{ filter: `url("#${meteorFilterId}")` }}/>
+      <div className="subv-company-profile">
+        <h2 title={name}>{name}</h2>
+        <dl className="subv-profile-list">
+          <div><dt>服务器</dt><dd>{company?.companyWorld || "—"}</dd></div>
+          <div><dt>部队人数</dt><dd>{company?.companyTotalMembers != null ? company.companyTotalMembers + " 人" : "—"}</dd></div>
+          <div><dt>等级／军队</dt><dd>{company?.companyRank ?? "—"} ／ {company?.companyGrandCompany ?? "—"}</dd></div>
+          <div><dt>会长</dt><dd>{company?.companyLeaderName ?? "—"}</dd></div>
+          <div><dt>部队 ID</dt><dd>{company?.companyId ?? "—"}</dd></div>
+        </dl>
+        <p className="subv:mt-3 subv-muted subv-small">© SQUARE ENIX</p>
+        {!company && <Button size="sm" className="subv-company-settings subv:mt-3" onClick={onSettings}>配置上报</Button>}
+      </div>
     </CardContent>
   </Card>;
 }

@@ -129,15 +129,36 @@
 .tn-ff14-subvoyage-income .subv-income-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--subv-s2); font-size: .8rem; margin-block: var(--subv-s2); }
 .tn-ff14-subvoyage-income [data-delta="positive"] { color: var(--subv-positive); font-weight: 650; }
 .tn-ff14-subvoyage-income [data-delta="negative"] { color: var(--destructive); font-weight: 650; }
-.tn-ff14-subvoyage-income .subv-company-body {
-  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
-  gap: var(--subv-s3); padding-block-start: var(--subv-s4);
+.tn-ff14-subvoyage-income .subv-company-card {
+  container-type: inline-size;
+  isolation: isolate;
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--destructive) 8%, transparent), transparent 52%), var(--subv-surface);
 }
-.tn-ff14-subvoyage-income .subv-company-profile { display: flex; align-items: center; gap: var(--subv-s3); }
-.tn-ff14-subvoyage-income .subv-company-profile > div { min-width: 0; }
+.tn-ff14-subvoyage-income .subv-company-body {
+  --subv-company-icon-size: clamp(5rem, 35cqi, 11.7rem);
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: 14rem;
+  padding: calc(var(--subv-spacing) * 6);
+}
+.tn-ff14-subvoyage-income .subv-company-profile {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-inline-end: calc(var(--subv-company-icon-size) - var(--subv-s3));
+}
 .tn-ff14-subvoyage-income .subv-company-settings { padding-inline: var(--subv-s3); border-radius: var(--radius); }
-.tn-ff14-subvoyage-income .subv-company-icon { width: 2.6rem; height: 2.6rem; flex: none; }
-.tn-ff14-subvoyage-income .subv-company-profile h2 { font-size: 1.04rem; font-weight: 670; margin-bottom: var(--subv-s2); overflow-wrap: anywhere; }
+.tn-ff14-subvoyage-income .subv-company-icon {
+  position: absolute;
+  inset-block-start: var(--subv-s2);
+  inset-inline-end: var(--subv-s3);
+  inline-size: var(--subv-company-icon-size);
+  block-size: auto;
+  pointer-events: none;
+  mask-image: linear-gradient(233deg, black 11%, rgb(0 0 0 / .72) 41%, rgb(0 0 0 / .29) 69%, transparent 94%);
+}
+.dark .tn-ff14-subvoyage-income .subv-company-icon { opacity: .94; }
+.tn-ff14-subvoyage-income .subv-company-profile h2 { font-size: 1.23rem; font-weight: 670; margin-bottom: var(--subv-s3); overflow-wrap: anywhere; }
 .tn-ff14-subvoyage-income .subv-profile-list > div { display: grid; grid-template-columns: 4.55rem minmax(0,1fr); gap: var(--subv-s2); }
 .tn-ff14-subvoyage-income .subv-profile-list dt { color: var(--muted-foreground); }
 .tn-ff14-subvoyage-income .subv-profile-list dd { overflow-wrap: anywhere; }
