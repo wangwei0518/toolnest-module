@@ -233,7 +233,6 @@
 .tn-ff14-subvoyage-income .subv-vessel { position: relative; background: color-mix(in srgb, var(--subv-surface), var(--muted) 26%); }
 .tn-ff14-subvoyage-income .subv-vessel-header { display: flex; align-items: center; flex-wrap: wrap; gap: var(--subv-spacing); padding: var(--subv-s2); }
 .tn-ff14-subvoyage-income .subv-vessel-header h3 { font-size: .86rem; font-weight: 650; overflow-wrap: anywhere; }
-.tn-ff14-subvoyage-income .subv-vessel-mark { width: min(64%, 9rem); height: 2.02rem; margin: 0 var(--subv-s2) 0 auto; color: var(--muted-foreground); opacity: .66; }
 .tn-ff14-subvoyage-income .subv-vessel [data-slot="card-content"] { padding: 0 var(--subv-s2) var(--subv-s2); }
 .tn-ff14-subvoyage-income .subv-vessel dl div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--subv-spacing); }
 .tn-ff14-subvoyage-income .subv-vessel dt { color: var(--muted-foreground); white-space: nowrap; }
@@ -257,7 +256,7 @@
 .tn-ff14-subvoyage-income .subv-price { color: var(--subv-violet); }
 .tn-ff14-subvoyage-income .subv-empty { color: var(--muted-foreground); padding-block: var(--subv-s4); text-align: center; }
 .tn-ff14-subvoyage-income .subv-fleet-empty { display: grid; gap: var(--subv-s2); justify-items: center; }
-.tn-ff14-subvoyage-income .subv-fleet-empty .subv-vessel-mark { margin: 0; }
+.tn-ff14-subvoyage-income .subv-fleet-empty .subv-vessel-mark { width: min(64%, 9rem); height: 2.02rem; color: var(--muted-foreground); opacity: .66; }
 .tn-ff14-subvoyage-income .subv-skeleton { display: grid; gap: var(--subv-s3); }
 .tn-ff14-subvoyage-income .subv-skeleton > *,.tn-ff14-subvoyage-income .subv-detail-skeleton { min-height: 8rem; }
 .tn-ff14-subvoyage-income.subv-sheet { max-width: min(42rem, 100%); overflow-y: auto; }

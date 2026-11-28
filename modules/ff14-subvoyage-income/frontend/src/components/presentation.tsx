@@ -126,7 +126,6 @@ export function FleetRows({ view, now }: { view: Dashboard | undefined; now: num
       return <Card className="subv-vessel" key={vessel.slot}>
         <CardHeader className="subv-vessel-header"><CardTitle><h3 title={vessel.name}>{vessel.name || "槽位 " + vessel.slot}</h3></CardTitle>
           <StatusTag tone={info.tone}>{info.status}</StatusTag></CardHeader>
-        <VesselDrawing/>
         <CardContent><dl><div><dt>预计返航</dt><dd>{info.time}</dd></div><div><dt>剩余时间</dt><dd className="subv-countdown">{info.remaining}</dd></div></dl></CardContent>
       </Card>;
     })}</div> : <p className="subv-empty">暂无已登记的潜水艇。</p>}
