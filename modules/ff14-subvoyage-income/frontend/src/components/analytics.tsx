@@ -1,4 +1,4 @@
-import { Fragment, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { RiArrowRightLine, RiBarChartGroupedLine, RiCalendarLine, RiStackLine } from "@remixicon/react";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -99,13 +99,12 @@ export function Trend({ view, today, month, range, onRange, onDay, custom, resul
   const y = (value: number) => 100 * (1 - value / ceiling);
   const ticks = [0, 1, 2, 3, 4, 5];
   const skip = Math.max(1, Math.ceil(count / 7));
-  const groups: { x: number; y: number }[][] = [];
-  let group: { x: number; y: number }[] = [];
-  days.forEach((day, index) => {
-    if (day.value === undefined) { if (group.length) groups.push(group); group = []; }
-    else group.push({ x: x(index), y: y(day.value) });
-  });
-  if (group.length) groups.push(group);
+  const points = days.flatMap((day, index) =>
+    day.value === undefined ? [] : [{ index, x: x(index), y: y(day.value) }]
+  );
+  const first = points[0];
+  const last = points.at(-1);
+  const path = points.map(point => point.x + "," + point.y).join(" ");
   return <Panel title={custom ? "自定义日期收益趋势" : "近" + range + "日打捞收益趋势"} id="subv-trend" icon={RiBarChartGroupedLine} action={
     <div className="subv-actions">
       <ButtonGroup className="subv-trend-range" aria-label="趋势范围">
@@ -123,20 +122,10 @@ export function Trend({ view, today, month, range, onRange, onDay, custom, resul
             <defs><linearGradient id="subv-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" className="subv-fill-top"/><stop offset="100%" className="subv-fill-bottom"/></linearGradient></defs>
             {ticks.map(index => <line className="subv-gridline" key={index} x1="0" x2="100" y1={index * 20} y2={index * 20} vectorEffect="non-scaling-stroke"/>)}
             {days.map(({ date }, index) => index % skip === 0 && <line className="subv-gridline" key={date} x1={x(index)} x2={x(index)} y1="0" y2="100" vectorEffect="non-scaling-stroke"/>)}
-            {groups.map((points, index) => {
-              const first = points[0], last = points.at(-1);
-              if (!first || !last) return null;
-              const previous = groups[index - 1]?.at(-1);
-              const list = points.map(p => p.x + "," + p.y).join(" ");
-              return <Fragment key={index}>
-                {points.length > 1 && <>
-                  <polygon fill="url(#subv-fill)" points={first.x + ",100 " + list + " " + last.x + ",100"}/>
-                  <polyline className="subv-plot-line" points={list} vectorEffect="non-scaling-stroke"/>
-                </>}
-                {previous && <line className="subv-plot-line" x1={previous.x} y1={previous.y} x2={first.x} y2={first.y}
-                  strokeDasharray="4 4" vectorEffect="non-scaling-stroke"/>}
-              </Fragment>;
-            })}
+            {first && last && first !== last && <>
+              <polygon fill="url(#subv-fill)" points={first.x + ",100 " + path + " " + last.x + ",100"}/>
+              <polyline className="subv-plot-line" points={path} vectorEffect="non-scaling-stroke"/>
+            </>}
           </svg>
           {!data.length && <div className="subv-chart-empty"><p>{view ? "所选日期范围暂无上报" : "收到收益上报后显示趋势"}</p></div>}
           {days.map((point, index) => point.value !== undefined && <button key={point.date} type="button" className="subv-point"
@@ -146,7 +135,8 @@ export function Trend({ view, today, month, range, onRange, onDay, custom, resul
         </div>
         <div className="subv-axis-x" aria-hidden="true">{days.map((point, index) => (index === days.length - 1 || index % skip === 0 && index < days.length - skip)
           && <span key={point.date} style={{ left: x(index) + "%" }}>{point.date.slice(5)}</span>)}</div>
-        {groups.length > 1 && <p className="subv-muted subv-small subv:mt-2">虚线跨过缺报日</p>}
+        {first && last && last.index - first.index + 1 > points.length &&
+          <p className="subv-muted subv-small subv:mt-2">数据点仅标记已上报日期</p>}
       </div>
     </div>}
   </Panel>;
