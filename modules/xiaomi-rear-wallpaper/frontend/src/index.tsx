@@ -9,7 +9,7 @@ import "./styles.css";
 
 const module: ToolNestReactFrontendModule = {
   id: "xiaomi-rear-wallpaper",
-  version: "0.1.26",
+  version: "0.1.27",
   layout: { content: "padded" },
   install(context) {
     setModuleApiClient(context.apiClient);

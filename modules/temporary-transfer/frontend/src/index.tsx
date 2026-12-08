@@ -8,7 +8,7 @@ import "./styles.css";
 
 const module: ToolNestReactFrontendModule = {
   id: "temporary-transfer",
-  version: "0.1.24",
+  version: "0.1.25",
   layout: { content: "padded" },
   install(context) {
     setModuleApiClient(context.apiClient);
