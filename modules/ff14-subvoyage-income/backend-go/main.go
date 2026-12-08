@@ -22,11 +22,12 @@ import (
 )
 
 type server struct {
-	store *store
-	token string
-	stop  context.CancelFunc
-	now   func() time.Time
-	icons iconService
+	store    *store
+	token    string
+	stop     context.CancelFunc
+	now      func() time.Time
+	icons    iconService
+	notifier noticeClient
 }
 
 func writeJSON(w http.ResponseWriter, status int, data any) {
@@ -76,6 +77,10 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /reports/{date}", s.report)
 	mux.HandleFunc("DELETE /reports/{date}", s.deleteReport)
 	mux.HandleFunc("GET /items/{id}/icon", s.icons.serve)
+	mux.HandleFunc("GET /notification-settings", s.getNoticeSettings)
+	mux.HandleFunc("PUT /notification-settings", s.putNoticeSettings)
+	mux.HandleFunc("POST /notification-settings/preview", s.draftNotice)
+	mux.HandleFunc("POST /notification-settings/test", s.draftNotice)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Toolnest-Internal-Token")), []byte(s.token)) != 1 {
 			fail(w, 401, "内部认证失败")
@@ -99,11 +104,12 @@ func (s *server) receive(w http.ResponseWriter, r *http.Request) {
 	if !decode(w, r, &report) {
 		return
 	}
-	if err := report.normalize(s.now()); err != nil {
+	now := s.now()
+	if err := report.normalize(now); err != nil {
 		fail(w, 400, err.Error())
 		return
 	}
-	status, err := s.store.saveReport(r.Context(), token, report)
+	status, err := s.store.saveReport(r.Context(), token, report, now)
 	switch {
 	case errors.Is(err, errUnauthorized):
 		fail(w, 401, err.Error())
@@ -389,12 +395,25 @@ func run() error {
 	defer db.db.Close()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	s := &server{store: db, token: token, stop: stop, now: time.Now, icons: iconService{
-		client: http.Client{Timeout: 4 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, cache: make(map[string]string)}}
+	if err = db.recoverNotices(ctx); err != nil {
+		return err
+	}
+	s := &server{store: db, token: token, stop: stop, now: time.Now,
+		notifier: newNoticeClient(os.Getenv("TOOLNEST_PLUGIN_PLATFORM_API_URL"), noticeModuleID, token), icons: iconService{
+			client: http.Client{Timeout: 4 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, cache: make(map[string]string)}}
 	listener, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", port))
 	if err != nil {
 		return err
 	}
+	workerDone := make(chan struct{})
+	go func() {
+		defer close(workerDone)
+		s.noticeWorker(ctx)
+	}()
+	defer func() {
+		stop()
+		<-workerDone
+	}()
 	httpServer := &http.Server{Handler: s.routes(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 20 * time.Second, IdleTimeout: 30 * time.Second}
 	done := make(chan error, 1)
 	go func() { done <- httpServer.Serve(listener) }()

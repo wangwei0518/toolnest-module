@@ -4,6 +4,7 @@ import * as api from "@/api/subvoyage";
 import { HeatMap, ItemsPanel, Trend, type DateRange, type ItemsScope, type Range } from "@/components/analytics";
 import { CompanyCard, CurrentIncomeCard, FleetPanel, LootTable, Panel, SelectField, StatusTag, SummaryCard } from "@/components/presentation";
 import { ModuleLayout, type ModuleTab } from "@/components/module-layout";
+import { NotificationSettingsPanel } from "@/components/notification-settings";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -296,7 +297,10 @@ export function ModuleApp() {
       </div>}
       <span className="subv:sr-only" role="status">{toast}</span>
       <TabsContent key={tab} value={tab} className="subv-tab-content">
-        {tab === "settings" ? <Panel title="上报配置" className="subv-settings-panel"><WebhookSettings/></Panel>
+        {tab === "settings" ? <div className="subv:grid subv:gap-4">
+          <Panel title="上报配置" className="subv-settings-panel"><WebhookSettings/></Panel>
+          <NotificationSettingsPanel/>
+        </div>
           : failure ? <ErrorNotice message={failure} retry={refresh}/>
           : busy ? <div className="subv-skeleton"><Skeleton/><Skeleton/><Skeleton/></div>
           : tab === "overview" ? <>

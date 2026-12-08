@@ -1,4 +1,5 @@
-import type { Company, Credential, Dashboard, Report, TrendPoint } from "@/types";
+import type { Company, Credential, Dashboard, NotificationKind, NotificationReceipt, NotificationSettings,
+  NotificationTemplate, RenderedNotification, Report, TrendPoint } from "@/types";
 import { getModuleApiClient } from "./client";
 
 const base = "/modules/ff14-subvoyage-income";
@@ -42,4 +43,18 @@ export function errorText(error: unknown, fallback: string) {
 
 export function trend(companyId: string, from: string, to: string) {
   return getModuleApiClient().get<TrendPoint[]>(base + "/trend?" + new URLSearchParams({ companyId, from, to }));
+}
+
+const noticeSettingsPath = base + "/notification-settings";
+export function getNotificationSettings() {
+  return getModuleApiClient().get<{ settings: NotificationSettings; defaults: NotificationSettings }>(noticeSettingsPath);
+}
+export function saveNotificationSettings(settings: NotificationSettings) {
+  return getModuleApiClient().put<NotificationSettings>(noticeSettingsPath, settings);
+}
+export function previewNotification(kind: NotificationKind, template: NotificationTemplate) {
+  return getModuleApiClient().post<RenderedNotification>(noticeSettingsPath + "/preview", { kind, template });
+}
+export function testNotification(kind: NotificationKind, template: NotificationTemplate) {
+  return getModuleApiClient().post<NotificationReceipt>(noticeSettingsPath + "/test", { kind, template });
 }

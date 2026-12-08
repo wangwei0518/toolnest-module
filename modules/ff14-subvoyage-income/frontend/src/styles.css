@@ -82,6 +82,25 @@
 .tn-ff14-subvoyage-income .subv-tab-content { min-width: 0; }
 .tn-ff14-subvoyage-income .subv-tab-content:not([hidden]) { display: grid; gap: var(--subv-s3); }
 .tn-ff14-subvoyage-income .subv-settings-panel { width: min(100%, 42rem); }
+.tn-ff14-subvoyage-income .subv-notice-preview {
+  display: grid;
+  min-width: 0;
+  gap: var(--subv-s2);
+  padding: var(--subv-s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+.tn-ff14-subvoyage-income .subv-notice-preview h4 { margin: 0; font-weight: 600; }
+.tn-ff14-subvoyage-income .subv-notice-markdown { min-width: 0; }
+.tn-ff14-subvoyage-income .subv-notice-markdown :where(p, ul, ol, pre, blockquote, table) { margin-block: var(--subv-s2); }
+.tn-ff14-subvoyage-income .subv-notice-markdown :where(ul, ol) { padding-inline-start: var(--subv-s4); }
+.tn-ff14-subvoyage-income .subv-notice-markdown ul { list-style-type: disc; }
+.tn-ff14-subvoyage-income .subv-notice-markdown ol { list-style-type: decimal; }
+.tn-ff14-subvoyage-income .subv-notice-markdown a { color: var(--primary); text-decoration: underline; }
+.tn-ff14-subvoyage-income .subv-notice-markdown pre { white-space: pre-wrap; }
+.tn-ff14-subvoyage-income .subv-notice-markdown :where(th, td) { padding: var(--subv-s2); border: 1px solid var(--border); }
 .tn-ff14-subvoyage-income .subv-console { min-width: 0; display: grid; gap: var(--subv-s3); }
 .tn-ff14-subvoyage-income .subv-filters,
 .tn-ff14-subvoyage-income .subv-filter-controls,

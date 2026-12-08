@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"log"
 	"path/filepath"
 	"time"
 
@@ -56,7 +57,7 @@ JOIN daily d ON d.rowid=(
  SELECT rowid FROM daily WHERE company=c.id AND json_type(CAST(payload AS TEXT),'$.companyTotalMembers')='integer'
  ORDER BY generated DESC LIMIT 1
 )
-WHERE NOT EXISTS (SELECT 1 FROM company_members WHERE company=c.id);`)
+WHERE NOT EXISTS (SELECT 1 FROM company_members WHERE company=c.id);` + noticeSchema)
 	if err != nil {
 		db.Close()
 		return nil, err
@@ -72,7 +73,7 @@ func newToken() (string, [32]byte, error) {
 	token := base64.RawURLEncoding.EncodeToString(random[:])
 	return token, sha256.Sum256([]byte(token)), nil
 }
-func (s *store) saveReport(ctx context.Context, token string, report snapshot) (string, error) {
+func (s *store) saveReport(ctx context.Context, token string, report snapshot, now time.Time) (string, error) {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return "", err
@@ -133,17 +134,51 @@ WHERE excluded.generated>company_members.generated`, report.CompanyID, generated
 			return "", err
 		}
 	}
+	var fleetChanged bool
 	if report.Vessels != nil {
 		fleetJSON, err := json.Marshal(fleet{report.GeneratedAt, report.Vessels})
 		if err != nil {
 			return "", err
 		}
-		_, err = tx.ExecContext(ctx, "INSERT INTO fleets(company,generated,payload) VALUES(?,?,?) ON CONFLICT(company) DO UPDATE SET generated=excluded.generated,payload=excluded.payload WHERE excluded.generated>fleets.generated", report.CompanyID, generated, fleetJSON)
+		result, err := tx.ExecContext(ctx, "INSERT INTO fleets(company,generated,payload) VALUES(?,?,?) ON CONFLICT(company) DO UPDATE SET generated=excluded.generated,payload=excluded.payload WHERE excluded.generated>fleets.generated", report.CompanyID, generated, fleetJSON)
 		if err != nil {
 			return "", err
 		}
+		changed, err := result.RowsAffected()
+		if err != nil {
+			return "", err
+		}
+		fleetChanged = changed > 0
+	}
+	if status == "accepted" || fleetChanged {
+		if err = recordReportNotices(ctx, tx, report, old, status == "accepted", fleetChanged, now); err != nil {
+			log.Printf("could not record subvoyage notification work: %v", err)
+		}
 	}
 	return status, tx.Commit()
+}
+
+func recordReportNotices(ctx context.Context, tx *sql.Tx, report snapshot, old []byte, accepted, fleetChanged bool, now time.Time) error {
+	settings, err := readNoticeSettings(ctx, tx)
+	if err != nil || !(settings.Income.Enabled && accepted || settings.Return.Enabled && fleetChanged) {
+		return err
+	}
+	if _, err = tx.ExecContext(ctx, "SAVEPOINT report_notices"); err != nil {
+		return err
+	}
+	if settings.Income.Enabled && accepted {
+		err = enqueueIncomeNotice(ctx, tx, report, old)
+	}
+	if err == nil && settings.Return.Enabled && fleetChanged {
+		err = reconcileNoticeVoyages(ctx, tx, report.CompanyID, report.Vessels, now)
+	}
+	if err != nil {
+		if _, rollbackErr := tx.ExecContext(ctx, "ROLLBACK TO report_notices"); rollbackErr != nil {
+			return errors.Join(err, rollbackErr)
+		}
+	}
+	_, releaseErr := tx.ExecContext(ctx, "RELEASE report_notices")
+	return errors.Join(err, releaseErr)
 }
 func readJSON[T any](row *sql.Row) (*T, error) {
 	var data []byte

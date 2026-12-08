@@ -65,3 +65,26 @@ export interface Dashboard {
 export interface Credential {
   token: string;
 }
+export type NotificationKind = "income" | "return";
+
+export interface RenderedNotification {
+  title: string;
+  body: string;
+}
+
+export interface NotificationTemplate extends RenderedNotification {
+  enabled: boolean;
+}
+
+export interface NotificationSettings {
+  income: NotificationTemplate;
+  return: NotificationTemplate;
+  mergeMinutes: number;
+}
+
+export interface NotificationReceipt {
+  notification_id: string | null;
+  deliveries: { channel: string; status: string }[];
+  state: "processed" | "skipped" | "failed" | "unknown";
+  message?: string;
+}
