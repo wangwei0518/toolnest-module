@@ -5,31 +5,31 @@
     {
       "id": "anime-calendar-react",
       "name": "新番日历",
-      "version": "0.1.62",
+      "version": "0.1.63",
       "description": "按档期与星期浏览新番，管理关注、缓存与通知。",
       "author": "ToolNest",
       "icon": "calendar",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-85-1-74b2cef 发布。",
+      "release_notes": "由 module-release-99-1-388ff3d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-27T02:52:57.385Z",
+      "published_at": "2026-12-08T07:34:47.479Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/anime-calendar-react-0.1.62-linux-amd64.tnmod",
-          "sha256": "c00f171a80f4f77e77a6977bf889ad72b028356319cbcd09f7dda993743cefa9",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/anime-calendar-react-0.1.63-linux-amd64.tnmod",
+          "sha256": "5b94ab7135556e608d7130c822cd321f41099384507af301a9204a6c1d24a2cf",
           "size_bytes": 5285129
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/anime-calendar-react-0.1.62-linux-arm64.tnmod",
-          "sha256": "1c8adb86a4e1ba6757209aa1be778863648ab199010f79ad6430dc5d903b5035",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/anime-calendar-react-0.1.63-linux-arm64.tnmod",
+          "sha256": "fa493757a5bedd415b2e741bda92d6aa3855fd3f59d41f02bd16887623f1abd4",
           "size_bytes": 4866155
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/anime-calendar-react-0.1.62-windows-amd64.tnmod",
-          "sha256": "b41d5cc99bbe1c761f6f18a379dd9e03d1f78eaa06c266f6cb4d203b66e9a651",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/anime-calendar-react-0.1.63-windows-amd64.tnmod",
+          "sha256": "e78669ddc9b2d9709b11bdf91cf5551af4ab1b241b7286a0bdbc5dd3681785d6",
           "size_bytes": 5419564
         }
       }
@@ -37,63 +37,63 @@
     {
       "id": "ff14-subvoyage-income",
       "name": "潜航控制台",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "description": "最终幻想14部队潜水艇收益、返航与道具分析",
       "author": "ToolNest",
       "icon": "box",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-98-1-8ff4cfe 发布。",
+      "release_notes": "由 module-release-99-1-388ff3d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-30T02:13:28.023Z",
+      "published_at": "2026-12-08T07:34:47.704Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-98-1-8ff4cfe/ff14-subvoyage-income-0.1.22-linux-amd64.tnmod",
-          "sha256": "da1dd88b480c33ddd357f1ba4b7179b1e20edc6e92bbe803f403791d13a70974",
-          "size_bytes": 5237443
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/ff14-subvoyage-income-0.1.23-linux-amd64.tnmod",
+          "sha256": "f55fdabdd5611fe69983d35f979ad7f25aaf53bcc9b399e5281cd41d49cb6035",
+          "size_bytes": 5339759
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-98-1-8ff4cfe/ff14-subvoyage-income-0.1.22-linux-arm64.tnmod",
-          "sha256": "2989c5620225f8f571ed746b16992c627a7e69298b4da365254468e69bcb4f86",
-          "size_bytes": 4822779
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/ff14-subvoyage-income-0.1.23-linux-arm64.tnmod",
+          "sha256": "c08737d1fcbd977c2030ae8e882b25c498d4b0590c7f12e06bf5ef572c471841",
+          "size_bytes": 4922648
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-98-1-8ff4cfe/ff14-subvoyage-income-0.1.22-windows-amd64.tnmod",
-          "sha256": "f750dc92e9ff2de5e66f40950f825441d638463e9aec1a30c5b3089cd856fd37",
-          "size_bytes": 5262315
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/ff14-subvoyage-income-0.1.23-windows-amd64.tnmod",
+          "sha256": "be10f7f82e28216f527a8bc3e7c36b5f6c571dce583fc942c87c8dc7cabcee67",
+          "size_bytes": 5366842
         }
       }
     },
     {
       "id": "python-runner",
       "name": "Python 工具",
-      "version": "2.0.30",
+      "version": "2.0.31",
       "description": "本地 Python 项目运行、调度和环境管理。",
       "author": "ToolNest",
       "icon": "code",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-85-1-74b2cef 发布。",
+      "release_notes": "由 module-release-99-1-388ff3d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-27T02:52:57.454Z",
+      "published_at": "2026-12-08T07:34:47.721Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/python-runner-2.0.30-linux-amd64.tnmod",
-          "sha256": "79de9e1ed59330583da97ccd315ef0fb701cc3ca7692bf67dbd3910aa5cc107d",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/python-runner-2.0.31-linux-amd64.tnmod",
+          "sha256": "5047670f0d541b824a68805bd52c720452eb42f8a061d5bace493cd99d4cddbd",
           "size_bytes": 5976142
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/python-runner-2.0.30-linux-arm64.tnmod",
-          "sha256": "7de765a24a9ad914f947d535dd49cbb2e7fc9df7e501081fd1a74cc826833073",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/python-runner-2.0.31-linux-arm64.tnmod",
+          "sha256": "99bd571d6045398f8a985ca6101811b00a56d3c0e4ed37d9c9fef0cec0c2be7c",
           "size_bytes": 5516510
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/python-runner-2.0.30-windows-amd64.tnmod",
-          "sha256": "d7fd36e8c9b5819af14607e35884d1edaaf091397a02cf12713812e3a64ca4ff",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/python-runner-2.0.31-windows-amd64.tnmod",
+          "sha256": "c95127302676c5a0e1d0c738ab55bf2dd445718b5208a3e8620dbc8d8c68f9a2",
           "size_bytes": 6130809
         }
       }
@@ -101,31 +101,31 @@
     {
       "id": "temporary-transfer",
       "name": "文件邮局",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "description": "跨设备临时文件与文字投递",
       "author": "ToolNest",
       "icon": "box",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-85-1-74b2cef 发布。",
+      "release_notes": "由 module-release-99-1-388ff3d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-27T02:52:57.474Z",
+      "published_at": "2026-12-08T07:34:47.742Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/temporary-transfer-0.1.24-linux-amd64.tnmod",
-          "sha256": "13cae7efc4aa2a8c18f763af38435d9841411096aa129da09b40052cdf8ad936",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/temporary-transfer-0.1.25-linux-amd64.tnmod",
+          "sha256": "3d8c5d743fe43bb039e25569a48b526dcb0b32bb68d7727a4f961b88b78e0d9d",
           "size_bytes": 6139011
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/temporary-transfer-0.1.24-linux-arm64.tnmod",
-          "sha256": "eb75c380c9f0da7bd416fc7700e3c13e343e63ad1a89d4f2421219d7463bfe92",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/temporary-transfer-0.1.25-linux-arm64.tnmod",
+          "sha256": "56d1683fbdd80d20ae67d61f04eb92cab7233eec24cb0ac5ad05448b8f4ea8ea",
           "size_bytes": 5630745
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/temporary-transfer-0.1.24-windows-amd64.tnmod",
-          "sha256": "218896d63aea63260451925f627af01fc29ff4f443b7ce4511e562dbb456147a",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/temporary-transfer-0.1.25-windows-amd64.tnmod",
+          "sha256": "705c86672b819b588847982c936a30994b691490a15ea18b8b7367bc8b9dd07b",
           "size_bytes": 6181377
         }
       }
@@ -133,31 +133,31 @@
     {
       "id": "workflow-tickets-react",
       "name": "工单模板",
-      "version": "0.1.146",
+      "version": "0.1.147",
       "description": "工作流工单与项目协作",
       "author": "ToolNest",
       "icon": "box",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-85-1-74b2cef 发布。",
+      "release_notes": "由 module-release-99-1-388ff3d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-27T02:52:57.492Z",
+      "published_at": "2026-12-08T07:34:47.761Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/workflow-tickets-react-0.1.146-linux-amd64.tnmod",
-          "sha256": "fcd2f70ab46985e07f8c6aa242403996350a4ae43eee0ba5d2aeeef541d1a935",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/workflow-tickets-react-0.1.147-linux-amd64.tnmod",
+          "sha256": "4e84742c9d9313f0969fed78aa7816cac1ef1c3cb200d02b0a04e6384d571374",
           "size_bytes": 5322044
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/workflow-tickets-react-0.1.146-linux-arm64.tnmod",
-          "sha256": "54452b3a5ff89db5da7d19d603b92ea225c98401dc2cf0e0c5019e0637d5a1aa",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/workflow-tickets-react-0.1.147-linux-arm64.tnmod",
+          "sha256": "17451c7f430faf8732fd621a1a1501982d37449c8231c411c433323c78a13c1f",
           "size_bytes": 4865287
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/workflow-tickets-react-0.1.146-windows-amd64.tnmod",
-          "sha256": "7832f8a8446ecdf7177fe72c2edcd957b36a89e9ac95d897ba06a303884b8951",
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/workflow-tickets-react-0.1.147-windows-amd64.tnmod",
+          "sha256": "6f47efa26f1a9c451c3b559fc93109109c4bfb81fa08a7c1e10a6a67987d3ff4",
           "size_bytes": 5469336
         }
       }
@@ -165,32 +165,32 @@
     {
       "id": "xiaomi-rear-wallpaper",
       "name": "背屏壁纸",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "description": "为小米手机背屏裁切、预览和管理壁纸。",
       "author": "ToolNest",
       "icon": "box",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-85-1-74b2cef 发布。",
+      "release_notes": "由 module-release-99-1-388ff3d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-11-27T02:52:57.507Z",
+      "published_at": "2026-12-08T07:34:47.779Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/xiaomi-rear-wallpaper-0.1.26-linux-amd64.tnmod",
-          "sha256": "9cc1cf3f67d64620467934064d9c21e931da83a06f7a3cd197e33f2ae148019f",
-          "size_bytes": 6740746
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/xiaomi-rear-wallpaper-0.1.27-linux-amd64.tnmod",
+          "sha256": "17557fc638c8cba8a30e5aaefdbaafeb17f8177b69b1d9325dc1dee64eda424d",
+          "size_bytes": 6740747
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/xiaomi-rear-wallpaper-0.1.26-linux-arm64.tnmod",
-          "sha256": "c5a8f948f644a2d570250d47dfa568f5588651212b59408a858059f8b418275a",
-          "size_bytes": 6264033
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/xiaomi-rear-wallpaper-0.1.27-linux-arm64.tnmod",
+          "sha256": "477938dbd1667160f490072a5af1b7980c9329968276ffb4396e92faf1aa5578",
+          "size_bytes": 6264034
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-85-1-74b2cef/xiaomi-rear-wallpaper-0.1.26-windows-amd64.tnmod",
-          "sha256": "c5a6b91f96ef62fda07ce46ed3edbb5e10286ae3dd25638e9b6c5bebae306bba",
-          "size_bytes": 6834799
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/xiaomi-rear-wallpaper-0.1.27-windows-amd64.tnmod",
+          "sha256": "4f9664ab1488a02938c3b2d19cb66abce80ba8f719287be2c75b8bbb989f3a4d",
+          "size_bytes": 6834800
         }
       }
     }
