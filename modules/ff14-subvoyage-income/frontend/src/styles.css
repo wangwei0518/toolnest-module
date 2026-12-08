@@ -82,6 +82,49 @@
 .tn-ff14-subvoyage-income .subv-tab-content { min-width: 0; }
 .tn-ff14-subvoyage-income .subv-tab-content:not([hidden]) { display: grid; gap: var(--subv-s3); }
 .tn-ff14-subvoyage-income .subv-settings-panel { width: min(100%, 42rem); }
+.tn-ff14-subvoyage-income .subv-notice-settings { min-width: 0; container: subv-notices / inline-size; }
+.tn-ff14-subvoyage-income .subv-notice-dot {
+  flex: none;
+  inline-size: calc(var(--subv-spacing) * 1.5);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+}
+.tn-ff14-subvoyage-income .subv-notice-dot[data-enabled="true"] { background: var(--subv-positive); }
+.tn-ff14-subvoyage-income .subv-notice-workspace,
+.tn-ff14-subvoyage-income .subv-notice-trigger,
+.tn-ff14-subvoyage-income .subv-notice-editor,
+.tn-ff14-subvoyage-income .subv-notice-preview-pane {
+  display: grid; align-content: start; min-width: 0; gap: var(--subv-s3);
+}
+.tn-ff14-subvoyage-income .subv-notice-trigger {
+  justify-items: start;
+  padding: var(--subv-s3) var(--subv-s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.tn-ff14-subvoyage-income .subv-notice-columns { display: grid; gap: var(--subv-s4); min-width: 0; }
+.tn-ff14-subvoyage-income .subv-notice-section-heading,
+.tn-ff14-subvoyage-income .subv-notice-test,
+.tn-ff14-subvoyage-income .subv-notice-footer {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--subv-s2);
+}
+.tn-ff14-subvoyage-income .subv-notice-section-heading h4,
+.tn-ff14-subvoyage-income .subv-notice-preview-source {
+  display: flex; align-items: center; gap: var(--subv-s2); margin: 0; font-weight: 600;
+}
+.tn-ff14-subvoyage-income .subv-notice-section-heading h4 { font-size: 1rem; }
+.tn-ff14-subvoyage-income .subv-notice-preview-source { color: var(--muted-foreground); }
+.tn-ff14-subvoyage-income .subv-notice-preview-source svg { color: var(--primary); }
+.tn-ff14-subvoyage-income .subv-notice-body {
+  min-block-size: calc(var(--subv-spacing) * 44);
+  field-sizing: fixed;
+  resize: vertical;
+}
+.tn-ff14-subvoyage-income .subv-notice-footer { padding-block-start: var(--subv-s3); border-top: 1px solid var(--border); }
+.tn-ff14-subvoyage-income .subv-notice-footer button { margin-inline-start: auto; }
+.tn-ff14-subvoyage-income .subv-notice-test span { font-size: .8125rem; }
 .tn-ff14-subvoyage-income .subv-notice-preview {
   display: grid;
   min-width: 0;
@@ -92,7 +135,7 @@
   background: var(--background);
   overflow-wrap: anywhere;
 }
-.tn-ff14-subvoyage-income .subv-notice-preview h4 { margin: 0; font-weight: 600; }
+.tn-ff14-subvoyage-income .subv-notice-preview h5 { margin: 0; font-size: 1rem; font-weight: 600; }
 .tn-ff14-subvoyage-income .subv-notice-markdown { min-width: 0; }
 .tn-ff14-subvoyage-income .subv-notice-markdown :where(p, ul, ol, pre, blockquote, table) { margin-block: var(--subv-s2); }
 .tn-ff14-subvoyage-income .subv-notice-markdown :where(ul, ol) { padding-inline-start: var(--subv-s4); }
@@ -101,6 +144,15 @@
 .tn-ff14-subvoyage-income .subv-notice-markdown a { color: var(--primary); text-decoration: underline; }
 .tn-ff14-subvoyage-income .subv-notice-markdown pre { white-space: pre-wrap; }
 .tn-ff14-subvoyage-income .subv-notice-markdown :where(th, td) { padding: var(--subv-s2); border: 1px solid var(--border); }
+@container subv-notices (width < 48rem) {
+  .tn-ff14-subvoyage-income [data-view="edit"] .subv-notice-preview-pane,
+  .tn-ff14-subvoyage-income [data-view="preview"] .subv-notice-editor { display: none; }
+}
+@container subv-notices (width >= 48rem) {
+  .tn-ff14-subvoyage-income .subv-notice-view { display: none; }
+  .tn-ff14-subvoyage-income .subv-notice-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .tn-ff14-subvoyage-income .subv-notice-preview-pane { border-inline-start: 1px solid var(--border); padding-inline-start: var(--subv-s4); }
+}
 .tn-ff14-subvoyage-income .subv-console { min-width: 0; display: grid; gap: var(--subv-s3); }
 .tn-ff14-subvoyage-income .subv-filters,
 .tn-ff14-subvoyage-income .subv-filter-controls,

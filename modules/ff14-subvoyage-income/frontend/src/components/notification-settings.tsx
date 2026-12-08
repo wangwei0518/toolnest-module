@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { RiBracesLine, RiEyeLine, RiNotification3Line, RiSendPlaneLine } from "@remixicon/react";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
@@ -6,6 +7,8 @@ import * as api from "@/api/subvoyage";
 import { Panel } from "@/components/presentation";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -21,8 +24,8 @@ const sharedVariables: Variable[] = [
   ["companyName", "部队名称"], ["companyId", "部队 ID"], ["companyWorld", "服务器"],
 ];
 const variables: Record<NotificationKind, Variable[]> = {
-  income: [...sharedVariables, ["date", "收益日期"], ["totalGil", "当日累计估值"], ["deltaGil", "较上次估值变化"], ["itemsSummary", "道具摘要", true]],
-  return: [...sharedVariables, ["vesselCount", "返航艇数"], ["vesselList", "潜水艇列表", true],
+  income: [ ["date", "收益日期"], ["totalGil", "当日累计估值"], ["deltaGil", "较上次估值变化"], ["itemsSummary", "道具摘要", true]],
+  return: [ ["vesselCount", "返航艇数"], ["vesselList", "潜水艇列表", true],
     ["firstReturnAt", "最早预计返航"], ["lastReturnAt", "最晚预计返航"]],
 };
 const noticeKinds = ["income", "return"] as const;
@@ -54,24 +57,39 @@ function TemplateEditor({ kind, template, onChange, onRestore, mergeMinutes, onM
   onMerge: (value: string) => void;
   disabled: boolean;
 }) {
-  const [pending, setPending] = useState<"preview" | "test">();
-  const [error, setError] = useState("");
+  const [view, setView] = useState<"edit" | "preview">("edit");
+  const [sending, setSending] = useState(false);
+  const [testError, setTestError] = useState("");
   const [preview, setPreview] = useState<RenderedNotification>();
+  const [previewResponse, setPreviewResponse] = useState<{ title: string; body: string; error: string }>();
   const [result, setResult] = useState<NotificationReceipt>();
   const titleInput = useRef<HTMLInputElement>(null);
   const bodyInput = useRef<HTMLTextAreaElement>(null);
   const lastField = useRef<TextField>("body");
-  const busy = disabled || pending !== undefined;
+  const variableTarget = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
   const prefix = "subv-notice-" + kind;
+  const { title, body } = template;
+  const previewCurrent = previewResponse?.title === title && previewResponse.body === body;
+  const previewError = previewCurrent ? previewResponse.error : "";
 
-  function clearFeedback() {
-    setError("");
-    setPreview(undefined);
-    setResult(undefined);
-  }
+  useEffect(() => {
+    let current = true;
+    const timer = window.setTimeout(() => {
+      void api.previewNotification(kind, { title, body, enabled: false }).then(message => {
+        if (!current) return;
+        setPreview(message);
+        setPreviewResponse({ title, body, error: "" });
+      }, failure => {
+        if (current) setPreviewResponse({ title, body, error: api.errorText(failure, "生成通知预览失败。") });
+      });
+    }, 400);
+    return () => {
+      current = false;
+      window.clearTimeout(timer);
+    };
+  }, [kind, title, body]);
 
   function updateField(field: TextField, value: string) {
-    clearFeedback();
     onChange({ ...template, [field]: value });
   }
 
@@ -82,94 +100,155 @@ function TemplateEditor({ kind, template, onChange, onRestore, mergeMinutes, onM
     const start = input?.selectionStart ?? text.length;
     const end = input?.selectionEnd ?? start;
     const token = "{{" + name + "}}";
-    updateField(field, text.slice(0, start) + token + text.slice(end));
-    requestAnimationFrame(() => {
-      input?.focus();
-      input?.setSelectionRange(start + token.length, start + token.length);
-    });
+    const next = text.slice(0, start) + token + text.slice(end);
+    if (next.length > 4000) return;
+    variableTarget.current = input;
+    updateField(field, next);
+    requestAnimationFrame(() => input?.setSelectionRange(start + token.length, start + token.length));
   }
 
-  async function inspect(action: "preview" | "test") {
-    setPending(action);
-    clearFeedback();
+  async function sendTest() {
+    if (sending) return;
+    setSending(true);
+    setTestError("");
+    setResult(undefined);
     try {
-      if (action === "preview") {
-        setPreview(await api.previewNotification(kind, template));
-      } else {
-        setResult(await api.testNotification(kind, template));
-      }
+      setResult(await api.testNotification(kind, template));
     } catch (failure) {
-      setError(api.errorText(failure, action === "preview" ? "生成通知预览失败。" : "测试通知请求失败，请查看通知中心确认投递结果。"));
+      setTestError(api.errorText(failure, "测试通知请求失败，请查看通知中心确认投递结果。"));
     } finally {
-      setPending(undefined);
+      setSending(false);
     }
   }
 
-  return <FieldGroup>
-    <Field orientation="horizontal">
-      <Switch id={prefix + "-enabled"} checked={template.enabled} disabled={disabled}
-        onCheckedChange={enabled => onChange({ ...template, enabled })}/>
-      <FieldLabel htmlFor={prefix + "-enabled"}>启用{labels[kind]}通知</FieldLabel>
-    </Field>
-    {kind === "return" && <Field>
-      <FieldLabel htmlFor={prefix + "-window"}>合并等待时间（分钟）</FieldLabel>
-      <Input id={prefix + "-window"} type="number" min={0} max={60} step={1} disabled={disabled}
-        value={mergeMinutes} onChange={event => onMerge(event.target.value)}/>
-      <FieldDescription>从同一部队最早的预计返航时间开始等待。填 0 时逐艘发送。</FieldDescription>
-    </Field>}
-    <Field>
-      <FieldLabel htmlFor={prefix + "-title"}>通知标题</FieldLabel>
-      <Input ref={titleInput} id={prefix + "-title"} value={template.title} maxLength={4000} disabled={busy}
-        onFocus={() => { lastField.current = "title"; }} onChange={event => updateField("title", event.target.value)}/>
-    </Field>
-    <Field>
-      <FieldLabel htmlFor={prefix + "-body"}>通知正文（Markdown）</FieldLabel>
-      <Textarea ref={bodyInput} id={prefix + "-body"} rows={7} value={template.body} maxLength={4000} disabled={busy}
-        onFocus={() => { lastField.current = "body"; }} onChange={event => updateField("body", event.target.value)}/>
-      <FieldDescription>点击占位符插入最近编辑的位置。列表类占位符插入正文。</FieldDescription>
-      <div className="subv-actions" aria-label="可用占位符">
-        {variables[kind].map(([name, label, bodyOnly]) => <Button key={name} type="button" size="sm" variant="outline" disabled={busy}
-          title={"{{" + name + "}}"} onClick={() => insertVariable(name, bodyOnly)}>{label}</Button>)}
-      </div>
-    </Field>
-    <div className="subv-actions">
-      <Button type="button" variant="outline" disabled={busy} onClick={() => void inspect("preview")}>
-        {pending === "preview" ? "正在生成预览…" : "预览"}
-      </Button>
-      <Button type="button" variant="outline" disabled={busy} onClick={() => void inspect("test")}>
-        {pending === "test" ? "正在发送…" : "发送测试通知"}
-      </Button>
-      <Button type="button" variant="ghost" disabled={busy} onClick={() => { clearFeedback(); onRestore(); }}>恢复默认模板</Button>
+  const variableGroups = [
+    { label: "通用变量", entries: sharedVariables },
+    { label: labels[kind] + "变量", entries: variables[kind] },
+  ];
+
+  return <div className="subv-notice-workspace" data-view={view}>
+    <div className="subv-notice-trigger">
+      <Field orientation="horizontal">
+        <Switch id={prefix + "-enabled"} checked={template.enabled} disabled={disabled}
+          onCheckedChange={enabled => onChange({ ...template, enabled })}/>
+        <FieldLabel htmlFor={prefix + "-enabled"}>启用{labels[kind]}通知</FieldLabel>
+      </Field>
+      {kind === "return" && <Field>
+        <FieldLabel htmlFor={prefix + "-window"}>合并等待时间（分钟）</FieldLabel>
+        <Input id={prefix + "-window"} type="number" min={0} max={60} step={1} disabled={disabled} className="subv:w-24"
+          value={mergeMinutes} onChange={event => onMerge(event.target.value)}/>
+        <FieldDescription>从同一部队最早的预计返航时间开始等待。填 0 时逐艘发送。</FieldDescription>
+      </Field>}
     </div>
-    {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
-    {result && <DeliveryResult result={result}/>}
-    {preview && <section className="subv-notice-preview" aria-label="通知预览" aria-live="polite">
-      <h4>{preview.title}</h4>
-      <div className="subv-notice-markdown">
-        <ReactMarkdown skipHtml remarkPlugins={[remarkGfm, remarkBreaks]} components={{
-          a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>,
-          img: ({ alt }) => <span>{alt || "图片"}</span>,
-          table: ({ children }) => <div className="subv:overflow-x-auto"><table>{children}</table></div>,
-        }}>{preview.body}</ReactMarkdown>
-      </div>
-    </section>}
-  </FieldGroup>;
+
+    <div className="subv-notice-view">
+      <ButtonGroup aria-label="通知模板视图">
+        <Button size="sm" type="button" variant={view === "edit" ? "secondary" : "outline"}
+          aria-pressed={view === "edit"} aria-controls={prefix + "-editor"} onClick={() => setView("edit")}>编辑</Button>
+        <Button size="sm" type="button" variant={view === "preview" ? "secondary" : "outline"}
+          aria-pressed={view === "preview"} aria-controls={prefix + "-preview"} onClick={() => setView("preview")}>预览</Button>
+      </ButtonGroup>
+    </div>
+
+    <div className="subv-notice-columns">
+      <section className="subv-notice-editor" id={prefix + "-editor"} aria-labelledby={prefix + "-editor-label"}>
+        <header className="subv-notice-section-heading">
+          <h4 id={prefix + "-editor-label"}>通知模板</h4>
+          <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={onRestore}>恢复默认模板</Button>
+        </header>
+        <FieldGroup className="subv:gap-4">
+          <Field>
+            <FieldLabel htmlFor={prefix + "-title"}>通知标题</FieldLabel>
+            <Input ref={titleInput} id={prefix + "-title"} value={title} maxLength={4000} disabled={disabled}
+              onFocus={() => { lastField.current = "title"; }} onChange={event => updateField("title", event.target.value)}/>
+          </Field>
+          <Field>
+            <div className="subv-notice-section-heading">
+              <FieldLabel htmlFor={prefix + "-body"}>通知正文（Markdown）</FieldLabel>
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button type="button" variant="outline" size="sm" disabled={disabled}/>}>
+                  <RiBracesLine data-icon="inline-start"/>插入变量
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="subv:w-max subv:min-w-44" finalFocus={() => {
+                  const target = variableTarget.current;
+                  variableTarget.current = null;
+                  return target ?? true;
+                }}>
+                  {variableGroups.map(({ label, entries }) => <DropdownMenuGroup key={label} aria-label={label}>
+                    <div className="subv:px-2 subv:py-1 subv:text-xs subv:font-medium subv:text-muted-foreground" aria-hidden="true">{label}</div>
+                    {entries.map(([name, description, bodyOnly]) => <DropdownMenuItem key={name}
+                      title={"{{" + name + "}}"} onClick={() => insertVariable(name, bodyOnly)}>
+                      {description}
+                    </DropdownMenuItem>)}
+                  </DropdownMenuGroup>)}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+            <Textarea ref={bodyInput} id={prefix + "-body"} rows={8} value={body} maxLength={4000} disabled={disabled}
+              className="subv-notice-body" onFocus={() => { lastField.current = "body"; }}
+              onChange={event => updateField("body", event.target.value)}/>
+            <FieldDescription>变量插入最近编辑的位置，列表变量插入正文。</FieldDescription>
+          </Field>
+        </FieldGroup>
+      </section>
+
+      <section className="subv-notice-preview-pane" id={prefix + "-preview"} aria-labelledby={prefix + "-preview-label"}>
+        <header className="subv-notice-section-heading">
+          <h4 id={prefix + "-preview-label"}><RiEyeLine aria-hidden="true"/>通知预览</h4>
+          <span className="subv-muted">示例数据 · 平台默认渠道</span>
+        </header>
+        {!previewCurrent && <p className="subv-muted" role="status">正在更新预览…</p>}
+        {previewError && <Alert variant="destructive"><AlertDescription>{previewError}</AlertDescription></Alert>}
+        {preview ? <article className="subv-notice-preview" aria-busy={!previewCurrent}>
+          <div className="subv-notice-preview-source"><RiNotification3Line aria-hidden="true"/>潜航控制台</div>
+          <h5>{preview.title}</h5>
+          <div className="subv-notice-markdown">
+            <ReactMarkdown skipHtml remarkPlugins={[remarkGfm, remarkBreaks]} components={{
+              a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>,
+              img: ({ alt }) => <span>{alt || "图片"}</span>,
+              table: ({ children }) => <div className="subv:overflow-x-auto"><table>{children}</table></div>,
+            }}>{preview.body}</ReactMarkdown>
+          </div>
+        </article> : !previewError && <Skeleton className="subv-detail-skeleton" aria-hidden="true"/>}
+        <div className="subv-notice-test">
+          <span className="subv-muted">测试会按平台默认渠道真实投递。</span>
+          <Button type="button" size="sm" variant="outline" disabled={disabled || sending || !previewCurrent || Boolean(previewError)}
+            onClick={() => void sendTest()}>
+            <RiSendPlaneLine data-icon="inline-start"/>{sending ? "正在发送…" : "发送测试通知"}
+          </Button>
+        </div>
+        {testError && <Alert variant="destructive"><AlertDescription>{testError}</AlertDescription></Alert>}
+        {result && <DeliveryResult result={result}/>}
+      </section>
+    </div>
+  </div>;
 }
 
 export function NotificationSettingsPanel() {
   const [draft, setDraft] = useState<NotificationSettings>();
   const [defaults, setDefaults] = useState<NotificationSettings>();
+  const [savedSettings, setSavedSettings] = useState<NotificationSettings>();
+  const [kind, setKind] = useState<NotificationKind>("income");
   const [mergeMinutes, setMergeMinutes] = useState("");
   const [revision, setRevision] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const dirty = draft && savedSettings && (
+    mergeMinutes !== String(savedSettings.mergeMinutes) ||
+    noticeKinds.some(key => {
+      const current = draft[key];
+      const original = savedSettings[key];
+      return current.title !== original.title || current.body !== original.body || current.enabled !== original.enabled;
+    })
+  );
 
   useEffect(() => {
     let current = true;
     void api.getNotificationSettings().then(({ settings, defaults }) => {
       if (!current) return;
       setDraft(settings);
+      setSavedSettings(settings);
       setDefaults(defaults);
       setMergeMinutes(String(settings.mergeMinutes));
     }, failure => {
@@ -180,7 +259,7 @@ export function NotificationSettingsPanel() {
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    if (!draft || saving) return;
+    if (!draft || !dirty || saving) return;
     setError("");
     setSaved(false);
     const minutes = Number(mergeMinutes);
@@ -190,8 +269,10 @@ export function NotificationSettingsPanel() {
     }
     setSaving(true);
     try {
-      setDraft(await api.saveNotificationSettings({ ...draft, mergeMinutes: minutes }));
-      setMergeMinutes(String(minutes));
+      const settings = await api.saveNotificationSettings({ ...draft, mergeMinutes: minutes });
+      setDraft(settings);
+      setSavedSettings(settings);
+      setMergeMinutes(String(settings.mergeMinutes));
       setSaved(true);
     } catch (failure) {
       setError(api.errorText(failure, "保存通知设置失败。"));
@@ -200,28 +281,33 @@ export function NotificationSettingsPanel() {
     }
   }
 
-  return <Panel title="通知配置" className="subv-settings-panel">
+  return <Panel title="通知配置" icon={RiNotification3Line} className="subv-notice-settings">
     <div className="subv-form">
-      <p className="subv-muted">通知使用平台默认渠道。预览和测试使用当前模板草稿与示例数据，测试会真实投递。</p>
-      {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
       {draft && defaults ? <form className="subv-form" onSubmit={save} noValidate>
-        <Tabs defaultValue="income">
+        <Tabs value={kind} onValueChange={value => { if (value === "income" || value === "return") setKind(value); }}>
           <TabsList aria-label="通知类型">
-            {noticeKinds.map(kind => <TabsTrigger key={kind} value={kind}>{labels[kind]}</TabsTrigger>)}
+            {noticeKinds.map(key => <TabsTrigger key={key} value={key}
+              aria-label={labels[key] + (draft[key].enabled ? "，已启用" : "，已关闭")}>
+              {labels[key]}
+              <span className="subv-notice-dot" data-enabled={draft[key].enabled} aria-hidden="true"/>
+            </TabsTrigger>)}
           </TabsList>
-          {noticeKinds.map(kind => <TabsContent key={kind} value={kind} className="subv:pt-4">
+          <TabsContent key={kind} value={kind} className="subv:min-w-0">
             <TemplateEditor kind={kind} template={draft[kind]}
               onChange={value => { setDraft(previous => previous && { ...previous, [kind]: value }); setSaved(false); }}
               onRestore={() => { setDraft(previous => previous && { ...previous, [kind]: { ...defaults[kind], enabled: previous[kind].enabled } }); setSaved(false); }}
               mergeMinutes={mergeMinutes} onMerge={value => { setMergeMinutes(value); setSaved(false); }} disabled={saving}/>
-          </TabsContent>)}
+          </TabsContent>
         </Tabs>
-        <div className="subv-actions">
-          <Button type="submit" disabled={saving}>{saving ? "正在保存…" : "保存通知设置"}</Button>
-          {saved && <span role="status">通知设置已保存</span>}
+        {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
+        <div className="subv-notice-footer">
+          <span className="subv-muted" role="status">{dirty ? "有未保存的更改" : saved ? "通知设置已保存" : ""}</span>
+          <Button type="submit" disabled={saving || !dirty}>{saving ? "正在保存…" : "保存通知设置"}</Button>
         </div>
-      </form> : error
-        ? <Button size="sm" variant="outline" onClick={() => { setError(""); setRevision(value => value + 1); }}>重试</Button>
+      </form> : error ? <>
+        <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>
+        <Button size="sm" variant="outline" onClick={() => { setError(""); setRevision(value => value + 1); }}>重试</Button>
+      </>
         : <Skeleton className="subv-detail-skeleton" aria-label="正在读取通知设置"/>}
     </div>
   </Panel>;
