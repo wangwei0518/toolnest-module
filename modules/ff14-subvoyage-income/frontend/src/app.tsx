@@ -233,7 +233,6 @@ export function ModuleApp() {
     .sort((a, b) => (a.nextCompletionTimestamp ?? 0) - (b.nextCompletionTimestamp ?? 0))[0];
   const knownMonths = lastDashboard?.data?.company.companyId === companyId ? lastDashboard.data.months : [];
   const months = [...new Set([today.slice(0, 7), activeMonth, ...knownMonths])].sort().reverse();
-  const yesterday = view?.yesterdayTotalGil ?? undefined;
 
   useEffect(() => {
     const timer = window.setInterval(() => setRevision(value => value + 1), 60_000);
@@ -305,8 +304,8 @@ export function ModuleApp() {
           : busy ? <div className="subv-skeleton"><Skeleton/><Skeleton/><Skeleton/></div>
           : tab === "overview" ? <>
               <div className="subv-overview">
-                <CurrentIncomeCard income={currentIncome ?? null} today={today}
-                  yesterday={yesterday} configured={!needsCompany} onOpen={openDay}/>
+                <CurrentIncomeCard income={currentIncome ?? null} previousTotal={view?.previousIncomeTotalGil ?? null}
+                  configured={!needsCompany} onOpen={openDay}/>
                 <CompanyCard company={company} onSettings={() => setTab("settings")}/>
                 <SummaryCard count={received} total={monthlyTotal} peak={peakReport} next={next}/>
               </div>

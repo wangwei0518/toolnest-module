@@ -262,6 +262,13 @@ LEFT JOIN company_members m ON m.company=c.id WHERE c.id=?`, id).Scan(&result.Co
 	}
 	if current != nil {
 		result.CurrentIncome = &incomeSummary{Date: current.Date, GeneratedAt: current.GeneratedAt, Trigger: current.Trigger, Total: current.Total}
+		var previous int64
+		err = tx.QueryRowContext(ctx, "SELECT total FROM daily WHERE company=? AND day<? ORDER BY day DESC LIMIT 1", id, current.Date).Scan(&previous)
+		if err == nil {
+			result.PreviousIncomeTotal = &previous
+		} else if !errors.Is(err, sql.ErrNoRows) {
+			return nil, err
+		}
 		if current.Date == today {
 			result.TodayReport = current
 		}

@@ -45,17 +45,17 @@ export function GilAmount({ value, format = gil }: { value: number | null; forma
   </span>;
 }
 
-export function CurrentIncomeCard({ income, today, yesterday, onOpen, configured }: {
-  income: IncomeSummary | null; today: string; yesterday: number | undefined; onOpen: (date: string) => void; configured: boolean;
+export function CurrentIncomeCard({ income, previousTotal, onOpen, configured }: {
+  income: IncomeSummary | null; previousTotal: number | null; onOpen: (date: string) => void; configured: boolean;
 }) {
-  const delta = income?.date === today && yesterday !== undefined && yesterday > 0 ? (income.totalGil - yesterday) / yesterday : null;
+  const delta = income && previousTotal !== null && previousTotal > 0 ? (income.totalGil - previousTotal) / previousTotal : null;
   return <Card className="subv-income">
     <CardHeader><CardTitle><h2>当前潜艇打捞总收入</h2></CardTitle></CardHeader>
     <CardContent className="subv-income-body">
       <div className="subv-income-total">{income ? number.format(income.totalGil) : "—"} <small>Gil</small></div>
       <div className="subv-income-meta">
         <span>NPC 估值</span>
-        {delta !== null && <span data-delta={delta < 0 ? "negative" : delta > 0 ? "positive" : "flat"}>较昨日 {delta > 0 ? "+" : ""}{percent.format(delta)}</span>}
+        {delta !== null && <span data-delta={delta < 0 ? "negative" : delta > 0 ? "positive" : "flat"}>较上次 {delta > 0 ? "+" : ""}{percent.format(delta)}</span>}
         {income && <Button variant="ghost" size="sm" onClick={() => onOpen(income.date)}>道具明细 <RiArrowRightLine data-icon="inline-end"/></Button>}
       </div>
       <p className="subv-muted subv-small">{income ? <>

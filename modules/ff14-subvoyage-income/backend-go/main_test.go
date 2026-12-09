@@ -168,7 +168,8 @@ func TestSnapshotsThroughRoutes(t *testing.T) {
 		t.Fatalf("backfilled income must count toward yesterday while preserving today's report: %+v", view)
 	}
 	if view.Latest == nil || view.Latest.Date != backfill.Date || view.CurrentIncome == nil ||
-		view.CurrentIncome.Date != s.Date || view.CurrentIncome.Total != 0 {
+		view.CurrentIncome.Date != s.Date || view.CurrentIncome.Total != 0 ||
+		view.PreviousIncomeTotal == nil || *view.PreviousIncomeTotal != amount {
 		t.Fatalf("current income must prefer today's report even when a backfill was generated later: %+v", view)
 	}
 	backfill.GeneratedAt = now.Add(6 * time.Minute)
@@ -221,7 +222,7 @@ func TestSnapshotsThroughRoutes(t *testing.T) {
 	if err := json.Unmarshal(call("GET", "/dashboard?companyId="+id, nil, true, "", http.StatusOK), &remaining); err != nil {
 		t.Fatal(err)
 	}
-	if remaining.TodayReport != nil || remaining.YesterdayTotal == nil || *remaining.YesterdayTotal != amount ||
+	if remaining.TodayReport != nil || remaining.YesterdayTotal == nil || *remaining.YesterdayTotal != amount || remaining.PreviousIncomeTotal != nil ||
 		len(remaining.Reports) != 1 || remaining.Reports[0].Date != "2026-11-26" || remaining.Fleet == nil ||
 		remaining.CurrentIncome == nil || remaining.CurrentIncome.Date != "2026-11-26" || remaining.CurrentIncome.Total != amount {
 		t.Fatalf("deletion must only remove the selected daily report: %+v", remaining)
@@ -234,6 +235,23 @@ func TestSnapshotsThroughRoutes(t *testing.T) {
 	}
 	if got := call("GET", "/reports/2026-11-27?companyId="+second.CompanyID, nil, true, "", http.StatusOK); string(bytes.TrimSpace(got)) == "null" {
 		t.Fatal("the same date for another company must be preserved")
+	}
+
+	now = now.AddDate(0, 0, 7)
+	older := backfill
+	older.Date = "2026-10-29"
+	older.GeneratedAt = now
+	older.Total = subtotal
+	older.Items = []item{{ID: 5060, Name: "玄钢锭", Quantity: 3, Price: &price, Subtotal: &subtotal}}
+	call("POST", "/public/reports", older, false, credentials["token"], http.StatusOK)
+	var afterGap dashboard
+	if err := json.Unmarshal(call("GET", "/dashboard?month=2026-12&companyId="+id, nil, true, "", http.StatusOK), &afterGap); err != nil {
+		t.Fatal(err)
+	}
+	if len(afterGap.Reports) != 0 || afterGap.TodayReport != nil || afterGap.YesterdayTotal != nil ||
+		afterGap.CurrentIncome == nil || afterGap.CurrentIncome.Date != backfill.Date ||
+		afterGap.PreviousIncomeTotal == nil || *afterGap.PreviousIncomeTotal != subtotal {
+		t.Fatalf("current and previous income must persist across missing days and the selected month: %+v", afterGap)
 	}
 }
 

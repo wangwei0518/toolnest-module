@@ -57,6 +57,7 @@ export interface Dashboard {
   months: string[];
   todayReport: Report | null;
   currentIncome: IncomeSummary | null;
+  previousIncomeTotalGil: number | null;
   yesterdayTotalGil: number | null;
   fleet: Fleet | null;
   reports: Report[];

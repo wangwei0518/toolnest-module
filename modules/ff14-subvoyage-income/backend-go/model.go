@@ -69,17 +69,18 @@ type company struct {
 	profile
 }
 type dashboard struct {
-	YesterdayTotal *int64         `json:"yesterdayTotalGil"`
-	Today          string         `json:"today"`
-	Now            time.Time      `json:"now"`
-	Month          string         `json:"month"`
-	Months         []string       `json:"months"`
-	Company        company        `json:"company"`
-	Latest         *snapshot      `json:"latest"`
-	TodayReport    *snapshot      `json:"todayReport"`
-	CurrentIncome  *incomeSummary `json:"currentIncome"`
-	Fleet          *fleet         `json:"fleet"`
-	Reports        []snapshot     `json:"reports"`
+	YesterdayTotal      *int64         `json:"yesterdayTotalGil"`
+	PreviousIncomeTotal *int64         `json:"previousIncomeTotalGil"`
+	Today               string         `json:"today"`
+	Now                 time.Time      `json:"now"`
+	Month               string         `json:"month"`
+	Months              []string       `json:"months"`
+	Company             company        `json:"company"`
+	Latest              *snapshot      `json:"latest"`
+	TodayReport         *snapshot      `json:"todayReport"`
+	CurrentIncome       *incomeSummary `json:"currentIncome"`
+	Fleet               *fleet         `json:"fleet"`
+	Reports             []snapshot     `json:"reports"`
 }
 
 func validCompany(s string) bool {
