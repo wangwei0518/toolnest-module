@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Dashboard, TrendPoint } from "@/types";
 import { calendar, displayMonth, gil, number, shiftDay } from "@/lib/income";
 import { GilAmount, Panel, SelectField } from "./presentation";
@@ -31,18 +32,23 @@ export function HeatMap({ view, today, month, total, onMonth, onDay }: {
     <SelectField label="热力图月份" value={month} onChange={onMonth} disabled={!view} options={months.map(value => ({ value, label: displayMonth(value) }))} />
   }>
     <div className="subv-heat-body">
-      <div className="subv-heat" aria-label="月度收入日历">
-        {weekdays.map(day => <span key={day} className="subv-weekday">{day}</span>)}
-        {dates.cells.map(date => {
-          const usable = date.startsWith(month) && date <= today;
-          const value = values.get(date);
-          const level = !usable ? "outside" : value === undefined ? "missing" : (heatBands.find(band => value >= band.min)?.level ?? "zero");
-          const label = date + (date > today ? " 未到日期" : !view ? " 等待首次上报" : value === undefined ? " 未上报" : " " + gil(value));
-          return <Button variant="ghost" size="sm" key={date} type="button" data-heat={level} className="subv-day"
-            disabled={!view || !usable} aria-current={date === today ? "date" : undefined} aria-label={label} title={label}
-            onClick={() => onDay(date)}>{Number(date.slice(8))}</Button>;
-        })}
-      </div>
+      <TooltipProvider delay={200}>
+        <div className="subv-heat" aria-label="月度收入日历">
+          {weekdays.map(day => <span key={day} className="subv-weekday">{day}</span>)}
+          {dates.cells.map(date => {
+            const usable = date.startsWith(month) && date <= today;
+            const value = values.get(date);
+            const level = !usable ? "outside" : value === undefined ? "missing" : (heatBands.find(band => value >= band.min)?.level ?? "zero");
+            const label = date + (date > today ? " 未到日期" : !view ? " 等待首次上报" : value === undefined ? " 未上报" : " " + gil(value));
+            return <Tooltip key={date}>
+              <TooltipTrigger render={<Button variant="ghost" size="sm" type="button" data-heat={level} className="subv-day"
+                disabled={!view || !usable} aria-current={date === today ? "date" : undefined} aria-label={label}
+                onClick={() => onDay(date)}/>}>{Number(date.slice(8))}</TooltipTrigger>
+              <TooltipContent>{label}</TooltipContent>
+            </Tooltip>;
+          })}
+        </div>
+      </TooltipProvider>
       <dl className="subv-heat-legend">
         <dt>当月总收入</dt><dd className="subv-gold subv-month-total"><GilAmount value={total}/></dd>
         <dt>已上报日均</dt><dd>{total !== null && received ? gil(Math.round(total / received)) : "—"}</dd>
