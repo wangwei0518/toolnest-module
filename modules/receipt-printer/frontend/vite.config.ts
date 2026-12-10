@@ -4,7 +4,8 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { isToolNestReactSharedDependency } from "@toolnest/react-module-sdk/vite";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  define: command === "build" ? { "process.env.NODE_ENV": JSON.stringify("production") } : {},
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -28,4 +29,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
