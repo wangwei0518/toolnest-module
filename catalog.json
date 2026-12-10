@@ -99,6 +99,38 @@
       }
     },
     {
+      "id": "receipt-printer",
+      "name": "小票打印机",
+      "version": "0.1.0",
+      "description": "随机生成小票，体验出纸、撕票与票堆翻阅。",
+      "author": "ToolNest",
+      "icon": "task",
+      "minimum_core_version": ">=0.1.0",
+      "release_notes": "由 module-release-104-1-10e457e 发布。",
+      "tags": [
+        "ToolNest",
+        "模块"
+      ],
+      "published_at": "2026-12-10T11:07:14.764Z",
+      "packages": {
+        "linux/amd64": {
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-104-1-10e457e/receipt-printer-0.1.0-linux-amd64.tnmod",
+          "sha256": "b39e565339157cfdc5ac53cc67d48e76ddc0ae31ce7894906c580ec2ecdff81e",
+          "size_bytes": 2864866
+        },
+        "linux/arm64": {
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-104-1-10e457e/receipt-printer-0.1.0-linux-arm64.tnmod",
+          "sha256": "fb681443126da5183caaaa65fc827094ad611bc42ce4a42af8386cadc3e8265c",
+          "size_bytes": 2595239
+        },
+        "windows/amd64": {
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-104-1-10e457e/receipt-printer-0.1.0-windows-amd64.tnmod",
+          "sha256": "9c34ee7e8451498edee39797eff7b706372df5abe11824693f0030508c421f52",
+          "size_bytes": 2942220
+        }
+      }
+    },
+    {
       "id": "temporary-transfer",
       "name": "文件邮局",
       "version": "0.1.25",
