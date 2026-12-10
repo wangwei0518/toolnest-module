@@ -30,7 +30,8 @@ const catalogFile = 'catalog.json'
 const lastPublished = gitLines(['log', '-1', '--format=%H', '--', catalogFile])[0]
 const base = resolveBase(lastPublished || requestedBase, head)
 const changedFiles = base ? gitLines(['diff', '--name-only', `${base}..${head}`]) : []
-const sharedInputsChanged = changedFiles.some(isSharedReleaseInput)
+const lockfileChanges = changedFiles.includes('pnpm-lock.yaml') ? getLockfileChanges(base, head) : []
+const sharedInputsChanged = lockfileChanges === null || changedFiles.some(isSharedReleaseInput)
 const previous = JSON.parse(readFileSync(catalogFile, 'utf8'))
 const existingV2 = previous.schema_version === 2
 const plan = []
@@ -45,7 +46,8 @@ console.log(`[release] 对比范围：${base ?? '无可用基线，按当前版�
 for (const moduleDir of moduleDirs) {
   const manifestPath = `modules/${moduleDir}/manifest.json`
   const manifest = JSON.parse(readFileSync(path.join(rootDir, manifestPath), 'utf8'))
-  const moduleChanged = changedFiles.some((file) => file.startsWith(`modules/${moduleDir}/`))
+  const moduleChanged = lockfileChanges?.includes(moduleDir)
+    || changedFiles.some((file) => file.startsWith(`modules/${moduleDir}/`))
   const versionChanged = base ? manifestVersionAt(base, manifestPath) !== manifest.version : true
   const targets = manifest.runtime?.kind === 'native' ? Object.keys(manifest.runtime.executables) :
     manifest.id === 'xiaomi-rear-wallpaper' ? ['linux/amd64', 'linux/arm64', 'windows/amd64'] : []
@@ -86,7 +88,42 @@ function manifestVersionAt(revision, manifestPath) {
 function isSharedReleaseInput(file) {
   return file.startsWith('packages/')
     || file === 'scripts/bundle-backend.mjs'
-    || ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml'].includes(file)
+    || ['package.json', 'pnpm-workspace.yaml'].includes(file)
+}
+
+function getLockfileChanges(base, head) {
+  const previous = readLockfile(base)
+  const current = readLockfile(head)
+  if (!previous || !current || previous.shared !== current.shared) return null
+
+  const affectedModules = new Set()
+  for (const importer of new Set([...previous.importers.keys(), ...current.importers.keys()])) {
+    if (previous.importers.get(importer) === current.importers.get(importer)) continue
+    const module = /^modules\/([^/]+)\/(?:frontend|backend)$/.exec(importer)
+    if (!module) return null
+    affectedModules.add(module[1])
+  }
+  return [...affectedModules]
+}
+
+// Compare importer entries separately from shared resolutions and settings.
+function readLockfile(revision) {
+  const result = spawnSync('git', ['show', `${revision}:pnpm-lock.yaml`], {
+    cwd: rootDir,
+    encoding: 'utf8',
+  })
+  if (result.status !== 0) return null
+  const match = /^importers:\n([\s\S]*?)(?=^[^\s]|(?![\s\S]))/m.exec(result.stdout)
+  if (!match) return null
+  const body = match[1]
+  const entries = [...body.matchAll(/^  ([^\s:][^:\n]*):(?: +\{\})? *$/gm)]
+  if (entries.length === 0 || body.slice(0, entries[0].index).trim()) return null
+  const importers = new Map(entries.map((entry, index) => [
+    entry[1],
+    body.slice(entry.index, entries[index + 1]?.index).trimEnd(),
+  ]))
+  const shared = result.stdout.slice(0, match.index) + result.stdout.slice(match.index + match[0].length)
+  return { importers, shared }
 }
 
 function gitLines(args) {

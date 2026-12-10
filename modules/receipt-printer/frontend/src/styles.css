@@ -1,0 +1,382 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.tn-receipt-printer {
+  container-type: inline-size;
+  --demo-warmth: var(--color-amber-100);
+  background: color-mix(in oklab, var(--background), var(--demo-warmth) 6%);
+  color: var(--foreground);
+  /* The dragged sheet can cross the stack and the stage without widening the page. */
+  overflow-x: clip;
+}
+
+@keyframes tn-receipt-feed {
+  from { translate: 0 -100%; }
+  to { translate: 0 0; }
+}
+
+@keyframes tn-receipt-settle {
+  0%, 48%, 100% { rotate: 0deg; }
+  68% { rotate: -0.7deg; }
+  83% { rotate: 0.28deg; }
+  94% { rotate: -0.08deg; }
+}
+
+@keyframes tn-receipt-pin-transfer {
+  from { transform: translate(var(--release-x), var(--release-y)) rotate(var(--release-angle)); }
+  to { transform: translate(0, 0) rotate(-2deg); }
+}
+
+@keyframes tn-receipt-unpin {
+  from { transform: translateY(var(--stack-pull, 0px)) rotate(-2deg); }
+  to { transform: translateY(30%) rotate(4deg); opacity: 0; }
+}
+
+@keyframes tn-receipt-send-to-back {
+  from { transform: translateX(var(--slide-from, 0px)) rotate(-2deg); z-index: 30; }
+  49% { transform: translateX(var(--slide-offset)) rotate(-2deg); z-index: 30; animation-timing-function: steps(1, end); }
+  50% { transform: translateX(var(--slide-offset)) rotate(-2deg); z-index: 0; }
+  to { transform: translate(var(--layer-x), var(--layer-y)) rotate(var(--layer-angle)); z-index: 0; }
+}
+
+@keyframes tn-receipt-pin-press {
+  from { transform: translateY(calc(var(--spacing) * -2)) scale(1.15); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@scope (.tn-receipt-printer) {
+  .receipt-stage {
+    --grid-line: color-mix(in oklab, var(--border), transparent 41%);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: calc(var(--spacing) * 5) calc(var(--spacing) * 5);
+    border-color: var(--border);
+  }
+
+  .receipt-printer {
+    --machine-width: calc(var(--spacing) * 92);
+    --output-inset: calc(var(--spacing) * 12);
+    --paper-width: calc(var(--machine-width) - var(--output-inset));
+    --paper-surface: color-mix(in oklab, var(--color-white), var(--demo-warmth) 22%);
+    --paper-ink: var(--color-zinc-950);
+    --paper-rule: var(--color-zinc-500);
+    --shadow-tint: color-mix(in oklab, var(--color-black), transparent 85%);
+    --lifted-paper-shadow: color-mix(in oklab, var(--color-black), transparent 73%);
+    --tooth-depth: calc(var(--spacing) * 1.25);
+    --tooth-width: calc(var(--tooth-depth) * 2);
+    --stack-step: calc(var(--spacing) * 1.75);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'machine' 'controls' 'pinboard';
+  }
+
+  .receipt-machine {
+    --device-surface: color-mix(in oklab, var(--color-zinc-900), var(--color-zinc-700) 55%);
+    --device-ink: var(--color-zinc-50);
+    --slot: var(--color-zinc-950);
+    grid-area: machine;
+    max-inline-size: var(--machine-width);
+  }
+
+  .receipt-controls {
+    grid-area: controls;
+  }
+
+  .receipt-pinboard {
+    grid-area: pinboard;
+    inline-size: min(calc(100% - var(--output-inset)), var(--paper-width));
+    min-inline-size: 0;
+    margin-block-start: calc(var(--spacing) * 4);
+  }
+
+  .receipt-pinboard:empty {
+    margin-block-start: 0;
+  }
+
+  .receipt-stack-sizing {
+    grid-area: 1 / 1;
+    pointer-events: none;
+  }
+
+  .receipt-pinned-card {
+    --layer-x: calc(var(--spacing) * var(--stack-layer) * 0.7);
+    --layer-y: calc(var(--stack-step) * var(--stack-layer));
+    --layer-angle: calc(-2deg + var(--stack-layer) * 1.35deg);
+    z-index: var(--stack-order);
+    grid-area: 1 / 1;
+    align-self: start;
+    translate: var(--stack-swipe, 0px) 0;
+    transform: translate(var(--layer-x), calc(var(--layer-y) + var(--stack-pull, 0px))) rotate(var(--layer-angle));
+    transform-origin: center top;
+    filter: drop-shadow(0 6px 8px var(--shadow-tint));
+    transition:
+      translate var(--motion-fast) var(--motion-ease),
+      transform var(--motion-normal) var(--motion-ease),
+      opacity var(--motion-fast) var(--motion-ease);
+  }
+
+  .receipt-pinned-card[data-stack-visible='false'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .receipt-pinned-card[data-dragging],
+  .receipt-pinned-card[data-slide] {
+    transition: none;
+  }
+
+  .receipt-pinned-card[data-slide='left'] {
+    --slide-offset: -120%;
+  }
+
+  .receipt-pinned-card[data-slide='right'] {
+    --slide-offset: 120%;
+  }
+
+  .receipt-pinned-card[data-dragging='x'],
+  .receipt-pinned-card[data-slide] {
+    z-index: 30;
+    filter: none;
+    box-shadow:
+      0 calc(var(--spacing) * 2) calc(var(--spacing) * 5) calc(var(--spacing) * -1) var(--lifted-paper-shadow),
+      0 0 calc(var(--spacing) * 1.5) var(--shadow-tint);
+  }
+
+  .receipt-pinned-card[data-slide] {
+    pointer-events: none;
+    animation: tn-receipt-send-to-back 320ms cubic-bezier(.25, .68, .4, 1) both;
+  }
+
+  .receipt-stack-controls {
+    margin-block-start: calc(var(--spacing) * 3 + var(--stack-step) * var(--stack-depth));
+  }
+
+  .receipt-stack-target {
+    z-index: 32;
+    cursor: grab;
+    touch-action: pinch-zoom;
+  }
+
+  .receipt-stack-target:active {
+    cursor: grabbing;
+  }
+
+  .receipt-stack-target[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .receipt-pin {
+    z-index: 31;
+    inset-block-start: calc(var(--spacing) * -1.75);
+    inset-inline-start: 50%;
+    inline-size: calc(var(--spacing) * 4.75);
+    block-size: calc(var(--spacing) * 4.5);
+    translate: -50% 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: linear-gradient(157deg, var(--color-zinc-200) 10%, var(--color-zinc-400) 53%,
+      var(--color-zinc-500) 74%, var(--color-zinc-600) 91%, var(--color-zinc-500));
+    box-shadow: calc(var(--spacing) * 0.12) calc(var(--spacing) * 0.29) calc(var(--spacing) * 0.38) calc(var(--spacing) * -0.16) var(--lifted-paper-shadow);
+  }
+
+  .receipt-pin::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--spacing) * 0.27) calc(var(--spacing) * 0.39) calc(var(--spacing) * 0.82);
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 1px 2px, color-mix(in oklab, var(--color-zinc-700), transparent 84%) 0.35px, transparent 0.75px) 0 0 / 3px 4px,
+      radial-gradient(circle at 3px 1px, color-mix(in oklab, var(--color-white), transparent 74%) 0.4px, transparent 0.85px) 1px 1px / 5px 3px,
+      radial-gradient(ellipse at 33% 25%, var(--color-zinc-200), var(--color-zinc-300) 54%, var(--color-zinc-400));
+    box-shadow:
+      inset 0 calc(var(--spacing) * 0.15) color-mix(in oklab, var(--color-zinc-100), transparent 45%),
+      inset 0 calc(var(--spacing) * -0.15) color-mix(in oklab, var(--color-zinc-600), transparent 70%);
+  }
+
+  .receipt-housing {
+    background: linear-gradient(165deg, var(--device-surface), var(--color-zinc-800));
+    color: var(--device-ink);
+    box-shadow: inset 0 1px var(--color-zinc-600), 0 6px 14px var(--shadow-tint);
+    border: 1px solid var(--color-zinc-600);
+  }
+
+  .receipt-slot {
+    background: var(--slot);
+    inset-inline: calc(var(--spacing) * 4);
+    inset-block-end: calc(var(--spacing) * 2);
+    block-size: calc(var(--spacing) * 1.5);
+    box-shadow: 0 1px var(--color-zinc-600);
+  }
+
+  .receipt-indicator {
+    background: var(--color-zinc-400);
+  }
+
+  [data-phase='ready'] .receipt-indicator {
+    background: var(--color-green-400);
+    box-shadow: 0 0 calc(var(--spacing) * 2) var(--color-green-500);
+  }
+
+  [data-phase='printing'] .receipt-indicator {
+    background: var(--color-amber-300);
+  }
+
+  .receipt-output {
+    inline-size: calc(100% - var(--output-inset));
+    margin-block-start: calc(var(--spacing) * -2.5);
+    padding-block-end: calc(var(--spacing) * 7);
+    /* This crop is the paper slot. Extra space at the sides preserves the paper shadow. */
+    clip-path: inset(0 -3rem -1rem);
+  }
+
+  .receipt-pull {
+    transform: translateY(var(--pull, 0px)) rotate(var(--pull-angle, 0deg));
+    transform-origin: center top;
+    transition: transform var(--motion-fast) var(--motion-ease);
+    filter: drop-shadow(0 6px 8px var(--shadow-tint));
+  }
+
+  .receipt-grabbable {
+    cursor: grab;
+    touch-action: pan-x pinch-zoom;
+  }
+
+  .receipt-pull[data-dragging='true'] {
+    cursor: grabbing;
+    user-select: none;
+    transition: none;
+  }
+
+  .receipt-paper {
+    background: var(--paper-surface);
+    color: var(--paper-ink);
+    line-height: 1.5;
+    mask:
+      linear-gradient(black 0 0) top / 100% calc(100% - var(--tooth-depth) + 1px) no-repeat,
+      conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0)
+        bottom / var(--tooth-width) calc(var(--tooth-depth) + 1px) repeat-x;
+  }
+
+  .receipt-items,
+  .receipt-total {
+    border-color: var(--paper-rule);
+  }
+
+  .receipt-barcode {
+    inline-size: calc(var(--spacing) * 40);
+  }
+
+  [data-phase='printing'] .receipt-pull {
+    --feed-duration: 1280ms;
+    animation:
+      tn-receipt-feed var(--feed-duration) cubic-bezier(.32, .12, .32, 1) both,
+      tn-receipt-settle var(--feed-duration) ease-in-out both;
+  }
+
+  .receipt-pinned-card[data-in-flight='true'] {
+    z-index: 30;
+    animation: tn-receipt-pin-transfer 510ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  .receipt-pinned-card[data-removing='true'] {
+    z-index: 30;
+    animation: tn-receipt-unpin 280ms cubic-bezier(.42, 0, .64, 1) both;
+  }
+
+  [data-phase='tearing'] .receipt-stack[data-single='true'] .receipt-pin {
+    opacity: 0;
+  }
+
+  [data-phase='empty'] .receipt-stack[data-single='true'] .receipt-pin {
+    animation: tn-receipt-pin-press var(--motion-fast) var(--motion-ease) both;
+  }
+
+  .receipt-pinned-card .receipt-paper {
+    mask:
+      linear-gradient(black 0 0) center / 100% calc(100% - var(--tooth-depth) * 2 + 2px) no-repeat,
+      conic-gradient(from 135deg at 50% 0%, black 90deg, transparent 0)
+        top / var(--tooth-width) calc(var(--tooth-depth) + 1px) repeat-x,
+      conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0)
+        bottom / var(--tooth-width) calc(var(--tooth-depth) + 1px) repeat-x;
+  }
+
+  [data-phase='tearing'] .receipt-output,
+  [data-phase='empty'] .receipt-output {
+    visibility: hidden;
+  }
+
+  @container (width >= 40rem) {
+    .receipt-printer {
+      max-inline-size: calc(var(--spacing) * 202);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      grid-template-areas: 'machine pinboard' 'controls pinboard';
+      align-items: start;
+    }
+
+    .receipt-pinboard {
+      margin-block-start: calc(var(--spacing) * 14);
+    }
+  }
+
+  @container (width < 40rem) {
+    [data-phase='tearing'] .receipt-output,
+    [data-phase='empty'] .receipt-output {
+      display: none;
+    }
+  }
+
+  @media (max-height: 650px) {
+    .receipt-stage {
+      gap: calc(var(--spacing) * 4);
+      padding-block: calc(var(--spacing) * 4);
+    }
+
+    .receipt-printer {
+      row-gap: calc(var(--spacing) * 3);
+    }
+
+    .receipt-paper {
+      gap: calc(var(--spacing) * 2);
+      padding-block: calc(var(--spacing) * 3);
+    }
+
+    .receipt-output {
+      padding-block-end: calc(var(--spacing) * 5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .receipt-printer .receipt-pull,
+    .receipt-printer .receipt-pinned-card,
+    .receipt-printer .receipt-pin {
+      animation-duration: 1ms;
+      transition: none;
+    }
+  }
+}

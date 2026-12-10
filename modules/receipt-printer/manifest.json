@@ -1,0 +1,56 @@
+{
+  "platform": "toolnest-react-backend",
+  "manifest_version": 1,
+  "id": "receipt-printer",
+  "name": "小票打印机",
+  "version": "0.1.0",
+  "description": "随机生成小票，体验出纸、撕票与票堆翻阅。",
+  "author": "ToolNest",
+  "icon": "task",
+  "minimum_core_version": ">=0.1.0",
+  "runtime": {
+    "kind": "native",
+    "transport": "http",
+    "startup": "lazy",
+    "startup_timeout_ms": 5000,
+    "shutdown_timeout_ms": 2000,
+    "request_timeout_ms": 5000,
+    "restart_policy": "on-failure",
+    "max_restart_count": 3,
+    "public_paths": [],
+    "executables": {
+      "linux/amd64": "backend/bin/receipt-printer-linux-amd64",
+      "linux/arm64": "backend/bin/receipt-printer-linux-arm64",
+      "windows/amd64": "backend/bin/receipt-printer-windows-amd64.exe"
+    },
+    "http_shutdown": true
+  },
+  "api": {
+    "base_path": "/api/v1/modules/receipt-printer"
+  },
+  "frontend": {
+    "framework": "react",
+    "entry": "frontend/dist/index.js",
+    "style": "frontend/dist/style.css",
+    "shared_dependencies": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "@toolnest/react-module-sdk"
+    ]
+  },
+  "permissions": [
+    "receipt.printer.read"
+  ],
+  "capabilities": [],
+  "menus": [
+    {
+      "key": "receipt-printer",
+      "label": "小票打印机",
+      "path": "",
+      "icon": "task",
+      "order": 100
+    }
+  ],
+  "settings": []
+}
