@@ -3,7 +3,7 @@
   "manifest_version": 1,
   "id": "receipt-printer",
   "name": "小票打印机",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "随机生成小票，体验出纸、撕票与票堆翻阅。",
   "author": "ToolNest",
   "icon": "task",

@@ -199,8 +199,12 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
     return receiptHistory[(selectedIndex + step + receiptHistory.length) % receiptHistory.length]
   }
 
-  function showReceipt(direction: SlideDirection, fromX = 0) {
-    const next = adjacentReceipt(direction)
+  function swipeTarget(direction: SlideDirection) {
+    // A left swipe reveals the sheet that is already directly beneath the top sheet.
+    return direction === 'left' ? backgroundReceipts.at(-1) : adjacentReceipt(direction)
+  }
+
+  function showReceipt(direction: SlideDirection, fromX = 0, next = swipeTarget(direction)) {
     if (stackBusy || drag.current || stackDrag.current || !selected || !next || next.id === selected.id) return
     setSwipePreviewId(null)
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTurningPage({ page: selected, direction, fromX })
@@ -244,13 +248,16 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
     }
     if (gesture.axis === null) return
     if (gesture.axis === 'x') {
-      const preview = adjacentReceipt(deltaX < 0 ? 'left' : 'right')
-      const previewId = preview?.id ?? null
+      const direction = deltaX < 0 ? 'left' : 'right'
+      const target = swipeTarget(direction)
+      const previewId = direction === 'right' && target?.id !== backgroundReceipts.at(-1)?.id
+        ? target?.id ?? null
+        : null
       if (previewId !== gesture.previewId) {
         gesture.previewId = previewId
         setSwipePreviewId(previewId)
       }
-      gesture.offset = preview ? Math.max(-gesture.width, Math.min(gesture.width, deltaX)) : 28 * Math.tanh(deltaX / 100)
+      gesture.offset = target ? Math.max(-gesture.width, Math.min(gesture.width, deltaX)) : 28 * Math.tanh(deltaX / 100)
     } else {
       gesture.offset = Math.min(tearDistance, Math.max(0, deltaY)) * 0.45
     }
@@ -285,7 +292,7 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
     const fromX = Number.parseFloat(card.style.getPropertyValue('--stack-swipe')) || 0
     card.style.removeProperty('--stack-swipe')
     const direction = deltaX < 0 ? 'left' : 'right'
-    if (event.type === 'pointerup' && axis === 'x' && Math.abs(deltaX) >= swipeDistance && adjacentReceipt(direction)) {
+    if (event.type === 'pointerup' && axis === 'x' && Math.abs(deltaX) >= swipeDistance && swipeTarget(direction)) {
       showReceipt(direction, fromX)
     } else if (fromX === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setSwipePreviewId(null)
@@ -348,6 +355,7 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
                     data-in-flight={inFlight}
                     data-removing={isRemoving}
                     data-slide={isTurning ? turningPage?.direction : undefined}
+                    data-slide-hidden={isTurning && pinnedReceipts.length > visibleStackSize ? true : undefined}
                     data-current={id === selectedId}
                     data-stack-visible={depth !== undefined || isPreview || isTurning}
                     aria-hidden={isTurning || depth !== (phase === 'tearing' || removingId !== null ? 1 : 0)}
@@ -385,9 +393,9 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
               />
             </div>
             <div className="receipt-stack-controls flex flex-wrap items-center justify-center gap-2" style={{ '--stack-depth': Math.min(pinnedReceipts.length, visibleStackSize) - 1 } as CSSProperties}>
-              <Button size="icon" variant="ghost" aria-label="上一张" focusableWhenDisabled disabled={stackBusy || pinnedReceipts.length < 2} onClick={() => showReceipt('right')}><RiArrowLeftSLine /></Button>
+              <Button size="icon" variant="ghost" aria-label="上一张" focusableWhenDisabled disabled={stackBusy || pinnedReceipts.length < 2} onClick={() => showReceipt('right', 0, adjacentReceipt('right'))}><RiArrowLeftSLine /></Button>
               <p className="text-xs text-muted-foreground tabular-nums" aria-live="polite">第 {selectedIndex + 1} / {pinnedReceipts.length} 张</p>
-              <Button size="icon" variant="ghost" aria-label="下一张" focusableWhenDisabled disabled={stackBusy || pinnedReceipts.length < 2} onClick={() => showReceipt('left')}><RiArrowRightSLine /></Button>
+              <Button size="icon" variant="ghost" aria-label="下一张" focusableWhenDisabled disabled={stackBusy || pinnedReceipts.length < 2} onClick={() => showReceipt('left', 0, adjacentReceipt('left'))}><RiArrowRightSLine /></Button>
               <Button variant="outline" onClick={removeSelected} disabled={stackBusy}>撕落这张</Button>
             </div>
           </>

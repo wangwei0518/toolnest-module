@@ -61,7 +61,7 @@
   from { transform: translateX(var(--slide-from, 0px)) rotate(-2deg); z-index: 30; }
   49% { transform: translateX(var(--slide-offset)) rotate(-2deg); z-index: 30; animation-timing-function: steps(1, end); }
   50% { transform: translateX(var(--slide-offset)) rotate(-2deg); z-index: 0; }
-  to { transform: translate(var(--layer-x), var(--layer-y)) rotate(var(--layer-angle)); z-index: 0; }
+  to { transform: translate(var(--layer-x), var(--layer-y)) rotate(var(--layer-angle)); z-index: 0; opacity: var(--slide-end-opacity, 1); }
 }
 
 @keyframes tn-receipt-pin-press {
@@ -152,6 +152,10 @@
 
   .receipt-pinned-card[data-slide='left'] {
     --slide-offset: -120%;
+  }
+
+  .receipt-pinned-card[data-slide-hidden] {
+    --slide-end-opacity: 0;
   }
 
   .receipt-pinned-card[data-slide='right'] {
