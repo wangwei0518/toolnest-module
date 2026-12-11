@@ -22,6 +22,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /notifications/test", notificationTest(os.Getenv("TOOLNEST_PLUGIN_PLATFORM_API_URL"), token))
 	reply := func(w http.ResponseWriter, data map[string]any) {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(data)

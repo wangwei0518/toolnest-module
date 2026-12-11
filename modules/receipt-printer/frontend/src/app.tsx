@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import type { ToolNestModuleContext } from '@toolnest/react-module-sdk'
+import { Button } from '@/components/ui/button'
+import type { Receipt } from './receipt-data'
 
 import { ModuleLayout } from './components/module-layout'
 import { ReceiptPrinter } from './components/receipt-printer'
@@ -23,7 +26,12 @@ const menu = [
   { name: '黄油可颂', unitPrice: 1500 },
 ]
 
-export function ModuleApp() {
+type AppContext = Pick<ToolNestModuleContext, 'apiClient' | 'notify'>
+
+export function ModuleApp({ apiClient, notify }: AppContext) {
+  const [exporting, setExporting] = useState(false)
+  const [testing, setTesting] = useState(false)
+  const [testResult, setTestResult] = useState<{ message: string }>()
   const [receipt, setReceipt] = useState(() => {
     const date = new Date().toLocaleDateString('sv-SE')
     return { ...sampleReceipt, date, reference: `${date.replaceAll('-', '')}0000` }
@@ -46,9 +54,41 @@ export function ModuleApp() {
     })
   }
 
+  async function exportReceipt(receiptToExport: Receipt, copyNumber?: number) {
+    setExporting(true)
+    try {
+      const { downloadReceiptPng } = await import('./receipt-png')
+      await downloadReceiptPng(receiptToExport, copyNumber)
+    } catch {
+      notify({ type: 'error', content: '小票 PNG 生成失败，请重试。' })
+    } finally {
+      setExporting(false)
+    }
+  }
+
+  async function testNotification() {
+    setTesting(true)
+    setTestResult(undefined)
+    try {
+      setTestResult(await apiClient.post<{ message: string }>('/modules/receipt-printer/notifications/test'))
+    } catch {
+      setTestResult({ message: '未收到测试结果，请检查平台通知中心的投递记录。' })
+    } finally {
+      setTesting(false)
+    }
+  }
+
   return (
     <ModuleLayout>
-      <ReceiptPrinter receipt={receipt} onPrint={printReceipt} />
+      <ReceiptPrinter receipt={receipt} onPrint={printReceipt} onExport={exportReceipt} exporting={exporting} />
+      <div className="grid justify-items-center gap-2">
+        <Button variant="outline" disabled={testing} onClick={() => void testNotification()}>
+          {testing ? '正在测试…' : '发送 QQ Bot 文字测试'}
+        </Button>
+        <p role="status" className="text-center text-xs text-muted-foreground">
+          {testResult?.message}
+        </p>
+      </div>
     </ModuleLayout>
   )
 }

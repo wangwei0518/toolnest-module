@@ -2,15 +2,9 @@ import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react'
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type AnimationEvent, type CSSProperties, type PointerEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { barcode, formatAmount, type Receipt } from '../receipt-data'
 
 type Phase = 'ready' | 'printing' | 'tearing' | 'empty'
-
-interface Receipt {
-  shop: string
-  date: string
-  reference: string
-  items: readonly { name: string; quantity: number; unitPrice: number }[]
-}
 
 interface PinnedReceipt {
   id: number
@@ -40,10 +34,6 @@ const phaseLabels: Record<Phase, string> = {
 const tearDistance = 64
 const swipeDistance = 48
 const visibleStackSize = 4
-const money = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY' })
-const formatAmount = (cents: number) => money.format(cents / 100)
-const barcode = '2131132121122312312123112321123221211221121321212211212132111221'
-
 const ReceiptPaper = memo(function ReceiptPaper({ receipt, copyNumber }: { receipt: Receipt; copyNumber?: number }) {
   const total = receipt.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
 
@@ -81,7 +71,12 @@ const ReceiptPaper = memo(function ReceiptPaper({ receipt, copyNumber }: { recei
   )
 })
 
-export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint: () => void }) {
+export function ReceiptPrinter({ receipt, onPrint, onExport, exporting }: {
+  receipt: Receipt
+  onPrint: () => void
+  onExport: (receipt: Receipt, copyNumber?: number) => void
+  exporting: boolean
+}) {
   const [phase, setPhase] = useState<Phase>('ready')
   const [dragging, setDragging] = useState(false)
   const [pinnedReceipts, setPinnedReceipts] = useState<PinnedReceipt[]>([])
@@ -329,6 +324,7 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
       <div className="receipt-controls flex flex-wrap justify-center gap-3">
         <Button className="h-10 min-w-28 px-4" onClick={print} disabled={busy || dragging}>打印小票</Button>
         <Button className="h-10 min-w-28 px-4" variant="outline" onClick={tear} disabled={!canTear || stackBusy || dragging}>撕下小票</Button>
+        <Button className="h-10 px-4" variant="outline" onClick={() => onExport(receipt)} disabled={!canTear || stackBusy || dragging || exporting}>导出 PNG</Button>
       </div>
       <div className="receipt-pinboard" role={pinnedReceipts.length ? 'region' : undefined} aria-label={pinnedReceipts.length ? '已固定的小票' : undefined}>
         {selected && (
@@ -397,6 +393,7 @@ export function ReceiptPrinter({ receipt, onPrint }: { receipt: Receipt; onPrint
               <p className="text-xs text-muted-foreground tabular-nums" aria-live="polite">第 {selectedIndex + 1} / {pinnedReceipts.length} 张</p>
               <Button size="icon" variant="ghost" aria-label="下一张" focusableWhenDisabled disabled={stackBusy || pinnedReceipts.length < 2} onClick={() => showReceipt('left', 0, adjacentReceipt('left'))}><RiArrowRightSLine /></Button>
               <Button variant="outline" onClick={removeSelected} disabled={stackBusy}>撕落这张</Button>
+              <Button variant="outline" onClick={() => onExport(selected.receipt, selected.id)} disabled={stackBusy || exporting}>导出这张 PNG</Button>
             </div>
           </>
         )}
