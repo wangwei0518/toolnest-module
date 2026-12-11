@@ -101,32 +101,32 @@
     {
       "id": "receipt-printer",
       "name": "小票打印机",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "随机生成小票，体验出纸、撕票与票堆翻阅。",
       "author": "ToolNest",
       "icon": "task",
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-104-1-10e457e 发布。",
+      "release_notes": "由 module-release-105-1-b1401dc 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-10T11:07:14.764Z",
+      "published_at": "2026-12-11T01:59:26.123Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-104-1-10e457e/receipt-printer-0.1.0-linux-amd64.tnmod",
-          "sha256": "b39e565339157cfdc5ac53cc67d48e76ddc0ae31ce7894906c580ec2ecdff81e",
-          "size_bytes": 2864866
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-105-1-b1401dc/receipt-printer-0.1.1-linux-amd64.tnmod",
+          "sha256": "7b89426d189d50186cbff4eaadf1dcdc96227aa3e98f5cd3894529d45c62d918",
+          "size_bytes": 2864955
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-104-1-10e457e/receipt-printer-0.1.0-linux-arm64.tnmod",
-          "sha256": "fb681443126da5183caaaa65fc827094ad611bc42ce4a42af8386cadc3e8265c",
-          "size_bytes": 2595239
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-105-1-b1401dc/receipt-printer-0.1.1-linux-arm64.tnmod",
+          "sha256": "610ce97bfa6c7ca53e8f8681f0bda75c053d98bc2677be79d613fef96bb47ce0",
+          "size_bytes": 2595328
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-104-1-10e457e/receipt-printer-0.1.0-windows-amd64.tnmod",
-          "sha256": "9c34ee7e8451498edee39797eff7b706372df5abe11824693f0030508c421f52",
-          "size_bytes": 2942220
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-105-1-b1401dc/receipt-printer-0.1.1-windows-amd64.tnmod",
+          "sha256": "defe671d9ac85d67cc6fd095627f91926c1750e12652a786bb628afd5dceec00",
+          "size_bytes": 2942310
         }
       }
     },
