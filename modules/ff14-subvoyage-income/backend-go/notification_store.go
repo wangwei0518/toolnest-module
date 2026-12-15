@@ -165,11 +165,7 @@ func enqueueIncomeNotice(ctx context.Context, tx *sql.Tx, report snapshot, prior
 	if err := tx.QueryRowContext(ctx, "SELECT alias FROM companies WHERE id=?", report.CompanyID).Scan(&alias); err != nil {
 		return err
 	}
-	var priorTotal int64
-	if previous != nil {
-		priorTotal = previous.Total
-	}
-	values := putIncomeValues(noticeCompany(report.CompanyID, alias, report.profile), report, priorTotal)
+	values := putIncomeValues(noticeCompany(report.CompanyID, alias, report.profile), report, previous)
 	id := "income:" + report.CompanyID + ":" + report.Date + ":" + timeKey(report.GeneratedAt)
 	return enqueueNotice(ctx, tx, id, incomeNotice, values)
 }
