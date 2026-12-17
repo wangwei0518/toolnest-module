@@ -111,9 +111,9 @@ func TestNotificationScheduling(t *testing.T) {
 	claim(91, returnNotice, "极光号")
 	claim(92, "", "")
 
-	// The first report for a new income date has no baseline, even when yesterday has data.
-	report.Date = "2026-11-27"
-	report.GeneratedAt = now.AddDate(0, 0, 1)
+	// The first snapshot after a gap compares with the last recorded income day.
+	report.Date = "2026-11-28"
+	report.GeneratedAt = now.AddDate(0, 0, 2)
 	report.Total = 1400
 	lowPrice, highSubtotal := int64(300), int64(900)
 	report.Items = []item{
@@ -122,7 +122,7 @@ func TestNotificationScheduling(t *testing.T) {
 		{ID: 3, Name: "海底晶簇", Quantity: 3, Price: &lowPrice, Subtotal: &highSubtotal},
 	}
 	send(report, "accepted")
-	job = claim(24*60, incomeNotice, "较上次快照 **— Gil**")
+	job = claim(2*24*60, incomeNotice, "较上次快照 **+900 Gil**")
 	body := job.message.Body
 	high := strings.Index(body, "海底晶簇")
 	low := strings.Index(body, "珊瑚")
@@ -131,13 +131,13 @@ func TestNotificationScheduling(t *testing.T) {
 		t.Fatalf("expected items ordered by total value with unpriced items last: %s", body)
 	}
 	report.GeneratedAt = report.GeneratedAt.Add(time.Minute)
-	report.Total = 2300
-	newSubtotal := 2 * highSubtotal
-	report.Items[2].Quantity = 6
+	report.Total = 2000
+	newSubtotal := int64(1500)
+	report.Items[2].Quantity = 5
 	report.Items[2].Subtotal = &newSubtotal
 	send(report, "accepted")
-	claim(24*60+1, incomeNotice, "较上次快照 **+900 Gil**")
-	claim(24*60+1, "", "")
+	claim(2*24*60+1, incomeNotice, "较上次快照 **+600 Gil**")
+	claim(2*24*60+1, "", "")
 }
 
 func TestNotificationVoyageChangesAndRecovery(t *testing.T) {

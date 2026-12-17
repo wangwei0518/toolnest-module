@@ -173,7 +173,7 @@ func incomeNoticeChanged(current snapshot, previous *snapshot) bool {
 	return current.Total != previous.Total || !maps.Equal(lootValues(current.Items), lootValues(previous.Items))
 }
 
-func putIncomeValues(values noticeValues, report snapshot, previous *snapshot) noticeValues {
+func putIncomeValues(values noticeValues, report snapshot, previousTotal *int64) noticeValues {
 	items := slices.Clone(report.Items)
 	slices.SortFunc(items, func(a, b item) int {
 		switch {
@@ -206,8 +206,8 @@ func putIncomeValues(values noticeValues, report snapshot, previous *snapshot) n
 		lines = append(lines, "暂无战利品")
 	}
 	delta := "—"
-	if previous != nil {
-		change := report.Total - previous.Total
+	if previousTotal != nil {
+		change := report.Total - *previousTotal
 		delta = formatNoticeGil(change)
 		if change > 0 {
 			delta = "+" + delta
@@ -246,9 +246,9 @@ func sampleNotice(kind noticeKind) noticeValues {
 	name, world := "示例部队", "示例服务器"
 	values := noticeCompany("123456789", "", profile{Name: &name, World: &world})
 	if kind == incomeNotice {
-		price, subtotal := int64(2000), int64(6000)
+		price, subtotal, previousTotal := int64(2000), int64(6000), int64(2000)
 		return putIncomeValues(values, snapshot{Date: "2026-11-26", Total: 6000,
-			Items: []item{{ID: 1, Name: "示例战利品", Quantity: 3, Price: &price, Subtotal: &subtotal}}}, &snapshot{Total: 2000})
+			Items: []item{{ID: 1, Name: "示例战利品", Quantity: 3, Price: &price, Subtotal: &subtotal}}}, &previousTotal)
 	}
 	first := time.Date(2026, 11, 26, 14, 0, 0, 0, beijing).Unix()
 	return putReturnValues(values, []scheduledVessel{{slot: 1, due: first, name: "苍蓝号"}, {slot: 2, due: first + 600, name: "深渊号"}})
