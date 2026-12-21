@@ -7,6 +7,11 @@
   "description": "{{MODULE_DESCRIPTION}}",
   "author": "ToolNest",
   "icon": "box",
+  "artwork": {
+    "illustration": "assets/illustration.svg",
+    "motion": "embedded",
+    "accent": "iris"
+  },
   "minimum_core_version": ">=0.1.0",
   "runtime": {
     "kind": "node",

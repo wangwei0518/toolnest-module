@@ -1,3 +1,4 @@
+import { moduleArtwork } from './artwork.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -18,6 +19,7 @@ for (const { id, dir, version, targets } of plan) {
     description: manifest.description ?? '',
     author: manifest.author ?? 'ToolNest',
     icon: manifest.icon ?? 'cube',
+    artwork: moduleArtwork(path.join('modules', dir), manifest),
     minimum_core_version: manifest.minimum_core_version ?? '>=0.1.0',
     release_notes: `由 ${releaseTag} 发布。`,
     tags: ['ToolNest', '模块'],

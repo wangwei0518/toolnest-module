@@ -2,13 +2,40 @@
 
 {{MODULE_DESCRIPTION}}
 
-这是由 `templates/react-module` 生成的 ToolNest React 模块空白模板。模板只提供运行时接入、最小 Node 健康端点、React ESM 入口和 shadcn/ui 基础组件，不包含具体业务逻辑。
+这是由 `templates/module` 生成的 ToolNest React 模块空白模板。模板只提供运行时接入、最小 Node 健康端点、React ESM 入口和 shadcn/ui 基础组件，不包含具体业务逻辑。
+
+### 模块插画与动效
+
+模块在自己的 `manifest.json` 顶层声明 `artwork`。保留原来的 `icon` 图标键，供旧版宿主和没有插画的模块使用。不要在宿主代码中按模块 ID 匹配图形。
+
+```json
+{
+  "icon": "box",
+  "artwork": {
+    "illustration": "assets/illustration.svg",
+    "motion": "embedded",
+    "accent": "iris"
+  }
+}
+```
+
+- `artwork` 整体可选。提供时至少填写 `illustration` 或 `icon`。这里的 `artwork.icon` 是图片路径，与顶层图标键不同。
+- 工作台和模块管理优先显示 `illustration`。深色模式优先使用可选的 `illustration_dark`。侧栏、通知、日志和搜索优先使用 `artwork.icon`，未配置时复用插画。图片无法加载时显示通用图形。
+- 图片路径相对模块根目录，格式为 `assets/文件名.svg`，文件名仅用英文字母、数字、下划线和短横线。每个文件最多 32 KiB。建议沿用模板的 `viewBox="0 0 136 110"`，小图标也可用正方形。
+- 使用带 SVG 命名空间的独立 SVG。允许 svg、g、path、line、rect、circle、ellipse、polygon、polyline、title、desc 和 style，层级最多 32。不要使用脚本、事件属性、外部资源、链接、外来 HTML、XML 声明或 DOCTYPE。
+- `motion` 默认 `none`，也可以选 `float`、`tilt`、`pop`、`pulse`。专属动效用 `embedded`，在 SVG 根元素设置 `id="motion"`，将内部动画写在 `@media (prefers-reduced-motion: no-preference)` 内，使用 `#motion:target .part-name` 选择器。参考模板的 `assets/illustration.svg`。默认帧必须完整可读，悬停和键盘聚焦时只播放一次，建议 500ms 内结束。小图标使用静态帧。
+- `accent` 控制工作台入口文字的语义颜色，可选 `iris`（默认）、`violet`、`good`、`amber`。不向宿主传入任意 CSS。
+
+打包脚本只复制声明过的文件。发布脚本从相同文件生成目录预览，目录仍使用 schema 2。宿主校验资源并通过模块列表与目录接口的 `artwork` 字段返回 SVG 图片数据地址，模块包清单仍保存相对路径。预览无需执行模块前端。SDK 类型为 `ToolNestModuleArtwork`。
+
+修改资源后与模块版本一起发布。升级旧模块时通过运行时升级接口导入新包，轮询 operation 至终态，检查图标、连续悬停、减少动态效果、暗色及目录预览。只更新平台或前端 dist 不会为旧安装包补齐资产。
 
 ## 目录结构
 
 ```text
 {{MODULE_ID}}/
   manifest.json
+  assets/illustration.svg
   README.md
   backend/
     package.json

@@ -1,0 +1,26 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="tn-illus" viewBox="0 0 136 110" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="68" cy="94" rx="46" ry="6" fill="#344fbb" opacity=".12"/><path fill="#344fbb" d="M16 37q0-7 7-7h27l9 10h40q7 0 7 7v39H16Z"/>
+ <g class="part-lift" transform="rotate(-11 63 42)"><rect x="37" y="12" width="53" height="65" rx="6" fill="#fff" stroke="#83b4ff" stroke-width="2"/><path d="M46 25h32M46 33h24" stroke="#b9d3ff" stroke-width="4"/></g>
+ <path d="M17 50h100l-12 38q-1 5-8 5H27q-6 0-7-6Z" fill="#344fbb"/><path d="M16 46h101l-13 38q-1 5-8 5H26q-6 0-7-6Z" fill="#5779ef" stroke="#83b4ff"/>
+ <path class="part-send" d="M42 68h29m-9-9 9 9-9 9" stroke="white" stroke-width="4" fill="none"/><circle cx="100" cy="41" r="17" fill="#b9d3ff" stroke="#344fbb" stroke-width="2"/><path class="part-pop" d="M93 41h14m-7-7v14" stroke="#344fbb" stroke-width="3"/> <path d="M14 16h8m-4-4v8m98-8h10m-5-5v10" stroke="#83b4ff" stroke-width="2"/><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-lift {
+  45% {
+    translate: 0 -7%;
+  }
+}
+#motion:target .part-lift { transform-box: fill-box; transform-origin: center; animation: art-lift 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-pop {
+  45% {
+    scale: 1.15;
+    rotate: 6deg;
+  }
+}
+#motion:target .part-pop { transform-box: fill-box; transform-origin: center; animation: art-pop 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-send {
+  50% {
+    translate: 22% 0;
+  }
+}
+#motion:target .part-send { transform-box: fill-box; transform-origin: center; animation: art-send 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>

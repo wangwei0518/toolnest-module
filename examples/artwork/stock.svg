@@ -1,0 +1,17 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" class="tn-illus" aria-hidden="true" viewBox="0 0 136 110"><g fill="#d97c32" opacity=".15"><ellipse cx="70" cy="98" rx="45" ry="6"/><rect x="20" y="17" width="93" height="75" rx="14" transform="rotate(10 66 55)"/></g><g transform="rotate(-7 68 55)" stroke="#d97c32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="29" y="14" width="78" height="82" rx="10" fill="white"/><circle class="part-pop" cx="68" cy="50" r="25" fill="#d97c32"/><circle class="part-pop" cx="68" cy="50" r="8" fill="white"/><path class="part-send" d="M80 84h14"/><path d="M12 23h10m-5-5v10M116 73h10m-5-5v10"/></g><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-pop {
+  45% {
+    scale: 1.15;
+    rotate: 6deg;
+  }
+}
+#motion:target .part-pop { transform-box: fill-box; transform-origin: center; animation: art-pop 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-send {
+  50% {
+    translate: 22% 0;
+  }
+}
+#motion:target .part-send { transform-box: fill-box; transform-origin: center; animation: art-send 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>

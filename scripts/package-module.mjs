@@ -1,3 +1,4 @@
+import { moduleArtwork } from './artwork.mjs'
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
@@ -157,6 +158,7 @@ if (options.target) {
   manifest.package_target = options.target
   if (isNative) manifest.runtime.executables = { [options.target]: manifest.runtime.executables[options.target] }
 }
+moduleArtwork(moduleDir, manifest, stagingDir)
 writeFileSync(path.join(stagingDir, 'manifest.json'), JSON.stringify(manifest, null, 2))
 cpSync(path.join(frontendDir, 'dist'), path.join(stagingDir, 'frontend', 'dist'), { recursive: true })
 if (isNative) {

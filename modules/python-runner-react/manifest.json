@@ -4,10 +4,15 @@
   "manifest_version": 1,
   "id": "python-runner",
   "name": "Python 工具",
-  "version": "2.0.31",
+  "version": "2.0.32",
   "description": "本地 Python 项目运行、调度和环境管理。",
   "author": "ToolNest",
   "icon": "code",
+  "artwork": {
+    "illustration": "assets/illustration.svg",
+    "motion": "embedded",
+    "accent": "violet"
+  },
   "minimum_core_version": ">=0.1.0",
   "runtime": {
     "kind": "native",

@@ -1,0 +1,18 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="tn-illus" viewBox="0 0 136 110" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="68" cy="94" rx="46" ry="6" fill="#ba5620" opacity=".12"/><g transform="rotate(-9 68 55)"><rect class="part-flip" x="23" y="23" width="89" height="69" rx="10" fill="#ba5620"/><rect x="23" y="18" width="89" height="69" rx="9" fill="#fffbef" stroke="#ba5620" stroke-width="2"/><path d="M24 38V27q0-8 9-8h69q9 0 9 8v11Z" fill="#f48946"/><path d="M44 11v14m45-14v14" stroke="#ba5620" stroke-width="6"/>
+ <rect x="36" y="47" width="10" height="10" rx="3" fill="#ffe3ae"/><rect x="53" y="47" width="10" height="10" rx="3" fill="#ffe3ae"/><rect x="70" y="47" width="10" height="10" rx="3" fill="#ffe3ae"/><rect x="87" y="47" width="10" height="10" rx="3" fill="#ffe3ae"/><rect x="36" y="64" width="10" height="10" rx="3" fill="#ffe3ae"/><rect x="53" y="64" width="10" height="10" rx="3" fill="#f48946"/><rect x="70" y="64" width="10" height="10" rx="3" fill="#ffe3ae"/><rect x="87" y="64" width="10" height="10" rx="3" fill="#ffe3ae"/></g><path class="part-pop" d="m103 58 5 11 12 2-9 9 2 12-10-6-11 6 2-12-9-9 12-2Z" fill="#ffbd64" stroke="#ba5620" stroke-width="2"/><path d="M14 16h8m-4-4v8m98-8h10m-5-5v10" stroke="#ffbd64" stroke-width="2"/><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-flip {
+  40% {
+    scale: 1 0.86;
+  }
+}
+#motion:target .part-flip { transform-box: fill-box; transform-origin: top; animation: art-flip 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-pop {
+  45% {
+    scale: 1.15;
+    rotate: 6deg;
+  }
+}
+#motion:target .part-pop { transform-box: fill-box; transform-origin: center; animation: art-pop 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>

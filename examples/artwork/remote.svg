@@ -1,0 +1,15 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" class="tn-illus" aria-hidden="true" viewBox="0 0 136 110"><g fill="#8055d0" opacity=".15"><ellipse cx="70" cy="98" rx="45" ry="6"/><rect x="20" y="17" width="93" height="75" rx="14" transform="rotate(10 66 55)"/></g><g transform="rotate(-7 68 55)" stroke="#8055d0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="27" y="16" width="82" height="78" rx="12" fill="white"/><path class="part-draw" pathLength="1" d="m38 28 20 20m-18 0h18V30m40 51L78 61m18 0H78v18" stroke-width="7"/><path d="M12 23h10m-5-5v10M116 73h10m-5-5v10"/></g><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+#motion:target .part-draw { transform-box: fill-box; transform-origin: center; animation: art-draw 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>

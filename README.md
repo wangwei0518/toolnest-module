@@ -50,3 +50,7 @@ https://raw.githubusercontent.com/wangwei0518/toolnest-module/main/catalog.json
 推送到 `main` 后，`Publish ToolNest modules` workflow 会自动识别受影响模块。若提交中尚未更新版本，则为受影响模块递增补丁版本。工作流构建并验证发布包，上传 GitHub Release 后更新 `catalog.json`。Action 生成的版本与目录提交带有 `[skip ci]`，不会形成发布循环。
 
 也可以手动运行该 workflow，并按需提供自定义 Release tag。默认 tag 格式为 `module-release-<run_number>-<run_attempt>-<short_sha>`。
+
+## 模块视觉资源
+
+新模块使用 [模板中的插画协议](templates/module/README.md#模块插画与动效)。替换模块自己的 `assets/illustration.svg` 即可同时更新模块包与发布目录预览。其他可复用的动效插画位于 [examples/artwork](examples/artwork)。

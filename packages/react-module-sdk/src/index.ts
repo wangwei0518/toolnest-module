@@ -19,6 +19,16 @@ export interface ToolNestModuleRouter {
   afterEach?(guard: (to: { path: string }) => void): () => void
 }
 
+// In manifest.json the image fields are package paths. The host resolves
+// them to image data URLs for installed modules and catalog entries.
+export interface ToolNestModuleArtwork {
+  icon?: string
+  illustration?: string
+  illustration_dark?: string
+  motion?: 'none' | 'embedded' | 'float' | 'tilt' | 'pop' | 'pulse'
+  accent?: 'iris' | 'violet' | 'good' | 'amber'
+}
+
 export interface ToolNestModuleMenuItem {
   key: string
   label: string

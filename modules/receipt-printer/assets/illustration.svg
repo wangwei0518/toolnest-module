@@ -1,0 +1,20 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" class="tn-illus" aria-hidden="true" viewBox="0 0 136 110"><g fill="#5377df" opacity=".15"><ellipse cx="70" cy="98" rx="45" ry="6"/><rect x="20" y="17" width="93" height="75" rx="14" transform="rotate(10 66 55)"/></g><g transform="rotate(-7 68 55)" stroke="#5377df" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M43 42V12h50v30M42 73H28V36h80v37H95" fill="white"/><rect x="23" y="32" width="90" height="45" rx="9" fill="#5377df"/><path class="part-print" d="M43 57h50v38l-12-5-13 5-12-5-13 5Z" fill="white"/><path class="part-print" d="M53 68h29M53 78h18"/><circle class="part-blink" cx="99" cy="43" r="3" fill="white" stroke="none"/><path d="M12 23h10m-5-5v10M116 73h10m-5-5v10"/></g><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-blink {
+  30%,
+  65% {
+    opacity: 0.3;
+  }
+}
+#motion:target .part-blink { transform-box: fill-box; transform-origin: center; animation: art-blink 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-print {
+  from {
+    translate: 0 -22%;
+  }
+  75% {
+    translate: 0 4%;
+  }
+}
+#motion:target .part-print { transform-box: fill-box; transform-origin: center; animation: art-print 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>

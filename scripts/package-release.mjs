@@ -87,6 +87,7 @@ function manifestVersionAt(revision, manifestPath) {
 
 function isSharedReleaseInput(file) {
   return file.startsWith('packages/')
+    || file === 'scripts/artwork.mjs'
     || file === 'scripts/bundle-backend.mjs'
     || ['package.json', 'pnpm-workspace.yaml'].includes(file)
 }

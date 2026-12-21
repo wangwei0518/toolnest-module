@@ -1,0 +1,21 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="tn-illus" viewBox="0 0 136 110" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="68" cy="94" rx="46" ry="6" fill="#5434a7" opacity=".12"/><rect x="29" y="21" width="89" height="67" rx="10" fill="#5434a7" transform="rotate(9 74 54)"/>
+ <g transform="rotate(-8 66 54)"><rect x="15" y="17" width="91" height="68" rx="9" fill="#8665e3" stroke="#5434a7" stroke-width="2"/><rect x="21" y="23" width="79" height="55" rx="5" fill="#2f2855"/>
+ <path class="part-blink" d="M29 31h1m6 0h1m6 0h1" stroke="#b49afd" stroke-width="3"/><path class="part-pop" d="m34 46 10 8-10 8m17 1h15" fill="none" stroke="#f7efff" stroke-width="4"/></g>
+ <circle class="part-pop" cx="96" cy="76" r="19" fill="#e1d7ff" stroke="#5434a7" stroke-width="2"/><path d="M91 67v18l14-9Z" fill="#8665e3"/><path d="M14 16h8m-4-4v8m98-8h10m-5-5v10" stroke="#b49afd" stroke-width="2"/><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-blink {
+  30%,
+  65% {
+    opacity: 0.3;
+  }
+}
+#motion:target .part-blink { transform-box: fill-box; transform-origin: center; animation: art-blink 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-pop {
+  45% {
+    scale: 1.15;
+    rotate: 6deg;
+  }
+}
+#motion:target .part-pop { transform-box: fill-box; transform-origin: center; animation: art-pop 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>

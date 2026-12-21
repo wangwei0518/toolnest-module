@@ -1,0 +1,23 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 110" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="68" cy="96" rx="45" ry="5" fill="#3656a4" opacity=".12"/>
+<g transform="rotate(-7 68 55)" stroke-width="3" stroke="#23478d">
+<g class="part-lift"><path fill="#84d6e8" d="M54 46V31Q54 25 60 25H76Q82 25 82 31V46M66 24V13H78"/><path d="M25 62 10 46V78L25 68" fill="#f8b955"/>
+<rect x="21" y="40" width="99" height="45" rx="22" fill="#4585db"/><path d="M30 53Q34 46 49 46H92" stroke="white" fill="none"/>
+<g fill="#bff5fa"><circle cx="47" cy="64" r="8"/><circle cx="72" cy="64" r="8"/><circle cx="97" cy="64" r="8"/></g></g>
+<g class="part-pop" fill="#fff" stroke="#58b6cd"><circle cx="105" cy="25" r="6"/><circle cx="119" cy="12" r="3"/></g></g><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes art-lift {
+  45% {
+    translate: 0 -7%;
+  }
+}
+#motion:target .part-lift { transform-box: fill-box; transform-origin: center; animation: art-lift 500ms cubic-bezier(.2,0,0,1); }
+@keyframes art-pop {
+  45% {
+    scale: 1.15;
+    rotate: 6deg;
+  }
+}
+#motion:target .part-pop { transform-box: fill-box; transform-origin: center; animation: art-pop 500ms cubic-bezier(.2,0,0,1); }
+}
+</style></svg>
