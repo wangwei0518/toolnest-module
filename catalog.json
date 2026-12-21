@@ -5,224 +5,259 @@
     {
       "id": "anime-calendar-react",
       "name": "新番日历",
-      "version": "0.1.63",
+      "version": "0.1.64",
       "description": "按档期与星期浏览新番，管理关注、缓存与通知。",
       "author": "ToolNest",
       "icon": "calendar",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "iris",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjYmE1NjIwIiBvcGFjaXR5PSIuMTIiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOSA2OCA1NSkiPjxyZWN0IGNsYXNzPSJwYXJ0LWZsaXAiIHg9IjIzIiB5PSIyMyIgd2lkdGg9Ijg5IiBoZWlnaHQ9IjY5IiByeD0iMTAiIGZpbGw9IiNiYTU2MjAiLz48cmVjdCB4PSIyMyIgeT0iMTgiIHdpZHRoPSI4OSIgaGVpZ2h0PSI2OSIgcng9IjkiIGZpbGw9IiNmZmZiZWYiIHN0cm9rZT0iI2JhNTYyMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM4VjI3cTAtOCA5LThoNjlxOSAwIDkgOHYxMVoiIGZpbGw9IiNmNDg5NDYiLz48cGF0aCBkPSJNNDQgMTF2MTRtNDUtMTR2MTQiIHN0cm9rZT0iI2JhNTYyMCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiA8cmVjdCB4PSIzNiIgeT0iNDciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48cmVjdCB4PSI1MyIgeT0iNDciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48cmVjdCB4PSI3MCIgeT0iNDciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48cmVjdCB4PSI4NyIgeT0iNDciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48cmVjdCB4PSIzNiIgeT0iNjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48cmVjdCB4PSI1MyIgeT0iNjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmNDg5NDYiLz48cmVjdCB4PSI3MCIgeT0iNjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48cmVjdCB4PSI4NyIgeT0iNjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmUzYWUiLz48L2c+PHBhdGggY2xhc3M9InBhcnQtcG9wIiBkPSJtMTAzIDU4IDUgMTEgMTIgMi05IDkgMiAxMi0xMC02LTExIDYgMi0xMi05LTkgMTItMloiIGZpbGw9IiNmZmJkNjQiIHN0cm9rZT0iI2JhNTYyMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE0IDE2aDhtLTQtNHY4bTk4LThoMTBtLTUtNXYxMCIgc3Ryb2tlPSIjZmZiZDY0IiBzdHJva2Utd2lkdGg9IjIiLz48c3R5bGU+CkBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkgewpAa2V5ZnJhbWVzIGFydC1mbGlwIHsKICA0MCUgewogICAgc2NhbGU6IDEgMC44NjsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtZmxpcCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiB0b3A7IGFuaW1hdGlvbjogYXJ0LWZsaXAgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQpAa2V5ZnJhbWVzIGFydC1wb3AgewogIDQ1JSB7CiAgICBzY2FsZTogMS4xNTsKICAgIHJvdGF0ZTogNmRlZzsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtcG9wIHsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgYW5pbWF0aW9uOiBhcnQtcG9wIDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-99-1-388ff3d 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-08T07:34:47.479Z",
+      "published_at": "2026-12-21T12:35:17.009Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/anime-calendar-react-0.1.63-linux-amd64.tnmod",
-          "sha256": "5b94ab7135556e608d7130c822cd321f41099384507af301a9204a6c1d24a2cf",
-          "size_bytes": 5285129
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/anime-calendar-react-0.1.64-linux-amd64.tnmod",
+          "sha256": "ddf26d30cdd823b8753451e3e03fae425e88d295330690b87660a285abc8d4dc",
+          "size_bytes": 5285952
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/anime-calendar-react-0.1.63-linux-arm64.tnmod",
-          "sha256": "fa493757a5bedd415b2e741bda92d6aa3855fd3f59d41f02bd16887623f1abd4",
-          "size_bytes": 4866155
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/anime-calendar-react-0.1.64-linux-arm64.tnmod",
+          "sha256": "7889340996fb13821025282ed142107f511fe3470c40248a9d7b48c23dc531f1",
+          "size_bytes": 4866978
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/anime-calendar-react-0.1.63-windows-amd64.tnmod",
-          "sha256": "e78669ddc9b2d9709b11bdf91cf5551af4ab1b241b7286a0bdbc5dd3681785d6",
-          "size_bytes": 5419564
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/anime-calendar-react-0.1.64-windows-amd64.tnmod",
+          "sha256": "de03dd03b42df969dc6577a1692e5c1815bead6484b72b9733df2f2c3030c4d5",
+          "size_bytes": 5420391
         }
       }
     },
     {
       "id": "ff14-subvoyage-income",
       "name": "潜航控制台",
-      "version": "0.1.28",
+      "version": "0.1.29",
       "description": "最终幻想14部队潜水艇收益、返航与道具分析",
       "author": "ToolNest",
       "icon": "box",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "iris",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZWxsaXBzZSBjeD0iNjgiIGN5PSI5NiIgcng9IjQ1IiByeT0iNSIgZmlsbD0iIzM2NTZhNCIgb3BhY2l0eT0iLjEyIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC03IDY4IDU1KSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2U9IiMyMzQ3OGQiPgo8ZyBjbGFzcz0icGFydC1saWZ0Ij48cGF0aCBmaWxsPSIjODRkNmU4IiBkPSJNNTQgNDZWMzFRNTQgMjUgNjAgMjVINzZRODIgMjUgODIgMzFWNDZNNjYgMjRWMTNINzgiLz48cGF0aCBkPSJNMjUgNjIgMTAgNDZWNzhMMjUgNjgiIGZpbGw9IiNmOGI5NTUiLz4KPHJlY3QgeD0iMjEiIHk9IjQwIiB3aWR0aD0iOTkiIGhlaWdodD0iNDUiIHJ4PSIyMiIgZmlsbD0iIzQ1ODVkYiIvPjxwYXRoIGQ9Ik0zMCA1M1EzNCA0NiA0OSA0Nkg5MiIgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIvPgo8ZyBmaWxsPSIjYmZmNWZhIj48Y2lyY2xlIGN4PSI0NyIgY3k9IjY0IiByPSI4Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI2NCIgcj0iOCIvPjxjaXJjbGUgY3g9Ijk3IiBjeT0iNjQiIHI9IjgiLz48L2c+PC9nPgo8ZyBjbGFzcz0icGFydC1wb3AiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzU4YjZjZCI+PGNpcmNsZSBjeD0iMTA1IiBjeT0iMjUiIHI9IjYiLz48Y2lyY2xlIGN4PSIxMTkiIGN5PSIxMiIgcj0iMyIvPjwvZz48L2c+PHN0eWxlPgpAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIHsKQGtleWZyYW1lcyBhcnQtbGlmdCB7CiAgNDUlIHsKICAgIHRyYW5zbGF0ZTogMCAtNyU7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWxpZnQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1saWZ0IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtcG9wIHsKICA0NSUgewogICAgc2NhbGU6IDEuMTU7CiAgICByb3RhdGU6IDZkZWc7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LXBvcCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogYXJ0LXBvcCA1MDBtcyBjdWJpYy1iZXppZXIoLjIsMCwwLDEpOyB9Cn0KPC9zdHlsZT48L3N2Zz4K"
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-108-1-e0732c5 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-17T15:22:29.232Z",
+      "published_at": "2026-12-21T12:35:17.039Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-108-1-e0732c5/ff14-subvoyage-income-0.1.28-linux-amd64.tnmod",
-          "sha256": "c308c657a548cf9d4f858bf897639ae0aaaea94a2e77085a42d9d8c4ad46379e",
-          "size_bytes": 5349106
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/ff14-subvoyage-income-0.1.29-linux-amd64.tnmod",
+          "sha256": "c1fdab7c7c39a647aa080dd28edcb72c29db76b49bc3f447bf6e18a4da8fe287",
+          "size_bytes": 5349887
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-108-1-e0732c5/ff14-subvoyage-income-0.1.28-linux-arm64.tnmod",
-          "sha256": "ae844cc69ba052d522182968bd58f3dd9882cd41cd114bfdfdc7f5695eefe934",
-          "size_bytes": 4931151
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/ff14-subvoyage-income-0.1.29-linux-arm64.tnmod",
+          "sha256": "32843c350e98aa285cf3625941de90d0192667c3919676b46f785f2329c95468",
+          "size_bytes": 4931933
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-108-1-e0732c5/ff14-subvoyage-income-0.1.28-windows-amd64.tnmod",
-          "sha256": "313cd4cfea699a9a5a77e16d05d94fe47826431d7fa2959541b509c914ea0b17",
-          "size_bytes": 5375705
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/ff14-subvoyage-income-0.1.29-windows-amd64.tnmod",
+          "sha256": "c3ef145a5108d3ac5d499b2ec4af5ad2acc36989f18d83fd9d5ec3103e9ea2ab",
+          "size_bytes": 5376497
         }
       }
     },
     {
       "id": "python-runner",
       "name": "Python 工具",
-      "version": "2.0.31",
+      "version": "2.0.32",
       "description": "本地 Python 项目运行、调度和环境管理。",
       "author": "ToolNest",
       "icon": "code",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "violet",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjNTQzNGE3IiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIyOSIgeT0iMjEiIHdpZHRoPSI4OSIgaGVpZ2h0PSI2NyIgcng9IjEwIiBmaWxsPSIjNTQzNGE3IiB0cmFuc2Zvcm09InJvdGF0ZSg5IDc0IDU0KSIvPgogPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTggNjYgNTQpIj48cmVjdCB4PSIxNSIgeT0iMTciIHdpZHRoPSI5MSIgaGVpZ2h0PSI2OCIgcng9IjkiIGZpbGw9IiM4NjY1ZTMiIHN0cm9rZT0iIzU0MzRhNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjEiIHk9IjIzIiB3aWR0aD0iNzkiIGhlaWdodD0iNTUiIHJ4PSI1IiBmaWxsPSIjMmYyODU1Ii8+CiA8cGF0aCBjbGFzcz0icGFydC1ibGluayIgZD0iTTI5IDMxaDFtNiAwaDFtNiAwaDEiIHN0cm9rZT0iI2I0OWFmZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggY2xhc3M9InBhcnQtcG9wIiBkPSJtMzQgNDYgMTAgOC0xMCA4bTE3IDFoMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZWZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9nPgogPGNpcmNsZSBjbGFzcz0icGFydC1wb3AiIGN4PSI5NiIgY3k9Ijc2IiByPSIxOSIgZmlsbD0iI2UxZDdmZiIgc3Ryb2tlPSIjNTQzNGE3IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNOTEgNjd2MThsMTQtOVoiIGZpbGw9IiM4NjY1ZTMiLz48cGF0aCBkPSJNMTQgMTZoOG0tNC00djhtOTgtOGgxMG0tNS01djEwIiBzdHJva2U9IiNiNDlhZmQiIHN0cm9rZS13aWR0aD0iMiIvPjxzdHlsZT4KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7CkBrZXlmcmFtZXMgYXJ0LWJsaW5rIHsKICAzMCUsCiAgNjUlIHsKICAgIG9wYWNpdHk6IDAuMzsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtYmxpbmsgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1ibGluayA1MDBtcyBjdWJpYy1iZXppZXIoLjIsMCwwLDEpOyB9CkBrZXlmcmFtZXMgYXJ0LXBvcCB7CiAgNDUlIHsKICAgIHNjYWxlOiAxLjE1OwogICAgcm90YXRlOiA2ZGVnOwogIH0KfQojbW90aW9uOnRhcmdldCAucGFydC1wb3AgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1wb3AgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQp9Cjwvc3R5bGU+PC9zdmc+Cg=="
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-99-1-388ff3d 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-08T07:34:47.721Z",
+      "published_at": "2026-12-21T12:35:17.064Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/python-runner-2.0.31-linux-amd64.tnmod",
-          "sha256": "5047670f0d541b824a68805bd52c720452eb42f8a061d5bace493cd99d4cddbd",
-          "size_bytes": 5976142
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/python-runner-2.0.32-linux-amd64.tnmod",
+          "sha256": "f99b2ebe701cb75bf6e99d571bd3743a49b0054c5bec4bf8c68a4c60e370632d",
+          "size_bytes": 5976960
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/python-runner-2.0.31-linux-arm64.tnmod",
-          "sha256": "99bd571d6045398f8a985ca6101811b00a56d3c0e4ed37d9c9fef0cec0c2be7c",
-          "size_bytes": 5516510
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/python-runner-2.0.32-linux-arm64.tnmod",
+          "sha256": "beb9070cd322087c68455bb3a7fba547079eda6273ac7f81ef228ca113fe1827",
+          "size_bytes": 5517328
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/python-runner-2.0.31-windows-amd64.tnmod",
-          "sha256": "c95127302676c5a0e1d0c738ab55bf2dd445718b5208a3e8620dbc8d8c68f9a2",
-          "size_bytes": 6130809
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/python-runner-2.0.32-windows-amd64.tnmod",
+          "sha256": "d90fa63dd4d15e6c471bb12cb395644edae23ccf7cbdbde6bd36c2457d7c5cba",
+          "size_bytes": 6131636
         }
       }
     },
     {
       "id": "receipt-printer",
       "name": "小票打印机",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "随机生成小票，体验出纸、撕票与票堆翻阅。",
       "author": "ToolNest",
       "icon": "task",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "iris",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJ0bi1pbGx1cyIgYXJpYS1oaWRkZW49InRydWUiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIj48ZyBmaWxsPSIjNTM3N2RmIiBvcGFjaXR5PSIuMTUiPjxlbGxpcHNlIGN4PSI3MCIgY3k9Ijk4IiByeD0iNDUiIHJ5PSI2Ii8+PHJlY3QgeD0iMjAiIHk9IjE3IiB3aWR0aD0iOTMiIGhlaWdodD0iNzUiIHJ4PSIxNCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgNjYgNTUpIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKC03IDY4IDU1KSIgc3Ryb2tlPSIjNTM3N2RmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTQzIDQyVjEyaDUwdjMwTTQyIDczSDI4VjM2aDgwdjM3SDk1IiBmaWxsPSJ3aGl0ZSIvPjxyZWN0IHg9IjIzIiB5PSIzMiIgd2lkdGg9IjkwIiBoZWlnaHQ9IjQ1IiByeD0iOSIgZmlsbD0iIzUzNzdkZiIvPjxwYXRoIGNsYXNzPSJwYXJ0LXByaW50IiBkPSJNNDMgNTdoNTB2MzhsLTEyLTUtMTMgNS0xMi01LTEzIDVaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGNsYXNzPSJwYXJ0LXByaW50IiBkPSJNNTMgNjhoMjlNNTMgNzhoMTgiLz48Y2lyY2xlIGNsYXNzPSJwYXJ0LWJsaW5rIiBjeD0iOTkiIGN5PSI0MyIgcj0iMyIgZmlsbD0id2hpdGUiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMiAyM2gxMG0tNS01djEwTTExNiA3M2gxMG0tNS01djEwIi8+PC9nPjxzdHlsZT4KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7CkBrZXlmcmFtZXMgYXJ0LWJsaW5rIHsKICAzMCUsCiAgNjUlIHsKICAgIG9wYWNpdHk6IDAuMzsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtYmxpbmsgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1ibGluayA1MDBtcyBjdWJpYy1iZXppZXIoLjIsMCwwLDEpOyB9CkBrZXlmcmFtZXMgYXJ0LXByaW50IHsKICBmcm9tIHsKICAgIHRyYW5zbGF0ZTogMCAtMjIlOwogIH0KICA3NSUgewogICAgdHJhbnNsYXRlOiAwIDQlOwogIH0KfQojbW90aW9uOnRhcmdldCAucGFydC1wcmludCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogYXJ0LXByaW50IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-106-1-26221b8 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-11T09:57:47.886Z",
+      "published_at": "2026-12-21T12:35:17.092Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-106-1-26221b8/receipt-printer-0.1.2-linux-amd64.tnmod",
-          "sha256": "8739bba2b800bbd1fdf0a5fa8329473078260d09a0730dfa0f076f765ce4697e",
-          "size_bytes": 3095625
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/receipt-printer-0.1.3-linux-amd64.tnmod",
+          "sha256": "8a70f009263ce6f011b8aaac5fd11087c00c7cf8312e7792be6cfc0c1d62209a",
+          "size_bytes": 3096409
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-106-1-26221b8/receipt-printer-0.1.2-linux-arm64.tnmod",
-          "sha256": "58916ba73a159ff0908db628f46556a1a24039597139e0d6e8b2b8e15fd080c2",
-          "size_bytes": 2807451
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/receipt-printer-0.1.3-linux-arm64.tnmod",
+          "sha256": "ee65f750223332760eb45c931deedc8819d48e39b618340ffd7f6809fb294792",
+          "size_bytes": 2808235
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-106-1-26221b8/receipt-printer-0.1.2-windows-amd64.tnmod",
-          "sha256": "bbc417b136af33ce2135102770b200bd0c724546f6ae8ee7c9fbd54fa488c8b6",
-          "size_bytes": 3176532
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/receipt-printer-0.1.3-windows-amd64.tnmod",
+          "sha256": "56d8cbcebe5c64c31e3715a03a65aba6ba256cefc5508425b6a3db8a93150feb",
+          "size_bytes": 3177324
         }
       }
     },
     {
       "id": "temporary-transfer",
       "name": "文件邮局",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "description": "跨设备临时文件与文字投递",
       "author": "ToolNest",
       "icon": "box",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "iris",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjMzQ0ZmJiIiBvcGFjaXR5PSIuMTIiLz48cGF0aCBmaWxsPSIjMzQ0ZmJiIiBkPSJNMTYgMzdxMC03IDctN2gyN2w5IDEwaDQwcTcgMCA3IDd2MzlIMTZaIi8+CiA8ZyBjbGFzcz0icGFydC1saWZ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTEgNjMgNDIpIj48cmVjdCB4PSIzNyIgeT0iMTIiIHdpZHRoPSI1MyIgaGVpZ2h0PSI2NSIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzgzYjRmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ2IDI1aDMyTTQ2IDMzaDI0IiBzdHJva2U9IiNiOWQzZmYiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz4KIDxwYXRoIGQ9Ik0xNyA1MGgxMDBsLTEyIDM4cS0xIDUtOCA1SDI3cS02IDAtNy02WiIgZmlsbD0iIzM0NGZiYiIvPjxwYXRoIGQ9Ik0xNiA0NmgxMDFsLTEzIDM4cS0xIDUtOCA1SDI2cS02IDAtNy02WiIgZmlsbD0iIzU3NzllZiIgc3Ryb2tlPSIjODNiNGZmIi8+CiA8cGF0aCBjbGFzcz0icGFydC1zZW5kIiBkPSJNNDIgNjhoMjltLTktOSA5IDktOSA5IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI0MSIgcj0iMTciIGZpbGw9IiNiOWQzZmYiIHN0cm9rZT0iIzM0NGZiYiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggY2xhc3M9InBhcnQtcG9wIiBkPSJNOTMgNDFoMTRtLTctN3YxNCIgc3Ryb2tlPSIjMzQ0ZmJiIiBzdHJva2Utd2lkdGg9IjMiLz4gPHBhdGggZD0iTTE0IDE2aDhtLTQtNHY4bTk4LThoMTBtLTUtNXYxMCIgc3Ryb2tlPSIjODNiNGZmIiBzdHJva2Utd2lkdGg9IjIiLz48c3R5bGU+CkBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkgewpAa2V5ZnJhbWVzIGFydC1saWZ0IHsKICA0NSUgewogICAgdHJhbnNsYXRlOiAwIC03JTsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtbGlmdCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogYXJ0LWxpZnQgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQpAa2V5ZnJhbWVzIGFydC1wb3AgewogIDQ1JSB7CiAgICBzY2FsZTogMS4xNTsKICAgIHJvdGF0ZTogNmRlZzsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtcG9wIHsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgYW5pbWF0aW9uOiBhcnQtcG9wIDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtc2VuZCB7CiAgNTAlIHsKICAgIHRyYW5zbGF0ZTogMjIlIDA7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LXNlbmQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1zZW5kIDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-99-1-388ff3d 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-08T07:34:47.742Z",
+      "published_at": "2026-12-21T12:35:17.103Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/temporary-transfer-0.1.25-linux-amd64.tnmod",
-          "sha256": "3d8c5d743fe43bb039e25569a48b526dcb0b32bb68d7727a4f961b88b78e0d9d",
-          "size_bytes": 6139011
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/temporary-transfer-0.1.26-linux-amd64.tnmod",
+          "sha256": "360f6ba82a79aa4ae287b913e31001ee2770ec331d42a32119f92a81d0efd9a4",
+          "size_bytes": 6139891
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/temporary-transfer-0.1.25-linux-arm64.tnmod",
-          "sha256": "56d1683fbdd80d20ae67d61f04eb92cab7233eec24cb0ac5ad05448b8f4ea8ea",
-          "size_bytes": 5630745
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/temporary-transfer-0.1.26-linux-arm64.tnmod",
+          "sha256": "a7d4408f6e502951a01eeb4c1fced315f07da645d90cb6d9418f5614625dff8f",
+          "size_bytes": 5631625
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/temporary-transfer-0.1.25-windows-amd64.tnmod",
-          "sha256": "705c86672b819b588847982c936a30994b691490a15ea18b8b7367bc8b9dd07b",
-          "size_bytes": 6181377
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/temporary-transfer-0.1.26-windows-amd64.tnmod",
+          "sha256": "5927fe1122f76b196de02a63ffea6c221a91e6f0efb8ee47a1ff20a0659c245a",
+          "size_bytes": 6182263
         }
       }
     },
     {
       "id": "workflow-tickets-react",
       "name": "工单模板",
-      "version": "0.1.147",
+      "version": "0.1.148",
       "description": "工作流工单与项目协作",
       "author": "ToolNest",
       "icon": "box",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "good",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjMTQ3ODZlIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSI2OSIgaGVpZ2h0PSI3NCIgcng9IjgiIGZpbGw9IiMyYWIzOWMiIHRyYW5zZm9ybT0icm90YXRlKC0xNCA2NCA1NSkiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg5IDczIDUzKSI+PHJlY3QgeD0iNDAiIHk9IjEyIiB3aWR0aD0iNjciIGhlaWdodD0iNzgiIHJ4PSI3IiBmaWxsPSIjZjRmZmZiIiBzdHJva2U9IiMxNDc4NmUiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjU5IiB5PSI3IiB3aWR0aD0iMjgiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjN2NkZGNiIiBzdHJva2U9IiMxNDc4NmUiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggY2xhc3M9InBhcnQtbGlmdCIgZD0iTTU0IDMyaDM0TTU0IDQ0aDQwTTU0IDU2aDI1TTU0IDY4aDE3IiBzdHJva2U9IiM3Y2RkY2IiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz48Y2lyY2xlIGN4PSI5NiIgY3k9Ijc4IiByPSIxOSIgZmlsbD0iIzJhYjM5YyIgc3Ryb2tlPSIjMTQ3ODZlIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBjbGFzcz0icGFydC1kcmF3IiBwYXRoTGVuZ3RoPSIxIiBkPSJtODcgNzggNiA2IDEyLTEzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTQgMTZoOG0tNC00djhtOTgtOGgxMG0tNS01djEwIiBzdHJva2U9IiM3Y2RkY2IiIHN0cm9rZS13aWR0aD0iMiIvPjxzdHlsZT4KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7CkBrZXlmcmFtZXMgYXJ0LWRyYXcgewogIGZyb20gewogICAgc3Ryb2tlLWRhc2hhcnJheTogMTsKICAgIHN0cm9rZS1kYXNob2Zmc2V0OiAxOwogIH0KICB0byB7CiAgICBzdHJva2UtZGFzaGFycmF5OiAxOwogICAgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWRyYXcgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1kcmF3IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtbGlmdCB7CiAgNDUlIHsKICAgIHRyYW5zbGF0ZTogMCAtNyU7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWxpZnQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1saWZ0IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-99-1-388ff3d 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-08T07:34:47.761Z",
+      "published_at": "2026-12-21T12:35:17.128Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/workflow-tickets-react-0.1.147-linux-amd64.tnmod",
-          "sha256": "4e84742c9d9313f0969fed78aa7816cac1ef1c3cb200d02b0a04e6384d571374",
-          "size_bytes": 5322044
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/workflow-tickets-react-0.1.148-linux-amd64.tnmod",
+          "sha256": "794d2988c03b36120ce783d99d1fd183c5918f0e223b1c1996f68297c1fa925e",
+          "size_bytes": 5322854
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/workflow-tickets-react-0.1.147-linux-arm64.tnmod",
-          "sha256": "17451c7f430faf8732fd621a1a1501982d37449c8231c411c433323c78a13c1f",
-          "size_bytes": 4865287
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/workflow-tickets-react-0.1.148-linux-arm64.tnmod",
+          "sha256": "efb54efcf6c8b1f71086619161ed723ea2647327dda2807484040320eac2830f",
+          "size_bytes": 4866097
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/workflow-tickets-react-0.1.147-windows-amd64.tnmod",
-          "sha256": "6f47efa26f1a9c451c3b559fc93109109c4bfb81fa08a7c1e10a6a67987d3ff4",
-          "size_bytes": 5469336
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/workflow-tickets-react-0.1.148-windows-amd64.tnmod",
+          "sha256": "74fda426b8c53f1669f635908ddd64105cbfba7ff361e7de253901d17e0ef7db",
+          "size_bytes": 5470153
         }
       }
     },
     {
       "id": "xiaomi-rear-wallpaper",
       "name": "背屏壁纸",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "description": "为小米手机背屏裁切、预览和管理壁纸。",
       "author": "ToolNest",
       "icon": "box",
+      "artwork": {
+        "motion": "embedded",
+        "accent": "amber",
+        "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJ0bi1pbGx1cyIgYXJpYS1oaWRkZW49InRydWUiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIj48ZyBmaWxsPSIjODA1NWQwIiBvcGFjaXR5PSIuMTUiPjxlbGxpcHNlIGN4PSI3MCIgY3k9Ijk4IiByeD0iNDUiIHJ5PSI2Ii8+PHJlY3QgeD0iMjAiIHk9IjE3IiB3aWR0aD0iOTMiIGhlaWdodD0iNzUiIHJ4PSIxNCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgNjYgNTUpIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKC03IDY4IDU1KSIgc3Ryb2tlPSIjODA1NWQwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iMjQiIHk9IjE3IiB3aWR0aD0iODgiIGhlaWdodD0iNzUiIHJ4PSIxMCIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGNsYXNzPSJwYXJ0LWxpZnQiIGN4PSI0OSIgY3k9IjM5IiByPSI5IiBmaWxsPSIjODA1NWQwIi8+PHBhdGggY2xhc3M9InBhcnQtc2xpZGUiIGQ9Im0zMCA3NiAyMi0xOSAxNiAxMiAyMS0yNiAxNyAyMnYxOEgzMFoiIGZpbGw9IiM4MDU1ZDAiLz48cGF0aCBkPSJNMTIgMjNoMTBtLTUtNXYxME0xMTYgNzNoMTBtLTUtNXYxMCIvPjwvZz48c3R5bGU+CkBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkgewpAa2V5ZnJhbWVzIGFydC1saWZ0IHsKICA0NSUgewogICAgdHJhbnNsYXRlOiAwIC03JTsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtbGlmdCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogYXJ0LWxpZnQgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQpAa2V5ZnJhbWVzIGFydC1zbGlkZSB7CiAgNDUlIHsKICAgIHRyYW5zbGF0ZTogNCUgMDsKICAgIG9wYWNpdHk6IDAuNjg7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LXNsaWRlIHsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgYW5pbWF0aW9uOiBhcnQtc2xpZGUgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQp9Cjwvc3R5bGU+PC9zdmc+Cg=="
+      },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-99-1-388ff3d 发布。",
+      "release_notes": "由 module-release-109-1-adbd35f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-08T07:34:47.779Z",
+      "published_at": "2026-12-21T12:35:17.145Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/xiaomi-rear-wallpaper-0.1.27-linux-amd64.tnmod",
-          "sha256": "17557fc638c8cba8a30e5aaefdbaafeb17f8177b69b1d9325dc1dee64eda424d",
-          "size_bytes": 6740747
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/xiaomi-rear-wallpaper-0.1.28-linux-amd64.tnmod",
+          "sha256": "95c0b03f1ece0d281e44ed96191b198c192b9d130527eb263ff28bc57cd97212",
+          "size_bytes": 6741470
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/xiaomi-rear-wallpaper-0.1.27-linux-arm64.tnmod",
-          "sha256": "477938dbd1667160f490072a5af1b7980c9329968276ffb4396e92faf1aa5578",
-          "size_bytes": 6264034
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/xiaomi-rear-wallpaper-0.1.28-linux-arm64.tnmod",
+          "sha256": "0cbdf8a4fb086e1861ca30aca864b31d802ef0a060ed75301c42560a69a8d9c7",
+          "size_bytes": 6264757
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-99-1-388ff3d/xiaomi-rear-wallpaper-0.1.27-windows-amd64.tnmod",
-          "sha256": "4f9664ab1488a02938c3b2d19cb66abce80ba8f719287be2c75b8bbb989f3a4d",
-          "size_bytes": 6834800
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/xiaomi-rear-wallpaper-0.1.28-windows-amd64.tnmod",
+          "sha256": "aa64e1b4bb9d03b1e50219f3b9ce61edb2706e8af7eab8d0a27f2eb795e71cd2",
+          "size_bytes": 6835529
         }
       }
     }
