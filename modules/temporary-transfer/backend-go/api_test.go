@@ -165,6 +165,56 @@ func TestLocalResumeDownloadRangeAndCleanup(t *testing.T) {
 	}
 }
 
+func TestDefaultFileLimitAcceptsTwoGiB(t *testing.T) {
+	_, handler := testAPI(t)
+	c := testClient{handler, t}
+	const size int64 = 2 << 30
+	settings := c.json(200, "GET", "/transfer-settings", "1", nil)
+	if settings["maxFileBytes"] != float64(size) {
+		t.Fatalf("unexpected default size limit: %v", settings["maxFileBytes"])
+	}
+	item := c.json(201, "POST", "/transfers", "1", map[string]any{"kind": "files", "title": "大文件"})
+	path := "/transfers/" + item["id"].(string) + "/files"
+	const fileID = "b562823d-778c-4f47-b0ff-bafb35be0e00"
+	metadata := map[string]any{"clientId": fileID, "filename": "large.bin", "size": size + 1}
+	c.json(400, "POST", path, "1", metadata)
+	metadata["size"] = size
+	file := c.json(201, "POST", path, "1", metadata)
+	if file["partCount"] != float64(410) {
+		t.Fatalf("unexpected part count: %v", file["partCount"])
+	}
+	c.json(200, "POST", path+"/"+fileID+"/parts/410", "1", map[string]any{})
+	c.json(400, "POST", path+"/"+fileID+"/parts/411", "1", map[string]any{})
+}
+
+func TestLegacyFileLimitMigration(t *testing.T) {
+	for _, test := range []struct {
+		name     string
+		file     int64
+		total    int64
+		explicit bool
+		want     int64
+	}{
+		{"old default", 512 << 20, 5 << 30, false, 2 << 30},
+		{"custom limit", 256 << 20, 5 << 30, false, 256 << 20},
+		{"smaller total capacity", 512 << 20, 1 << 30, false, 512 << 20},
+		{"explicit old value", 512 << 20, 5 << 30, true, 512 << 20},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			saved := defaultSettings
+			saved.MaxFileBytes, saved.MaxTotalBytes, saved.FileLimitExplicit = test.file, test.total, test.explicit
+			data, err := json.Marshal(saved)
+			if err != nil {
+				t.Fatal(err)
+			}
+			settings, err := decodeSettings(defaultSettings, data, true)
+			if err != nil || settings.MaxFileBytes != test.want || settings.MaxTotalBytes != test.total {
+				t.Fatalf("file limit %d, total %d, error %v", settings.MaxFileBytes, settings.MaxTotalBytes, err)
+			}
+		})
+	}
+}
+
 func TestConcurrentGrantCannotExceedQuota(t *testing.T) {
 	a, handler := testAPI(t)
 	c := testClient{handler, t}

@@ -22,6 +22,7 @@ type transferSettings struct {
 	DefaultHours         int64     `json:"defaultHours"`
 	MaxHours             int64     `json:"maxHours"`
 	MaxFileBytes         int64     `json:"maxFileBytes"`
+	FileLimitExplicit    bool      `json:"fileLimitExplicit,omitempty"`
 	MaxTotalBytes        int64     `json:"maxTotalBytes"`
 	MaxConcurrentUploads int64     `json:"maxConcurrentUploads"`
 	DefaultMaxGrants     *int64    `json:"defaultMaxGrants"`
@@ -32,7 +33,10 @@ type transferSettings struct {
 var accountPattern = regexp.MustCompile("^[a-f0-9]{32}$")
 var bucketPattern = regexp.MustCompile("^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")
 
-var defaultSettings = transferSettings{DefaultHours: 24, MaxHours: 168, MaxFileBytes: 512 << 20, MaxTotalBytes: 5 << 30, MaxConcurrentUploads: 2, MaxGrantsAllowed: 10000}
+const defaultMaxFileBytes int64 = 2 << 30
+const legacyMaxFileBytes int64 = 512 << 20
+
+var defaultSettings = transferSettings{DefaultHours: 24, MaxHours: 168, MaxFileBytes: defaultMaxFileBytes, MaxTotalBytes: 5 << 30, MaxConcurrentUploads: 2, MaxGrantsAllowed: 10000}
 
 func decodeSettings(base transferSettings, data []byte, fromDisk bool) (transferSettings, error) {
 	next := base
@@ -119,6 +123,15 @@ func decodeSettings(base transferSettings, data []byte, fromDisk bool) (transfer
 		strings.TrimSpace(r2.AccessKeyID) == "" || strings.TrimSpace(r2.SecretAccessKey) == "") {
 		return next, clientError(400, "R2 凭证或存储桶配置无效")
 	}
+	if fromDisk {
+		if raw, ok := patch["fileLimitExplicit"]; ok && json.Unmarshal(raw, &next.FileLimitExplicit) != nil {
+			return next, clientError(400, "配置格式无效")
+		}
+		// Earlier releases wrote the default into settings.json even when only R2 was changed.
+		if !next.FileLimitExplicit && next.MaxFileBytes == legacyMaxFileBytes && next.MaxTotalBytes >= defaultMaxFileBytes {
+			next.MaxFileBytes = defaultMaxFileBytes
+		}
+	}
 	return next, nil
 }
 
@@ -136,6 +149,7 @@ func loadSettings(dir string) (transferSettings, error) {
 }
 
 func saveSettings(dir string, next transferSettings) error {
+	next.FileLimitExplicit = true
 	data, err := json.Marshal(next)
 	if err != nil {
 		return err

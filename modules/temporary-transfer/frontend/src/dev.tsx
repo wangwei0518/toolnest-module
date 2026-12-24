@@ -10,7 +10,7 @@ const entries = [{ id: "preview", title: "项目资料.zip", created_at: now, ex
 const mock = {
   async get(url: string) {
     if (url.endsWith("/share")) return { code: "123456" };
-    if (url.endsWith("/transfer-settings")) return { defaultHours: 24, maxHours: 168, maxFileBytes: 536870912, maxTotalBytes: 5368709120, maxConcurrentUploads: 2, defaultMaxGrants: null, maxGrantsAllowed: 10000, r2: { configured: true, accountId: "preview", bucket: "preview" } };
+    if (url.endsWith("/transfer-settings")) return { defaultHours: 24, maxHours: 168, maxFileBytes: 2 * 1024 ** 3, maxTotalBytes: 5368709120, maxConcurrentUploads: 2, defaultMaxGrants: null, maxGrantsAllowed: 10000, r2: { configured: true, accountId: "preview", bucket: "preview" } };
     return { items: entries, usedBytes: 12345678, maxBytes: 5368709120 };
   },
   async post(url: string) {
