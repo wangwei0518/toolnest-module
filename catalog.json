@@ -153,7 +153,7 @@
     {
       "id": "temporary-transfer",
       "name": "文件邮局",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "description": "跨设备临时文件与文字投递",
       "author": "ToolNest",
       "icon": "box",
@@ -163,27 +163,27 @@
         "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjMzQ0ZmJiIiBvcGFjaXR5PSIuMTIiLz48cGF0aCBmaWxsPSIjMzQ0ZmJiIiBkPSJNMTYgMzdxMC03IDctN2gyN2w5IDEwaDQwcTcgMCA3IDd2MzlIMTZaIi8+CiA8ZyBjbGFzcz0icGFydC1saWZ0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTEgNjMgNDIpIj48cmVjdCB4PSIzNyIgeT0iMTIiIHdpZHRoPSI1MyIgaGVpZ2h0PSI2NSIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzgzYjRmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ2IDI1aDMyTTQ2IDMzaDI0IiBzdHJva2U9IiNiOWQzZmYiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz4KIDxwYXRoIGQ9Ik0xNyA1MGgxMDBsLTEyIDM4cS0xIDUtOCA1SDI3cS02IDAtNy02WiIgZmlsbD0iIzM0NGZiYiIvPjxwYXRoIGQ9Ik0xNiA0NmgxMDFsLTEzIDM4cS0xIDUtOCA1SDI2cS02IDAtNy02WiIgZmlsbD0iIzU3NzllZiIgc3Ryb2tlPSIjODNiNGZmIi8+CiA8cGF0aCBjbGFzcz0icGFydC1zZW5kIiBkPSJNNDIgNjhoMjltLTktOSA5IDktOSA5IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI0MSIgcj0iMTciIGZpbGw9IiNiOWQzZmYiIHN0cm9rZT0iIzM0NGZiYiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggY2xhc3M9InBhcnQtcG9wIiBkPSJNOTMgNDFoMTRtLTctN3YxNCIgc3Ryb2tlPSIjMzQ0ZmJiIiBzdHJva2Utd2lkdGg9IjMiLz4gPHBhdGggZD0iTTE0IDE2aDhtLTQtNHY4bTk4LThoMTBtLTUtNXYxMCIgc3Ryb2tlPSIjODNiNGZmIiBzdHJva2Utd2lkdGg9IjIiLz48c3R5bGU+CkBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogbm8tcHJlZmVyZW5jZSkgewpAa2V5ZnJhbWVzIGFydC1saWZ0IHsKICA0NSUgewogICAgdHJhbnNsYXRlOiAwIC03JTsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtbGlmdCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogYXJ0LWxpZnQgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQpAa2V5ZnJhbWVzIGFydC1wb3AgewogIDQ1JSB7CiAgICBzY2FsZTogMS4xNTsKICAgIHJvdGF0ZTogNmRlZzsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtcG9wIHsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgYW5pbWF0aW9uOiBhcnQtcG9wIDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtc2VuZCB7CiAgNTAlIHsKICAgIHRyYW5zbGF0ZTogMjIlIDA7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LXNlbmQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1zZW5kIDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
       },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-109-1-adbd35f 发布。",
+      "release_notes": "由 module-release-110-1-b2eb64d 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-21T12:35:17.103Z",
+      "published_at": "2026-12-24T01:53:07.512Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/temporary-transfer-0.1.26-linux-amd64.tnmod",
-          "sha256": "360f6ba82a79aa4ae287b913e31001ee2770ec331d42a32119f92a81d0efd9a4",
-          "size_bytes": 6139891
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-110-1-b2eb64d/temporary-transfer-0.1.27-linux-amd64.tnmod",
+          "sha256": "6b31863d24bf94cb211d73cfb7ecdaaa1d7993e2274017f33ce9c01a35b7503c",
+          "size_bytes": 6140297
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/temporary-transfer-0.1.26-linux-arm64.tnmod",
-          "sha256": "a7d4408f6e502951a01eeb4c1fced315f07da645d90cb6d9418f5614625dff8f",
-          "size_bytes": 5631625
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-110-1-b2eb64d/temporary-transfer-0.1.27-linux-arm64.tnmod",
+          "sha256": "c5a19f676b4a3f516364a72e32ad6aa2491ed42e5de2af85119166952bcc61e9",
+          "size_bytes": 5632865
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/temporary-transfer-0.1.26-windows-amd64.tnmod",
-          "sha256": "5927fe1122f76b196de02a63ffea6c221a91e6f0efb8ee47a1ff20a0659c245a",
-          "size_bytes": 6182263
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-110-1-b2eb64d/temporary-transfer-0.1.27-windows-amd64.tnmod",
+          "sha256": "071f18e67a7aeda88f69a71067c231c584682e86728bd2f5c4776fee57034fc3",
+          "size_bytes": 6182656
         }
       }
     },
