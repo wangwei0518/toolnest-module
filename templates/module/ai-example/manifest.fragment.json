@@ -1,0 +1,10 @@
+{
+  "ai": {
+    "schema_version": 1,
+    "min_host_ai_api": 1,
+    "tools": "ai/tools.json",
+    "skills": [
+      "ai/skills/toolnest-example"
+    ]
+  }
+}

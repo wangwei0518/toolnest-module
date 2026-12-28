@@ -1,0 +1,27 @@
+[
+  {
+    "name": "items",
+    "contract_version": 1,
+    "handler": "items_v1",
+    "description": "查询已授权资源中的条目",
+    "scope": "{{MODULE_ID}}.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "resource_id"
+      ]
+    },
+    "output_schema": "ai/schemas/items.v1.json"
+  }
+]

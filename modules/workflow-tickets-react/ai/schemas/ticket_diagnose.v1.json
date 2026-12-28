@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ticket": {
+      "type": "object"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "recent_events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "timeline_available": {
+      "type": "boolean"
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "ticket",
+    "nodes",
+    "recent_events",
+    "timeline_available",
+    "unknowns"
+  ]
+}

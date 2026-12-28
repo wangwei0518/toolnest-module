@@ -1,0 +1,3 @@
+# Skill digests must be identical across the release build matrix.
+modules/*/ai/** text eol=lf
+skill-index.json text eol=lf

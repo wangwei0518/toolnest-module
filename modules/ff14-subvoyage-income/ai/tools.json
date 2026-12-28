@@ -1,0 +1,185 @@
+[
+  {
+    "name": "companies",
+    "contract_version": 1,
+    "handler": "companies_v1",
+    "description": "列出已授权部队，ID 保持字符串",
+    "scope": "subvoyage.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "output_schema": "ai/schemas/companies.v1.json"
+  },
+  {
+    "name": "dashboard",
+    "contract_version": 1,
+    "handler": "dashboard_v1",
+    "description": "按月汇总部队收益",
+    "scope": "subvoyage.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "month": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "company_id",
+        "month"
+      ]
+    },
+    "output_schema": "ai/schemas/dashboard.v1.json"
+  },
+  {
+    "name": "trend",
+    "contract_version": 1,
+    "handler": "trend_v1",
+    "description": "读取北京时间收益与缺报日期",
+    "scope": "subvoyage.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "company_id",
+        "from",
+        "to"
+      ]
+    },
+    "output_schema": "ai/schemas/trend.v1.json"
+  },
+  {
+    "name": "report",
+    "contract_version": 1,
+    "handler": "report_v1",
+    "description": "读取当日收益和未定价种类数",
+    "scope": "subvoyage.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "company_id",
+        "date"
+      ]
+    },
+    "output_schema": "ai/schemas/report.v1.json"
+  },
+  {
+    "name": "compare_periods",
+    "contract_version": 1,
+    "handler": "compare_periods_v1",
+    "description": "比较两段等长收益，仅完整区间计算变化",
+    "scope": "subvoyage.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "previous": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ]
+        },
+        "current": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ]
+        }
+      },
+      "required": [
+        "company_id",
+        "previous",
+        "current"
+      ]
+    },
+    "output_schema": "ai/schemas/compare_periods.v1.json"
+  }
+]

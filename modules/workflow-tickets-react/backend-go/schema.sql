@@ -1,3 +1,14 @@
+CREATE TABLE IF NOT EXISTS workflow_ai_receipts (
+  invocation_id TEXT PRIMARY KEY,
+  plan_id TEXT NOT NULL UNIQUE,
+  actor_id BIGINT NOT NULL,
+  workflow_id TEXT NOT NULL,
+  scope TEXT NOT NULL,
+  request_digest TEXT NOT NULL,
+  result JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS workflow_tickets_entities (
   collection TEXT NOT NULL,
   entity_id TEXT NOT NULL,

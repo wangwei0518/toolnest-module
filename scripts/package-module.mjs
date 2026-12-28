@@ -1,4 +1,5 @@
 import { moduleArtwork } from './artwork.mjs'
+import { moduleAI } from './module-ai.mjs'
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
@@ -125,6 +126,7 @@ function assertDirectory(directory, label) {
 }
 
 const currentManifest = readManifest()
+moduleAI(moduleDir, currentManifest)
 const isNative = currentManifest.runtime?.kind === 'native'
 if (options.target && !['linux/amd64', 'linux/arm64', 'windows/amd64'].includes(options.target)) throw new Error('不支持的打包目标')
 if (options.target && isNative && !currentManifest.runtime.executables?.[options.target]) throw new Error('模块未声明目标入口')
@@ -159,6 +161,7 @@ if (options.target) {
   if (isNative) manifest.runtime.executables = { [options.target]: manifest.runtime.executables[options.target] }
 }
 moduleArtwork(moduleDir, manifest, stagingDir)
+moduleAI(moduleDir, manifest, stagingDir)
 writeFileSync(path.join(stagingDir, 'manifest.json'), JSON.stringify(manifest, null, 2))
 cpSync(path.join(frontendDir, 'dist'), path.join(stagingDir, 'frontend', 'dist'), { recursive: true })
 if (isNative) {

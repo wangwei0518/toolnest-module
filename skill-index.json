@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "toolnest-subvoyage",
+      "module_id": "ff14-subvoyage-income",
+      "skill_version": "0.1.30",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/ff14-subvoyage-income/ai/skills/toolnest-subvoyage/SKILL.md",
+      "sha256": "4ba03ddbcb2dd9b33c8b76d688e524ed95a49dbc5a40dd7817a5268cec8b208d",
+      "contracts": {
+        "subvoyage_companies": 1,
+        "subvoyage_dashboard": 1,
+        "subvoyage_trend": 1,
+        "subvoyage_report": 1,
+        "subvoyage_compare_periods": 1
+      }
+    },
+    {
+      "name": "toolnest-ticket-diagnosis",
+      "module_id": "workflow-tickets-react",
+      "skill_version": "0.1.150",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-diagnosis/SKILL.md",
+      "sha256": "bbad0ae60b6e033406c37bf997dcec298eda8435e08d9acb6e18c7e25e72b902",
+      "contracts": {
+        "workflow_projects": 1,
+        "workflow_ticket_list": 1,
+        "workflow_ticket_get": 1,
+        "workflow_ticket_diagnose": 1
+      }
+    },
+    {
+      "name": "toolnest-workflow-design",
+      "module_id": "workflow-tickets-react",
+      "skill_version": "0.1.150",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/workflow-tickets-react/ai/skills/toolnest-workflow-design/SKILL.md",
+      "sha256": "693e4d848b16f77f4e2ce856b8deb4242691f5e83358b843ab4759c3a125e7a8",
+      "contracts": {
+        "workflow_get": 1,
+        "workflow_plan_draft": 1,
+        "workflow_save_draft": 1,
+        "workflow_plan_publish": 1,
+        "workflow_publish": 1,
+        "workflow_invocation": 1
+      }
+    }
+  ]
+}

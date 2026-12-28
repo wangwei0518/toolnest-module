@@ -29,6 +29,7 @@ type action func(*workflowState, *http.Request, record) (any, error)
 func newAPI(cfg config, repo stateRepository, shutdown func()) http.Handler {
 	app := &api{repo: repo, moduleID: cfg.id, dataDir: cfg.dataDir, notifier: platformNotifications{base: cfg.platform, token: cfg.token, moduleID: cfg.id}}
 	mux := http.NewServeMux()
+	registerAI(mux, cfg.token, repo)
 	mux.HandleFunc("GET /health/ready", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, 200, record{"ready": true, "module_id": cfg.id, "release_id": cfg.release})
 	})

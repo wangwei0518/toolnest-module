@@ -56,6 +56,12 @@ jobs:
           ANIME_TEST_DATABASE_URL: postgres://postgres:module-tests@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres?sslmode=disable
         run: go test -race ./... && go vet ./...
 
+      - name: Validate module AI contracts and Skill index
+        run: |
+          go -C sdk/ai test -race ./...
+          node --test test/module-ai.test.mjs
+          node scripts/build-skill-index.mjs
+
       - name: Build and package modules
         run: pnpm package:all
 

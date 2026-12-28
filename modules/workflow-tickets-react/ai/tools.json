@@ -1,0 +1,121 @@
+[
+  {
+    "name": "projects",
+    "contract_version": 1,
+    "handler": "projects_v1",
+    "description": "列出已授权项目",
+    "scope": "workflow.tickets.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "output_schema": "ai/schemas/projects.v1.json"
+  },
+  {
+    "name": "ticket_list",
+    "contract_version": 1,
+    "handler": "ticket_list_v1",
+    "description": "按项目分页读取工单摘要",
+    "scope": "workflow.tickets.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "project_id"
+      ]
+    },
+    "output_schema": "ai/schemas/ticket_list.v1.json"
+  },
+  {
+    "name": "ticket_get",
+    "contract_version": 1,
+    "handler": "ticket_get_v1",
+    "description": "核对工单项目与绑定版本",
+    "scope": "workflow.tickets.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ticket_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "project_id",
+        "ticket_id"
+      ]
+    },
+    "output_schema": "ai/schemas/ticket_get.v1.json"
+  },
+  {
+    "name": "ticket_diagnose",
+    "contract_version": 1,
+    "handler": "ticket_diagnose_v1",
+    "description": "读取实际节点与阻塞证据，未记录条件保持未知",
+    "scope": "workflow.tickets.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ticket_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "project_id",
+        "ticket_id"
+      ]
+    },
+    "output_schema": "ai/schemas/ticket_diagnose.v1.json"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "company_id": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "company_id",
+    "timezone",
+    "summary",
+    "points"
+  ]
+}

@@ -2,8 +2,15 @@
   "platform": "toolnest-react-backend",
   "manifest_version": 1,
   "id": "workflow-tickets-react",
+  "ai": {
+    "workflow_rules": 1,
+    "schema_version": 1,
+    "min_host_ai_api": 1,
+    "tools": "ai/tools.json",
+    "skills": ["ai/skills/toolnest-ticket-diagnosis", "ai/skills/toolnest-workflow-design"]
+  },
   "name": "工单模板",
-  "version": "0.1.148",
+  "version": "0.1.150",
   "description": "工作流工单与项目协作",
   "author": "ToolNest",
   "icon": "box",

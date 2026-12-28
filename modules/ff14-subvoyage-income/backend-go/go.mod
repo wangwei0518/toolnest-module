@@ -2,6 +2,10 @@ module github.com/wangwei0518/toolnest-module/ff14-subvoyage-income
 
 go 1.27.4
 
+require github.com/wangwei0518/toolnest-module/sdk/ai v0.0.0
+
+replace github.com/wangwei0518/toolnest-module/sdk/ai => ../../../sdk/ai
+
 require modernc.org/sqlite v1.62.0
 
 require (

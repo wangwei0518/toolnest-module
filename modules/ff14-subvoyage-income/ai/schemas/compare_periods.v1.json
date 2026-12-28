@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "company_id": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "previous": {
+      "type": "object"
+    },
+    "current": {
+      "type": "object"
+    },
+    "comparable": {
+      "type": "boolean"
+    },
+    "delta_gil": {
+      "type": "integer"
+    },
+    "warning": {
+      "type": "string"
+    },
+    "change_percent": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "company_id",
+    "timezone",
+    "previous",
+    "current",
+    "comparable"
+  ]
+}

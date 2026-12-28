@@ -64,6 +64,7 @@ func decode(w http.ResponseWriter, r *http.Request, value any) bool {
 }
 func (s *server) routes() http.Handler {
 	mux := http.NewServeMux()
+	registerAI(mux, s.token)
 	mux.HandleFunc("GET /health/ready", func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, map[string]bool{"ready": true}) })
 	mux.HandleFunc("POST /health/shutdown", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204); s.stop() })
 	mux.HandleFunc("POST /public/reports", s.receive)

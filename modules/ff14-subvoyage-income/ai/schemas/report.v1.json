@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "company_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "total_gil": {
+      "type": "integer"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "item_types": {
+      "type": "integer"
+    },
+    "unpriced_types": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "company_id",
+    "date",
+    "total_gil",
+    "generated_at",
+    "item_types",
+    "unpriced_types"
+  ]
+}

@@ -3,6 +3,7 @@ import { gzipSync } from 'node:zlib'
 import path from 'node:path'
 import process from 'node:process'
 import AdmZip from '../node_modules/adm-zip/adm-zip.js'
+import { moduleAI } from './module-ai.mjs'
 
 const rootDir = process.cwd()
 const modulesDir = path.join(rootDir, 'modules')
@@ -82,8 +83,16 @@ for (const moduleDir of moduleDirs) {
   const largestAsyncJsGzip = Math.max(0, ...asyncFiles.map(gzipSize))
   const archive = new AdmZip(packagePath)
   const packageEntries = archive.getEntries().filter((entry) => !entry.isDirectory)
+  const packaged = target || manifest.ai || archive.getEntry('manifest.json')
+    ? JSON.parse(archive.readAsText('manifest.json')) : {}
+  if (JSON.stringify(packaged.ai) !== JSON.stringify(manifest.ai)) throw new Error('打包 AI 声明与源码不同')
+  moduleAI(moduleDir, manifest, undefined, files => {
+    const entries = packageEntries.filter(entry => entry.entryName.startsWith('ai/'))
+    if (entries.length !== files.size || entries.some(entry => !files.get(entry.entryName)?.equals(entry.getData()))) {
+      throw new Error('打包 AI 文件与预检内容不同')
+    }
+  })
   if (target) {
-    const packaged = JSON.parse(archive.readAsText('manifest.json'))
     const expected = manifest.runtime?.executables?.[target]
     if (packaged.package_target !== target || (expected && (JSON.stringify(packaged.runtime.executables) !== JSON.stringify({ [target]: expected }) ||
       packageEntries.filter(file => file.entryName.startsWith('backend/bin/')).map(file => file.entryName).join(',') !== expected))) {

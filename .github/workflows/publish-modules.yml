@@ -145,6 +145,7 @@ jobs:
           git check-ref-format "refs/tags/$tag"
           if test -s module-release-versions.patch; then git apply module-release-versions.patch; fi
           RELEASE_TAG="$tag" node scripts/build-catalog.mjs
+          node scripts/build-skill-index.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u -- modules
@@ -155,6 +156,6 @@ jobs:
           gh release download "$tag" --pattern '*.tnmod' --dir verified-assets
           for file in release-assets/*.tnmod; do cmp "$file" "verified-assets/${file##*/}"; done
           gh release edit "$tag" --draft=false
-          git add catalog.json
+          git add catalog.json skill-index.json
           git commit -m "发布模块目录 $tag [skip ci]"
           git push origin HEAD:main

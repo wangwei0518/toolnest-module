@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "company_id": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "latest_across_months": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "company_id",
+    "timezone",
+    "month",
+    "summary",
+    "latest_across_months"
+  ]
+}

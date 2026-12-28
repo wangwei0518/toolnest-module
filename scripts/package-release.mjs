@@ -46,7 +46,8 @@ console.log(`[release] 对比范围：${base ?? '无可用基线，按当前版�
 for (const moduleDir of moduleDirs) {
   const manifestPath = `modules/${moduleDir}/manifest.json`
   const manifest = JSON.parse(readFileSync(path.join(rootDir, manifestPath), 'utf8'))
-  const moduleChanged = lockfileChanges?.includes(moduleDir)
+  const moduleChanged = (manifest.ai && changedFiles.some(file => file.startsWith('sdk/ai/') || file === 'scripts/module-ai.mjs'))
+    || lockfileChanges?.includes(moduleDir)
     || changedFiles.some((file) => file.startsWith(`modules/${moduleDir}/`))
   const versionChanged = base ? manifestVersionAt(base, manifestPath) !== manifest.version : true
   const targets = manifest.runtime?.kind === 'native' ? Object.keys(manifest.runtime.executables) :
