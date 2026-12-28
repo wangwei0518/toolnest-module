@@ -42,7 +42,7 @@
     {
       "id": "ff14-subvoyage-income",
       "name": "潜航控制台",
-      "version": "0.1.29",
+      "version": "0.1.30",
       "description": "最终幻想14部队潜水艇收益、返航与道具分析",
       "author": "ToolNest",
       "icon": "box",
@@ -52,27 +52,27 @@
         "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZWxsaXBzZSBjeD0iNjgiIGN5PSI5NiIgcng9IjQ1IiByeT0iNSIgZmlsbD0iIzM2NTZhNCIgb3BhY2l0eT0iLjEyIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC03IDY4IDU1KSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2U9IiMyMzQ3OGQiPgo8ZyBjbGFzcz0icGFydC1saWZ0Ij48cGF0aCBmaWxsPSIjODRkNmU4IiBkPSJNNTQgNDZWMzFRNTQgMjUgNjAgMjVINzZRODIgMjUgODIgMzFWNDZNNjYgMjRWMTNINzgiLz48cGF0aCBkPSJNMjUgNjIgMTAgNDZWNzhMMjUgNjgiIGZpbGw9IiNmOGI5NTUiLz4KPHJlY3QgeD0iMjEiIHk9IjQwIiB3aWR0aD0iOTkiIGhlaWdodD0iNDUiIHJ4PSIyMiIgZmlsbD0iIzQ1ODVkYiIvPjxwYXRoIGQ9Ik0zMCA1M1EzNCA0NiA0OSA0Nkg5MiIgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIvPgo8ZyBmaWxsPSIjYmZmNWZhIj48Y2lyY2xlIGN4PSI0NyIgY3k9IjY0IiByPSI4Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI2NCIgcj0iOCIvPjxjaXJjbGUgY3g9Ijk3IiBjeT0iNjQiIHI9IjgiLz48L2c+PC9nPgo8ZyBjbGFzcz0icGFydC1wb3AiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzU4YjZjZCI+PGNpcmNsZSBjeD0iMTA1IiBjeT0iMjUiIHI9IjYiLz48Y2lyY2xlIGN4PSIxMTkiIGN5PSIxMiIgcj0iMyIvPjwvZz48L2c+PHN0eWxlPgpAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IG5vLXByZWZlcmVuY2UpIHsKQGtleWZyYW1lcyBhcnQtbGlmdCB7CiAgNDUlIHsKICAgIHRyYW5zbGF0ZTogMCAtNyU7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWxpZnQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1saWZ0IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtcG9wIHsKICA0NSUgewogICAgc2NhbGU6IDEuMTU7CiAgICByb3RhdGU6IDZkZWc7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LXBvcCB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogYXJ0LXBvcCA1MDBtcyBjdWJpYy1iZXppZXIoLjIsMCwwLDEpOyB9Cn0KPC9zdHlsZT48L3N2Zz4K"
       },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-109-1-adbd35f 发布。",
+      "release_notes": "由 module-release-111-1-b38714f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-21T12:35:17.039Z",
+      "published_at": "2026-12-28T09:56:26.325Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/ff14-subvoyage-income-0.1.29-linux-amd64.tnmod",
-          "sha256": "c1fdab7c7c39a647aa080dd28edcb72c29db76b49bc3f447bf6e18a4da8fe287",
-          "size_bytes": 5349887
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-111-1-b38714f/ff14-subvoyage-income-0.1.30-linux-amd64.tnmod",
+          "sha256": "edf93804a34bea7acabaec722e94d1983028d9fb916ae1d1590867798e9fefb4",
+          "size_bytes": 5373772
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/ff14-subvoyage-income-0.1.29-linux-arm64.tnmod",
-          "sha256": "32843c350e98aa285cf3625941de90d0192667c3919676b46f785f2329c95468",
-          "size_bytes": 4931933
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-111-1-b38714f/ff14-subvoyage-income-0.1.30-linux-arm64.tnmod",
+          "sha256": "cecc767066175398001f9378ad7eb40a918abeedc8d88b270e445cb68916fb11",
+          "size_bytes": 4956520
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/ff14-subvoyage-income-0.1.29-windows-amd64.tnmod",
-          "sha256": "c3ef145a5108d3ac5d499b2ec4af5ad2acc36989f18d83fd9d5ec3103e9ea2ab",
-          "size_bytes": 5376497
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-111-1-b38714f/ff14-subvoyage-income-0.1.30-windows-amd64.tnmod",
+          "sha256": "c9c43a54b2087bf25314364186d86bb26b48a68a52614619e4b798274a0c24c4",
+          "size_bytes": 5402342
         }
       }
     },
@@ -190,7 +190,7 @@
     {
       "id": "workflow-tickets-react",
       "name": "工单模板",
-      "version": "0.1.148",
+      "version": "0.1.150",
       "description": "工作流工单与项目协作",
       "author": "ToolNest",
       "icon": "box",
@@ -200,27 +200,27 @@
         "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjMTQ3ODZlIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSI2OSIgaGVpZ2h0PSI3NCIgcng9IjgiIGZpbGw9IiMyYWIzOWMiIHRyYW5zZm9ybT0icm90YXRlKC0xNCA2NCA1NSkiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg5IDczIDUzKSI+PHJlY3QgeD0iNDAiIHk9IjEyIiB3aWR0aD0iNjciIGhlaWdodD0iNzgiIHJ4PSI3IiBmaWxsPSIjZjRmZmZiIiBzdHJva2U9IiMxNDc4NmUiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjU5IiB5PSI3IiB3aWR0aD0iMjgiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjN2NkZGNiIiBzdHJva2U9IiMxNDc4NmUiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggY2xhc3M9InBhcnQtbGlmdCIgZD0iTTU0IDMyaDM0TTU0IDQ0aDQwTTU0IDU2aDI1TTU0IDY4aDE3IiBzdHJva2U9IiM3Y2RkY2IiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz48Y2lyY2xlIGN4PSI5NiIgY3k9Ijc4IiByPSIxOSIgZmlsbD0iIzJhYjM5YyIgc3Ryb2tlPSIjMTQ3ODZlIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBjbGFzcz0icGFydC1kcmF3IiBwYXRoTGVuZ3RoPSIxIiBkPSJtODcgNzggNiA2IDEyLTEzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTQgMTZoOG0tNC00djhtOTgtOGgxMG0tNS01djEwIiBzdHJva2U9IiM3Y2RkY2IiIHN0cm9rZS13aWR0aD0iMiIvPjxzdHlsZT4KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7CkBrZXlmcmFtZXMgYXJ0LWRyYXcgewogIGZyb20gewogICAgc3Ryb2tlLWRhc2hhcnJheTogMTsKICAgIHN0cm9rZS1kYXNob2Zmc2V0OiAxOwogIH0KICB0byB7CiAgICBzdHJva2UtZGFzaGFycmF5OiAxOwogICAgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWRyYXcgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1kcmF3IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtbGlmdCB7CiAgNDUlIHsKICAgIHRyYW5zbGF0ZTogMCAtNyU7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWxpZnQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1saWZ0IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
       },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-109-1-adbd35f 发布。",
+      "release_notes": "由 module-release-111-1-b38714f 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-21T12:35:17.128Z",
+      "published_at": "2026-12-28T09:56:26.346Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/workflow-tickets-react-0.1.148-linux-amd64.tnmod",
-          "sha256": "794d2988c03b36120ce783d99d1fd183c5918f0e223b1c1996f68297c1fa925e",
-          "size_bytes": 5322854
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-111-1-b38714f/workflow-tickets-react-0.1.150-linux-amd64.tnmod",
+          "sha256": "3d67095a812ab233114354f2edcc72ccd5d942068e7aebf70df01c65eef779ac",
+          "size_bytes": 5363416
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/workflow-tickets-react-0.1.148-linux-arm64.tnmod",
-          "sha256": "efb54efcf6c8b1f71086619161ed723ea2647327dda2807484040320eac2830f",
-          "size_bytes": 4866097
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-111-1-b38714f/workflow-tickets-react-0.1.150-linux-arm64.tnmod",
+          "sha256": "e2b6a09fc5876257e6822c2e5699647a9b6eb10d4f9489f83b0a85574b9a2add",
+          "size_bytes": 4900973
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-109-1-adbd35f/workflow-tickets-react-0.1.148-windows-amd64.tnmod",
-          "sha256": "74fda426b8c53f1669f635908ddd64105cbfba7ff361e7de253901d17e0ef7db",
-          "size_bytes": 5470153
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-111-1-b38714f/workflow-tickets-react-0.1.150-windows-amd64.tnmod",
+          "sha256": "4585a61089823f99d8bdd1fa5c2e0f9730d8b4ff87e1dff123079e74b68cf4ab",
+          "size_bytes": 5508593
         }
       }
     },
