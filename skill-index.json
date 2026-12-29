@@ -21,7 +21,7 @@
     {
       "name": "toolnest-subvoyage",
       "module_id": "ff14-subvoyage-income",
-      "skill_version": "0.1.30",
+      "skill_version": "0.1.31",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/ff14-subvoyage-income/ai/skills/toolnest-subvoyage/SKILL.md",
