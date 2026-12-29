@@ -4,7 +4,7 @@
     {
       "name": "toolnest-anime",
       "module_id": "anime-calendar-react",
-      "skill_version": "0.1.65",
+      "skill_version": "0.1.66",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/anime-calendar-react/ai/skills/toolnest-anime/SKILL.md",
@@ -21,7 +21,7 @@
     {
       "name": "toolnest-subvoyage",
       "module_id": "ff14-subvoyage-income",
-      "skill_version": "0.1.31",
+      "skill_version": "0.1.32",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/ff14-subvoyage-income/ai/skills/toolnest-subvoyage/SKILL.md",
@@ -37,7 +37,7 @@
     {
       "name": "toolnest-python",
       "module_id": "python-runner",
-      "skill_version": "2.0.33",
+      "skill_version": "2.0.34",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/python-runner-react/ai/skills/toolnest-python/SKILL.md",
@@ -70,7 +70,7 @@
     {
       "name": "toolnest-transfer",
       "module_id": "temporary-transfer",
-      "skill_version": "0.1.28",
+      "skill_version": "0.1.29",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/temporary-transfer/ai/skills/toolnest-transfer/SKILL.md",
@@ -88,7 +88,7 @@
     {
       "name": "toolnest-ticket-diagnosis",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.151",
+      "skill_version": "0.1.152",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-diagnosis/SKILL.md",
@@ -103,7 +103,7 @@
     {
       "name": "toolnest-workflow-design",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.151",
+      "skill_version": "0.1.152",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-workflow-design/SKILL.md",
@@ -120,7 +120,7 @@
     {
       "name": "toolnest-ticket-create",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.151",
+      "skill_version": "0.1.152",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-create/SKILL.md",
@@ -134,7 +134,7 @@
     {
       "name": "toolnest-wallpaper",
       "module_id": "xiaomi-rear-wallpaper",
-      "skill_version": "0.1.29",
+      "skill_version": "0.1.30",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/xiaomi-rear-wallpaper/ai/skills/toolnest-wallpaper/SKILL.md",
