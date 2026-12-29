@@ -1,0 +1,85 @@
+[
+  {
+    "name": "list",
+    "description": "列出自己的壁纸",
+    "handler": "list_v1",
+    "scope": "wallpaper.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": []
+    },
+    "output_schema": "ai/schemas/list.v1.json"
+  },
+  {
+    "name": "get",
+    "description": "查询自己的壁纸尺寸和状态",
+    "handler": "get_v1",
+    "scope": "wallpaper.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": "ai/schemas/get.v1.json"
+  },
+  {
+    "name": "job_get",
+    "description": "查询自己的渲染任务",
+    "handler": "job_get_v1",
+    "scope": "wallpaper.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": "ai/schemas/job_get.v1.json"
+  }
+]

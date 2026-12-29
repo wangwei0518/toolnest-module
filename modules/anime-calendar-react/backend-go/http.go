@@ -23,6 +23,7 @@ type endpoint func(*http.Request) (any, error)
 
 func (a httpAPI) handler() http.Handler {
 	mux := http.NewServeMux()
+	a.service.registerAI(mux, a.token)
 	add := func(pattern string, fn endpoint) {
 		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
 			result, err := fn(r)

@@ -24,6 +24,7 @@ var (
 )
 
 type record struct {
+	Invocation     string   `json:"aiInvocation,omitempty"`
 	ID             string   `json:"id"`
 	Title          string   `json:"title"`
 	SourceName     string   `json:"sourceName"`

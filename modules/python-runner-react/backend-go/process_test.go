@@ -30,7 +30,11 @@ func TestPythonCommand(t *testing.T) {
 	stderr.finish()
 	out, _ := stdout.snapshot()
 	logs, _ := stderr.snapshot()
-	if out != "你好\n" || logs != "日志\n" {
+	newline := "\n"
+	if runtime.GOOS == "windows" {
+		newline = "\r\n"
+	}
+	if out != "你好"+newline || logs != "日志"+newline {
 		t.Fatalf("stdout %q, stderr %q", out, logs)
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 200*time.Millisecond)

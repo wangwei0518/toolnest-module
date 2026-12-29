@@ -1,0 +1,135 @@
+[
+  {
+    "name": "tasks",
+    "description": "查询授权项目和定时任务 ID",
+    "scope": "python.read",
+    "handler": "tasks_v1",
+    "contract_version": 1,
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": []
+    },
+    "output_schema": "ai/schemas/tasks.v1.json"
+  },
+  {
+    "name": "executions",
+    "description": "按项目和任务分页查询执行状态",
+    "scope": "python.read",
+    "handler": "executions_v1",
+    "contract_version": 1,
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "project_id",
+        "task_id"
+      ]
+    },
+    "output_schema": "ai/schemas/executions.v1.json"
+  },
+  {
+    "name": "execution_get",
+    "description": "按执行 ID 核对具体结果",
+    "scope": "python.read",
+    "handler": "execution_get_v1",
+    "contract_version": 1,
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "project_id",
+        "task_id",
+        "execution_id"
+      ]
+    },
+    "output_schema": "ai/schemas/execution_get.v1.json"
+  },
+  {
+    "name": "log_excerpt",
+    "description": "仅返回脱敏的失败分类和退出状态，不读取原始日志",
+    "scope": "python.read",
+    "handler": "log_excerpt_v1",
+    "contract_version": 1,
+    "effects": [
+      "sensitive_read"
+    ],
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "project_id",
+        "task_id",
+        "execution_id"
+      ]
+    },
+    "output_schema": "ai/schemas/log_excerpt.v1.json"
+  }
+]

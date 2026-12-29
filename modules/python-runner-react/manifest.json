@@ -2,9 +2,15 @@
   "platform": "toolnest-react-backend",
   "python_environment_recovery": true,
   "manifest_version": 1,
+  "ai": {
+    "schema_version": 1,
+    "min_host_ai_api": 1,
+    "tools": "ai/tools.json",
+    "skills": ["ai/skills/toolnest-python"]
+  },
   "id": "python-runner",
   "name": "Python 工具",
-  "version": "2.0.32",
+  "version": "2.0.33",
   "description": "本地 Python 项目运行、调度和环境管理。",
   "author": "ToolNest",
   "icon": "code",

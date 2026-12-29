@@ -1,0 +1,76 @@
+[
+  {
+    "name": "list",
+    "description": "筛选当前季度的共享缓存",
+    "handler": "list_v1",
+    "scope": "anime.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": []
+    },
+    "output_schema": "ai/schemas/list.v1.json"
+  },
+  {
+    "name": "today",
+    "description": "查看当天排期缓存",
+    "handler": "today_v1",
+    "scope": "anime.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": []
+    },
+    "output_schema": "ai/schemas/today.v1.json"
+  },
+  {
+    "name": "weekly",
+    "description": "查看每周缓存",
+    "handler": "weekly_v1",
+    "scope": "anime.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": []
+    },
+    "output_schema": "ai/schemas/weekly.v1.json"
+  }
+]

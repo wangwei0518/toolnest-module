@@ -16,6 +16,9 @@ import (
 
 // The model never supplies a graph, action, URL or arbitrary expression.
 type ruleInput struct {
+	Title      string `json:"title,omitempty"`
+	Incident   string `json:"incident,omitempty"`
+	Notify     bool   `json:"notify,omitempty"`
 	Operation  string `json:"operation"`
 	Workflow   string `json:"workflow_id"`
 	Version    string `json:"version_id"`
@@ -37,7 +40,8 @@ func fingerprint(value any) string {
 }
 
 func (repo *repository) workflowAI(ctx context.Context, r ai.Reader, in ruleInput) (ai.Result, error) {
-	if !resourceKey.MatchString(in.Workflow) || !slices.Contains(r.IDs, in.Workflow) {
+	ticket := r.Scope == "workflow.tickets.create"
+	if (!ticket && !resourceKey.MatchString(in.Workflow)) || !slices.Contains(r.IDs, in.Workflow) {
 		return nil, ai.ErrQuery
 	}
 	publish := r.Scope == "workflow.publish"
@@ -45,7 +49,11 @@ func (repo *repository) workflowAI(ctx context.Context, r ai.Reader, in ruleInpu
 	if in.Operation == "get" || in.Operation == "preview" {
 		err := repo.read(ctx, func(state *workflowState) error {
 			var err error
-			result, err = state.ruleChange(in, publish, false)
+			if ticket {
+				result, err = state.aiTicket(in, r.ActorID, false)
+			} else {
+				result, err = state.ruleChange(in, publish, false)
+			}
 			return err
 		})
 		return result, err
@@ -81,7 +89,31 @@ func (repo *repository) workflowAI(ctx context.Context, r ai.Reader, in ruleInpu
 		if err != nil {
 			return err
 		}
-		result, err = state.ruleChange(in, publish, true)
+		if ticket {
+			if in.Incident != "" {
+				var priorWorkflow string
+				var old []byte
+				e := tx.QueryRow(ctx, `SELECT workflow_id,result FROM workflow_ai_receipts WHERE scope=$1 AND result->>'incident'=$2 LIMIT 1`, r.Scope, in.Incident).Scan(&priorWorkflow, &old)
+				if e == nil {
+					if e = json.Unmarshal(old, &result); e != nil {
+						return e
+					}
+					preview, checkErr := state.aiTicket(in, r.ActorID, false)
+					if checkErr != nil || priorWorkflow != in.Workflow || preview["revision"] != in.Revision {
+						return ai.ErrQuery
+					}
+					result["reused"] = true
+					result["notify"] = in.Notify
+				} else if !errors.Is(e, pgx.ErrNoRows) {
+					return e
+				}
+			}
+			if result == nil {
+				result, err = state.aiTicket(in, r.ActorID, true)
+			}
+		} else {
+			result, err = state.ruleChange(in, publish, true)
+		}
 		if err != nil {
 			result = ai.Result{"status": "revision_conflict"}
 			return nil

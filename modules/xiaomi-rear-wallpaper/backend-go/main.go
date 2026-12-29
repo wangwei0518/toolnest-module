@@ -52,10 +52,11 @@ func sendError(w http.ResponseWriter, err error) {
 }
 
 type upload struct {
-	source, video []byte
-	name          string
-	crop          *cropRect
-	timestamp     *int64
+	invocation, expected string
+	source, video        []byte
+	name                 string
+	crop                 *cropRect
+	timestamp            *int64
 }
 
 func parseUpload(w http.ResponseWriter, r *http.Request, create bool) (upload, error) {
@@ -207,7 +208,7 @@ func (s *store) create(owner string, form upload) (uploadResult, error) {
 	}
 	stamp := now()
 	jobID := makeUUID()
-	r := record{ID: makeUUID(), Title: trimRunes(title, 80), SourceName: name, Format: info.format, Width: info.width, Height: info.height,
+	r := record{Invocation: form.invocation, ID: makeUUID(), Title: trimRunes(title, 80), SourceName: name, Format: info.format, Width: info.width, Height: info.height,
 		Frames: 1, MotionPhoto: motion, Timestamp: form.timestamp, Crop: crop, State: "processing", JobID: &jobID, CreatedAt: stamp, UpdatedAt: stamp}
 	if motion {
 		r.MotionVideoKey = makeUUID()
@@ -258,6 +259,9 @@ func (s *store) update(owner, id string, form upload) (uploadResult, error) {
 		return result, errMissing
 	}
 	r := records[i]
+	if form.expected != "" && revisionOf(r) != form.expected {
+		return result, errMissing
+	}
 	if r.State == "processing" {
 		return result, errProcessing
 	}
@@ -282,6 +286,7 @@ func (s *store) update(owner, id string, form upload) (uploadResult, error) {
 		}
 	}
 	id = makeUUID()
+	r.Invocation = form.invocation
 	r.Crop, r.State, r.Error, r.JobID, r.UpdatedAt = crop, "processing", nil, &id, now()
 	records[i] = r
 	if err = s.writeIndex(owner, records); err != nil {
@@ -325,6 +330,7 @@ func (s *store) remove(owner, id string) error {
 
 func (s *store) handler(token, moduleID, releaseID string, stop func()) http.Handler {
 	mux := http.NewServeMux()
+	s.registerAI(mux, token)
 	mux.HandleFunc("GET /health/ready", func(w http.ResponseWriter, r *http.Request) {
 		sendJSON(w, 200, map[string]any{"ready": true, "module_id": moduleID, "release_id": releaseID})
 	})
@@ -431,6 +437,9 @@ func (s *store) asset(w http.ResponseWriter, req *http.Request, owner string) er
 	if err != nil {
 		return err
 	}
+	return s.serveAsset(w, req, owner, r)
+}
+func (s *store) serveAsset(w http.ResponseWriter, req *http.Request, owner string, r record) error {
 	asset := req.PathValue("asset")
 	var base, extension string
 	disposition := "inline"

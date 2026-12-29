@@ -60,6 +60,7 @@ type historyEntry struct {
 }
 
 type state struct {
+	AIReceipts    map[string]markReceipt  `json:"aiReceipts,omitempty"`
 	Items         []animeItem             `json:"items"`
 	Marks         map[string]string       `json:"marks"`
 	Cours         map[string]courCache    `json:"courCaches"`
@@ -271,6 +272,8 @@ func (s *state) applyEntity(key entityKey, payload []byte) (bool, error) {
 			return true, err
 		}
 		s.Items = append(s.Items, item)
+	case "ai_receipts":
+		return true, decodeEntry(s.AIReceipts, key.id, payload)
 	case "marks":
 		return true, decodeEntry(s.Marks, key.id, payload)
 	case "cour_caches":
@@ -321,6 +324,7 @@ func (s *state) entities() (map[entityKey]entity, error) {
 	for index, item := range s.Items {
 		add("items", item.ID, index, item)
 	}
+	addEntities(add, "ai_receipts", s.AIReceipts)
 	addEntities(add, "marks", s.Marks)
 	addEntities(add, "cour_caches", s.Cours)
 	addEntities(add, "detail_cache", s.Details)
@@ -343,6 +347,8 @@ func (s *state) normalize(now time.Time) {
 	if s.Items == nil {
 		s.Items = []animeItem{}
 	}
+	s.AIReceipts = ensureMap(s.AIReceipts)
+	pruneEntries(s.AIReceipts, 500, func(r markReceipt) string { return r.At })
 	s.Marks = ensureMap(s.Marks)
 	s.Cours = ensureMap(s.Cours)
 	s.Details = ensureMap(s.Details)

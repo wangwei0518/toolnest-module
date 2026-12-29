@@ -2,7 +2,17 @@ import { createHash } from 'node:crypto'
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
+const writes={
+ python:['python_plan_run','python_run_approved_task'],
+ anime:['anime_plan_marks','anime_apply_marks'],
+ transfer:['transfer_prepare','transfer_submit_prepare','transfer_plan_publish','transfer_publish'],
+ wallpaper:['wallpaper_create','wallpaper_crop','wallpaper_submit'],
+}
 const namespaces = {
+ 'python-runner':['python','python.read'],
+  'anime-calendar-react':['anime','anime.read'],
+  'temporary-transfer':['transfer','transfer.read'],
+  'xiaomi-rear-wallpaper':['wallpaper','wallpaper.read'],
   'workflow-tickets-react': ['workflow', 'workflow.tickets.read'],
   'ff14-subvoyage-income': ['subvoyage', 'subvoyage.read'],
 }
@@ -78,9 +88,12 @@ export function moduleAI(dir, manifest, stage, verify) {
     return {
       name, module_id: manifest.id, skill_version: manifest.version, min_host_ai_api: 1,
       language: 'zh-CN', source: file, sha256: createHash('sha256').update(files.get(file)).digest('hex'),
-      contracts: rules && name === 'toolnest-workflow-design'
+      contracts: rules && name === 'toolnest-ticket-create'
+        ? {workflow_plan_create:1,workflow_create_ticket:1,ai_get_invocation:1}
+        : rules && name === 'toolnest-workflow-design'
         ? Object.fromEntries(['get','plan_draft','save_draft','plan_publish','publish','invocation'].map(k => ['workflow_' + k, 1]))
-        : Object.fromEntries(tools.map(t => [alias + '_' + t.name, t.contract_version])),
+        : Object.fromEntries([...tools.map(t => [alias + '_' + t.name, t.contract_version]),
+          ...(writes[alias] ? [...writes[alias],'ai_get_invocation'].map(k=>[k,1]) : [])]),
     }
   })
   function inspect(folder) {

@@ -83,6 +83,7 @@ func run(ctx context.Context, c config) error {
 	registerExecutionRoutes(routes, executionService)
 	schedules := &scheduleService{db: pool, executions: executionService, projects: projects}
 	registerScheduleRoutes(routes, schedules)
+	schedules.registerAI(routes, c.token)
 	registerOverviewRoutes(routes, pool, executionService, schedules)
 	persistent := &persistentService{
 		config: c, db: pool, projects: projects, notify: executionService.notify,

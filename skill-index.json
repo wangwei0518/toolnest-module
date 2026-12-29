@@ -2,6 +2,23 @@
   "schema_version": 1,
   "skills": [
     {
+      "name": "toolnest-anime",
+      "module_id": "anime-calendar-react",
+      "skill_version": "0.1.65",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/anime-calendar-react/ai/skills/toolnest-anime/SKILL.md",
+      "sha256": "e7c2736dde4bdadc3e3eae0b254daa1f83b8f9bde087a79731877552b357d084",
+      "contracts": {
+        "anime_list": 1,
+        "anime_today": 1,
+        "anime_weekly": 1,
+        "anime_plan_marks": 1,
+        "anime_apply_marks": 1,
+        "ai_get_invocation": 1
+      }
+    },
+    {
       "name": "toolnest-subvoyage",
       "module_id": "ff14-subvoyage-income",
       "skill_version": "0.1.30",
@@ -18,9 +35,45 @@
       }
     },
     {
+      "name": "toolnest-python",
+      "module_id": "python-runner",
+      "skill_version": "2.0.33",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/python-runner-react/ai/skills/toolnest-python/SKILL.md",
+      "sha256": "e66a00da27b8fc4de4a7692dc5147c3ff2c1f2b709dd973c357067573730a226",
+      "contracts": {
+        "python_tasks": 1,
+        "python_executions": 1,
+        "python_execution_get": 1,
+        "python_log_excerpt": 1,
+        "python_plan_run": 1,
+        "python_run_approved_task": 1,
+        "ai_get_invocation": 1
+      }
+    },
+    {
+      "name": "toolnest-transfer",
+      "module_id": "temporary-transfer",
+      "skill_version": "0.1.28",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/temporary-transfer/ai/skills/toolnest-transfer/SKILL.md",
+      "sha256": "b394f5b7d52d80761caf9387765791f070a813667f591d04d60b66add1a184c3",
+      "contracts": {
+        "transfer_list": 1,
+        "transfer_status": 1,
+        "transfer_prepare": 1,
+        "transfer_submit_prepare": 1,
+        "transfer_plan_publish": 1,
+        "transfer_publish": 1,
+        "ai_get_invocation": 1
+      }
+    },
+    {
       "name": "toolnest-ticket-diagnosis",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.150",
+      "skill_version": "0.1.151",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-diagnosis/SKILL.md",
@@ -35,7 +88,7 @@
     {
       "name": "toolnest-workflow-design",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.150",
+      "skill_version": "0.1.151",
       "min_host_ai_api": 1,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-workflow-design/SKILL.md",
@@ -47,6 +100,38 @@
         "workflow_plan_publish": 1,
         "workflow_publish": 1,
         "workflow_invocation": 1
+      }
+    },
+    {
+      "name": "toolnest-ticket-create",
+      "module_id": "workflow-tickets-react",
+      "skill_version": "0.1.151",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-create/SKILL.md",
+      "sha256": "a8032ea68386f56926216312f8667fc0a9ad9671f2978d258fb954411c4b7e62",
+      "contracts": {
+        "workflow_plan_create": 1,
+        "workflow_create_ticket": 1,
+        "ai_get_invocation": 1
+      }
+    },
+    {
+      "name": "toolnest-wallpaper",
+      "module_id": "xiaomi-rear-wallpaper",
+      "skill_version": "0.1.29",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/xiaomi-rear-wallpaper/ai/skills/toolnest-wallpaper/SKILL.md",
+      "sha256": "39ea5b496e1b7a621db81dd0fc46adca7ebfa4a3558d18f6f7210313c6c3312b",
+      "contracts": {
+        "wallpaper_list": 1,
+        "wallpaper_get": 1,
+        "wallpaper_job_get": 1,
+        "wallpaper_create": 1,
+        "wallpaper_crop": 1,
+        "wallpaper_submit": 1,
+        "ai_get_invocation": 1
       }
     }
   ]

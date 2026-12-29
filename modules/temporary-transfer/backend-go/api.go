@@ -104,6 +104,7 @@ var clientIDPattern = regexp.MustCompile("(?i)^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]
 
 func (a *api) handler() http.Handler {
 	mux := http.NewServeMux()
+	a.registerAI(mux, a.cfg.token)
 	add := func(pattern string, requiresOwner bool, handler endpoint) {
 		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
 			var owner string

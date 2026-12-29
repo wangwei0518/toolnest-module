@@ -7,10 +7,10 @@
     "schema_version": 1,
     "min_host_ai_api": 1,
     "tools": "ai/tools.json",
-    "skills": ["ai/skills/toolnest-ticket-diagnosis", "ai/skills/toolnest-workflow-design"]
+    "skills": ["ai/skills/toolnest-ticket-diagnosis", "ai/skills/toolnest-workflow-design", "ai/skills/toolnest-ticket-create"]
   },
   "name": "工单模板",
-  "version": "0.1.150",
+  "version": "0.1.151",
   "description": "工作流工单与项目协作",
   "author": "ToolNest",
   "icon": "box",

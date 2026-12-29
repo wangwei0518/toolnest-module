@@ -25,6 +25,7 @@ type executionSource struct {
 }
 
 type executionInput struct {
+	guard                 *aiRunGuard
 	Name                  string               `json:"name"`
 	Source                executionSource      `json:"source"`
 	Args                  []string             `json:"args"`
@@ -109,6 +110,9 @@ func (e *executions) create(ctx context.Context, input executionInput) (json.Raw
 		timeout = int(min(float64(e.config.executionSeconds), max(1, *input.TimeoutSeconds)))
 	}
 	id := newID("exec")
+	if input.guard != nil {
+		id = input.guard.execution
+	}
 	processContext, stop := context.WithCancel(context.WithoutCancel(ctx))
 	defer stop()
 	if err := e.reserve(id, stop); err != nil {
@@ -128,6 +132,11 @@ func (e *executions) create(ctx context.Context, input executionInput) (json.Raw
 	prepared, err := e.prepare(processContext, input, workspace)
 	if err != nil {
 		return nil, err
+	}
+	if input.guard != nil {
+		if err := input.guard.check(processContext, e, prepared, workspace); err != nil {
+			return nil, err
+		}
 	}
 	directory := workspace
 	var working *string
@@ -151,6 +160,9 @@ func (e *executions) create(ctx context.Context, input executionInput) (json.Raw
 	stderrPath := filepath.Join(logs, id+".stderr")
 	start := time.Now().UTC()
 	source := map[string]any{"type": input.Source.Type}
+	if input.guard != nil {
+		source["ai_invocation_id"] = input.guard.invocation
+	}
 	if prepared.projectID != nil {
 		source["project_id"], source["upload_id"], source["entry_file"] = *prepared.projectID, *prepared.projectID, prepared.entry
 	}

@@ -254,6 +254,13 @@ func (s *scheduleService) remove(ctx context.Context, id string) error {
 }
 
 func (s *scheduleService) dispatch(ctx context.Context, task schedule, automatic bool) error {
+	return s.dispatchChecked(ctx, task, automatic, nil)
+}
+func (s *scheduleService) dispatchChecked(ctx context.Context, task schedule, automatic bool, guard *aiRunGuard) error {
+	var expected *time.Time
+	if guard != nil {
+		expected = &guard.updated
+	}
 	now := time.Now().UTC()
 	var next *time.Time
 	if automatic {
@@ -266,7 +273,7 @@ func (s *scheduleService) dispatch(ctx context.Context, task schedule, automatic
 	tag, err := s.db.Exec(ctx, `UPDATE pr_scheduled_tasks SET status='running',
 		next_run_at=CASE WHEN $2 THEN $3 ELSE next_run_at END,updated_at=NOW()
 		WHERE id=$1 AND status<>'running'
-		AND (NOT $2 OR (enabled AND next_run_at=$4 AND next_run_at<=NOW()))`, task.ID, automatic, next, task.Next)
+		AND (NOT $2 OR (enabled AND next_run_at=$4 AND next_run_at<=NOW())) AND ($5::timestamptz IS NULL OR (enabled AND updated_at=$5))`, task.ID, automatic, next, task.Next, expected)
 	if err != nil {
 		return err
 	}
@@ -282,7 +289,7 @@ func (s *scheduleService) dispatch(ctx context.Context, task schedule, automatic
 	var executionID *string
 	status := "failed"
 	result, runErr := s.executions.create(ctx, executionInput{
-		Name: task.Name, Source: task.Source.executionSource, Args: task.Args, TimeoutSeconds: &task.Timeout, Runtime: "auto",
+		guard: guard, Name: task.Name, Source: task.Source.executionSource, Args: task.Args, TimeoutSeconds: &task.Timeout, Runtime: "auto",
 		Security: task.Source.Security, TaskMode: "schedule", TriggerType: "schedule", TriggerID: &task.ID,
 		Notification: task.Notification, Recovered: task.LastStatus != nil && *task.LastStatus == "failed",
 	})

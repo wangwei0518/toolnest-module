@@ -77,7 +77,11 @@ func RegisterScopes(mux *http.ServeMux, internal string, scopes map[string]map[s
 			return
 		}
 		var c call
-		if decode(http.MaxBytesReader(w, r.Body, 128<<10), &c) != nil || c.Actor.ID < 1 || !c.Actor.Admin ||
+		limit := int64(128 << 10)
+		if scopes["transfer.publish"] != nil || scopes["wallpaper.write"] != nil {
+			limit = 9 << 20
+		}
+		if decode(http.MaxBytesReader(w, r.Body, limit), &c) != nil || c.Actor.ID < 1 || !c.Actor.Admin ||
 			!matches(r.Header, "X-Toolnest-User-Id", strconv.FormatInt(c.Actor.ID, 10)) || !matches(r.Header, "X-Toolnest-User-Is-Admin", "true") ||
 			c.Request == "" || c.Version != 1 || release == "" || c.Release != release ||
 			len(c.IDs) == 0 || len(c.IDs) > 100 || slices.Contains(c.IDs, "") || scopes[c.Scope][c.Handler] == nil {

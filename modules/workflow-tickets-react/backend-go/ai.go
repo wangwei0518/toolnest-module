@@ -156,6 +156,7 @@ func registerAI(mux *http.ServeMux, token string, store stateRepository) {
 		}),
 	}}
 	if repo, ok := store.(*repository); ok {
+		scopes["workflow.tickets.create"] = map[string]ai.Handler{"ticket_create_v1": ai.Bind(repo.workflowAI)}
 		for _, scope := range []string{"workflow.draft.write", "workflow.publish"} {
 			scopes[scope] = map[string]ai.Handler{"workflow_rules_v1": ai.Bind(repo.workflowAI)}
 		}

@@ -1,9 +1,15 @@
 {
   "platform": "toolnest-react-backend",
   "manifest_version": 1,
+  "ai": {
+    "schema_version": 1,
+    "min_host_ai_api": 1,
+    "tools": "ai/tools.json",
+    "skills": ["ai/skills/toolnest-wallpaper"]
+  },
   "id": "xiaomi-rear-wallpaper",
   "name": "背屏壁纸",
-  "version": "0.1.28",
+  "version": "0.1.29",
   "description": "为小米手机背屏裁切、预览和管理壁纸。",
   "author": "ToolNest",
   "icon": "box",
