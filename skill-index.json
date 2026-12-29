@@ -53,6 +53,21 @@
       }
     },
     {
+      "name": "toolnest-receipt-compose",
+      "module_id": "receipt-printer",
+      "skill_version": "0.1.4",
+      "min_host_ai_api": 1,
+      "language": "zh-CN",
+      "source": "modules/receipt-printer/ai/skills/toolnest-receipt-compose/SKILL.md",
+      "sha256": "55843af14a63f81911922e6ff4b98988c3df82a2e69e0dba4133bddca88b75fc",
+      "contracts": {
+        "receipt_validate": 1,
+        "receipt_plan_draft": 1,
+        "receipt_create_draft": 1,
+        "ai_get_invocation": 1
+      }
+    },
+    {
       "name": "toolnest-transfer",
       "module_id": "temporary-transfer",
       "skill_version": "0.1.28",

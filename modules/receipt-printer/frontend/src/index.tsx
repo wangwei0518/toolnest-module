@@ -7,7 +7,7 @@ import "./styles.css";
 
 const module: ToolNestReactFrontendModule = {
   id: "receipt-printer",
-  version: "0.1.3",
+  version: "0.1.4",
   layout: { content: "padded" },
   install(context) {
     context.registerRoutes(createRoutes(context));

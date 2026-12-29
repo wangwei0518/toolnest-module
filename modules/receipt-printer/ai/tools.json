@@ -1,0 +1,69 @@
+[
+  {
+    "name": "validate",
+    "description": "校验小票 v1，币种仅 CNY，单价用整数分。返回复算金额，不保存、不打印。",
+    "handler": "validate_v1",
+    "scope": "receipt.read",
+    "effects": [
+      "sensitive_read"
+    ],
+    "contract_version": 1,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3
+        },
+        "shop": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999
+              },
+              "unit_price_fen": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99999999
+              }
+            },
+            "required": [
+              "name",
+              "quantity",
+              "unit_price_fen"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "version",
+        "currency",
+        "shop",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": "ai/schemas/validate.v1.json"
+  }
+]

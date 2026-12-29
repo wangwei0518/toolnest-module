@@ -6,6 +6,8 @@
 
 ### 可选的 AI 接入
 
+开发者接入流程见模块仓库 `.agents/skills/toolnest-module-ai/SKILL.md`。在仓库根目录运行 `node scripts/package-ai-example.mjs` 可在 tmp 下生成隔离的原生示例包，复用已安装的小票前端依赖。用 `node scripts/review-module-ai.mjs <候选目录> [旧版本目录]` 检查契约变化。示例仅在测试环境安装，不能进入官方技能目录。
+
 默认不声明 AI 能力。ai-example 下的契约仅用于开发，打包时不会自动复制。完成受信任的原生 Go 处理器和授权评审后，把 ai-example/ai 复制到模块根目录，并将 ai-example/manifest.fragment.json 的 ai 字段合入 manifest.json。替换示例 Skill 名称、目录和说明，三处保持一致。
 
 Go 后端参考仓库 sdk/ai 和工单模块 backend-go/ai.go。通过 ai.Register 注册编译期固定的只读 handler，使用 ai.Bind 解码参数，在聚合和分页前按 Reader.IDs 限定可见资源。不得接受外部路径、脚本、用户身份或内部凭据。模板自带的 Node 服务没有 AI 入口。P3 仅对平台已审核的原生模块开放，新增模块还需要 Host 登记命名空间、scope、授权资源和可信包摘要。

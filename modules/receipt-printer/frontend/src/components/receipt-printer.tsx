@@ -34,7 +34,7 @@ const phaseLabels: Record<Phase, string> = {
 const tearDistance = 64
 const swipeDistance = 48
 const visibleStackSize = 4
-const ReceiptPaper = memo(function ReceiptPaper({ receipt, copyNumber }: { receipt: Receipt; copyNumber?: number }) {
+export const ReceiptPaper = memo(function ReceiptPaper({ receipt, copyNumber }: { receipt: Receipt; copyNumber?: number }) {
   const total = receipt.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
 
   return (

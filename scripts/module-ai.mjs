@@ -3,12 +3,14 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from '
 import path from 'node:path'
 
 const writes={
+ receipt:['receipt_plan_draft','receipt_create_draft'],
  python:['python_plan_run','python_run_approved_task'],
  anime:['anime_plan_marks','anime_apply_marks'],
  transfer:['transfer_prepare','transfer_submit_prepare','transfer_plan_publish','transfer_publish'],
  wallpaper:['wallpaper_create','wallpaper_crop','wallpaper_submit'],
 }
 const namespaces = {
+ 'receipt-printer':['receipt','receipt.read'],
  'python-runner':['python','python.read'],
   'anime-calendar-react':['anime','anime.read'],
   'temporary-transfer':['transfer','transfer.read'],
@@ -16,6 +18,8 @@ const namespaces = {
   'workflow-tickets-react': ['workflow', 'workflow.tickets.read'],
   'ff14-subvoyage-income': ['subvoyage', 'subvoyage.read'],
 }
+export const officialModuleIds = Object.freeze(Object.keys(namespaces))
+
 function check(ok, field) {
   if (!ok) throw new Error('Invalid module AI contract: ' + field)
 }
@@ -64,7 +68,9 @@ export function moduleAI(dir, manifest, stage, verify) {
   const tools = JSON.parse(read(ai.tools))
   check(Array.isArray(tools) && tools.length && tools.length <= 32, 'tools')
   const names = new Set()
-  const [alias, scope] = namespaces[manifest.id] ?? [manifest.id.replaceAll('-', '_'), manifest.id + '.read']
+  const official = Object.hasOwn(namespaces,manifest.id)
+  const [alias, scope] = official ? namespaces[manifest.id] : [manifest.id.replaceAll('-', '_'), manifest.id + '.read']
+  check(official || !Object.values(namespaces).some(([reserved])=>reserved===alias),'reserved namespace')
   for (const t of tools) {
     check(typeof t.name === 'string' && /^[a-z][a-z0-9_]{0,39}$/.test(t.name) && !names.has(t.name) && Object.keys(t).length === 8 &&
       t.contract_version === 1 && t.handler === t.name + '_v1' && t.scope === scope &&

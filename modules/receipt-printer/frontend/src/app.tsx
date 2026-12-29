@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ToolNestModuleContext } from '@toolnest/react-module-sdk'
 import { Button } from '@/components/ui/button'
 import type { Receipt } from './receipt-data'
 
 import { ModuleLayout } from './components/module-layout'
-import { ReceiptPrinter } from './components/receipt-printer'
+import { ReceiptPaper, ReceiptPrinter } from './components/receipt-printer'
 
 const sampleReceipt = {
   shop: '转角咖啡',
@@ -28,7 +28,47 @@ const menu = [
 
 type AppContext = Pick<ToolNestModuleContext, 'apiClient' | 'notify'>
 
-export function ModuleApp({ apiClient, notify }: AppContext) {
+type Draft = {
+  receipt: { shop: string; items: { name: string; quantity: number; unit_price_fen: number }[] }
+  date: string
+  total_fen: number
+}
+
+function DraftPreview({ id, apiClient }: Pick<AppContext, 'apiClient'> & { id: string }) {
+  const [draft, setDraft] = useState<Receipt>()
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (!/^[a-f0-9]{64}$/.test(id)) {
+      setFailed(true)
+      return
+    }
+    let active = true
+    void apiClient.get<Draft>('/modules/receipt-printer/drafts/' + id).then(({ receipt, date, total_fen }) => {
+      const items = receipt.items.map(item => ({ name: item.name, quantity: item.quantity, unitPrice: item.unit_price_fen }))
+      if (items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0) !== total_fen) throw new Error('金额不一致')
+      if (active) setDraft({ shop: receipt.shop, date, items, reference: '草稿 ' + id.slice(0, 12) })
+    }).catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [apiClient, id])
+  return (
+    <ModuleLayout draft>
+      {draft ? (
+        <div className="receipt-printer w-full min-w-0">
+          <div className="mx-auto w-full max-w-md">
+            <ReceiptPaper receipt={draft} />
+          </div>
+        </div>
+      ) : <p role="status">{failed ? '无法读取这份草稿，请核对登录账户和预览链接。' : '正在读取草稿…'}</p>}
+    </ModuleLayout>
+  )
+}
+
+export function ModuleApp(props: AppContext) {
+  const id = new URLSearchParams(window.location.search).get('draft')
+  return id === null ? <PrinterDemo {...props} /> : <DraftPreview key={id} id={id} apiClient={props.apiClient} />
+}
+
+function PrinterDemo({ apiClient, notify }: AppContext) {
   const [exporting, setExporting] = useState(false)
   const [testing, setTesting] = useState(false)
   const [testResult, setTestResult] = useState<{ message: string }>()

@@ -3,7 +3,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync }
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { moduleAI } from '../scripts/module-ai.mjs'
+import { review } from '../scripts/review-module-ai.mjs'
+import { moduleAI, officialModuleIds } from '../scripts/module-ai.mjs'
 
 function sandbox(t) {
   const root = mkdtempSync(path.join(tmpdir(), 'toolnest-ai-'))
@@ -35,13 +36,31 @@ test('legacy and opt-in template', t => {
   assert.throws(() => moduleAI(dir, manifest))
 })
 
+test('static review detects contract changes without granting trust', t => {
+  const before = 'modules/receipt-printer'
+  const dir = sandbox(t)
+  cpSync(before + '/ai', dir+'/ai', {recursive:true})
+  cpSync(before + '/manifest.json',dir+'/manifest.json')
+  const report = review(dir,before)
+  assert.equal(report.automatic_approval,false)
+  assert.deepEqual(report.incompatible,[])
+  const tools = JSON.parse(readFileSync(dir+'/ai/tools.json'))
+  tools[0].input_schema.properties.shop.maxLength=4
+  writeFileSync(dir+'/ai/tools.json',JSON.stringify(tools))
+  assert.ok(review(dir,before).incompatible.some(reason=>reason.includes('validate')))
+  const manifest = JSON.parse(readFileSync(dir+'/manifest.json'))
+  assert.throws(()=>moduleAI(dir,{...manifest,id:'receipt'}))
+})
+
 test('approved module files are staged and hashed', t => {
-  for (const id of ['workflow-tickets-react', 'ff14-subvoyage-income']) {
+  assert.equal(officialModuleIds.length,7)
+  for (const moduleId of officialModuleIds) {
+    const id = moduleId === 'python-runner' ? 'python-runner-react' : moduleId
     const dir = path.join('modules', id)
     const stage = sandbox(t)
     const manifest = JSON.parse(readFileSync(path.join(dir, 'manifest.json')))
     const skills = moduleAI(dir, manifest, stage)
-    assert.equal(skills.length, id === 'workflow-tickets-react' ? 2 : 1)
+    assert.equal(skills.length, id === 'workflow-tickets-react' ? 3 : 1)
     assert.deepEqual(moduleAI(stage, manifest), skills)
     assert.throws(() => moduleAI(dir, { ...manifest, ai: { ...manifest.ai, min_host_ai_api: 2 } }))
     assert.throws(() => moduleAI(dir, { ...manifest, ai: { ...manifest.ai, skills: ['../skills'] } }))

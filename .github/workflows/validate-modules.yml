@@ -59,6 +59,8 @@ jobs:
       - name: Validate module AI contracts and Skill index
         run: |
           go -C sdk/ai test -race ./...
+          go -C modules/receipt-printer/backend-go test -race ./...
+          node scripts/package-ai-example.mjs
           node --test test/module-ai.test.mjs
           node scripts/build-skill-index.mjs
 

@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3
+    },
+    "total_fen": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999999999999
+    },
+    "line_totals_fen": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 99999999999
+      }
+    },
+    "saved": {
+      "type": "boolean"
+    },
+    "printed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "currency",
+    "total_fen",
+    "line_totals_fen",
+    "saved",
+    "printed"
+  ],
+  "additionalProperties": false
+}
