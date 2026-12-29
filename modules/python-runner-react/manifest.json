@@ -10,7 +10,7 @@
   },
   "id": "python-runner",
   "name": "Python 工具",
-  "version": "2.0.33",
+  "version": "2.0.34",
   "description": "本地 Python 项目运行、调度和环境管理。",
   "author": "ToolNest",
   "icon": "code",

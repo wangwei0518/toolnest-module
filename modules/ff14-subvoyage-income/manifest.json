@@ -9,7 +9,7 @@
     "skills": ["ai/skills/toolnest-subvoyage"]
   },
   "name": "潜航控制台",
-  "version": "0.1.31",
+  "version": "0.1.32",
   "description": "最终幻想14部队潜水艇收益、返航与道具分析",
   "author": "ToolNest",
   "icon": "box",

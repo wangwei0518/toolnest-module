@@ -10,7 +10,7 @@
     "skills": ["ai/skills/toolnest-ticket-diagnosis", "ai/skills/toolnest-workflow-design", "ai/skills/toolnest-ticket-create"]
   },
   "name": "工单模板",
-  "version": "0.1.151",
+  "version": "0.1.152",
   "description": "工作流工单与项目协作",
   "author": "ToolNest",
   "icon": "box",
