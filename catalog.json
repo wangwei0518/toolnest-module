@@ -79,7 +79,7 @@
     {
       "id": "python-runner",
       "name": "Python 工具",
-      "version": "2.0.35",
+      "version": "2.0.36",
       "description": "本地 Python 项目运行、调度和环境管理。",
       "author": "ToolNest",
       "icon": "code",
@@ -89,27 +89,27 @@
         "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjNTQzNGE3IiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIyOSIgeT0iMjEiIHdpZHRoPSI4OSIgaGVpZ2h0PSI2NyIgcng9IjEwIiBmaWxsPSIjNTQzNGE3IiB0cmFuc2Zvcm09InJvdGF0ZSg5IDc0IDU0KSIvPgogPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTggNjYgNTQpIj48cmVjdCB4PSIxNSIgeT0iMTciIHdpZHRoPSI5MSIgaGVpZ2h0PSI2OCIgcng9IjkiIGZpbGw9IiM4NjY1ZTMiIHN0cm9rZT0iIzU0MzRhNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjEiIHk9IjIzIiB3aWR0aD0iNzkiIGhlaWdodD0iNTUiIHJ4PSI1IiBmaWxsPSIjMmYyODU1Ii8+CiA8cGF0aCBjbGFzcz0icGFydC1ibGluayIgZD0iTTI5IDMxaDFtNiAwaDFtNiAwaDEiIHN0cm9rZT0iI2I0OWFmZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggY2xhc3M9InBhcnQtcG9wIiBkPSJtMzQgNDYgMTAgOC0xMCA4bTE3IDFoMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZWZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9nPgogPGNpcmNsZSBjbGFzcz0icGFydC1wb3AiIGN4PSI5NiIgY3k9Ijc2IiByPSIxOSIgZmlsbD0iI2UxZDdmZiIgc3Ryb2tlPSIjNTQzNGE3IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNOTEgNjd2MThsMTQtOVoiIGZpbGw9IiM4NjY1ZTMiLz48cGF0aCBkPSJNMTQgMTZoOG0tNC00djhtOTgtOGgxMG0tNS01djEwIiBzdHJva2U9IiNiNDlhZmQiIHN0cm9rZS13aWR0aD0iMiIvPjxzdHlsZT4KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7CkBrZXlmcmFtZXMgYXJ0LWJsaW5rIHsKICAzMCUsCiAgNjUlIHsKICAgIG9wYWNpdHk6IDAuMzsKICB9Cn0KI21vdGlvbjp0YXJnZXQgLnBhcnQtYmxpbmsgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1ibGluayA1MDBtcyBjdWJpYy1iZXppZXIoLjIsMCwwLDEpOyB9CkBrZXlmcmFtZXMgYXJ0LXBvcCB7CiAgNDUlIHsKICAgIHNjYWxlOiAxLjE1OwogICAgcm90YXRlOiA2ZGVnOwogIH0KfQojbW90aW9uOnRhcmdldCAucGFydC1wb3AgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1wb3AgNTAwbXMgY3ViaWMtYmV6aWVyKC4yLDAsMCwxKTsgfQp9Cjwvc3R5bGU+PC9zdmc+Cg=="
       },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-114-2-edfccab 发布。",
+      "release_notes": "由 module-release-116-1-d3076f7 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-31T02:04:25.061Z",
+      "published_at": "2026-12-31T08:53:18.459Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-114-2-edfccab/python-runner-2.0.35-linux-amd64.tnmod",
-          "sha256": "34da21f575228b2864b66c7b9f4489cedbfb447f00a94d711dc261fbf46beca3",
-          "size_bytes": 6044800
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-116-1-d3076f7/python-runner-2.0.36-linux-amd64.tnmod",
+          "sha256": "00724378384554e819ec581c7929e24d084da126b7e0229468602bfb12838611",
+          "size_bytes": 6046088
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-114-2-edfccab/python-runner-2.0.35-linux-arm64.tnmod",
-          "sha256": "75d0e549c1cc0d2ed22695530252ff168c9ad0651bf0287251def5bb4dbcd686",
-          "size_bytes": 5579155
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-116-1-d3076f7/python-runner-2.0.36-linux-arm64.tnmod",
+          "sha256": "cec309438df3bfcc7902091adfecb05d3a8e120cb7d7e7eb7225b20758149176",
+          "size_bytes": 5579863
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-114-2-edfccab/python-runner-2.0.35-windows-amd64.tnmod",
-          "sha256": "a7e6d3cfce2720efddc9aedecb149d24ff4f4376eafced6a3fffa295589c2da5",
-          "size_bytes": 6199794
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-116-1-d3076f7/python-runner-2.0.36-windows-amd64.tnmod",
+          "sha256": "2351e764421540ec343f1786932ed5fb03faf60e0fc7a76abd807aa71f133a5b",
+          "size_bytes": 6200742
         }
       }
     },
