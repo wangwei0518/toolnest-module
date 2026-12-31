@@ -12,7 +12,7 @@ import (
 // fields rather than allowing the approval to trigger unreviewed effects.
 func (s *workflowState) aiTicket(in ruleInput, actor int64, execute bool) (ai.Result, error) {
 	projectID, wid, ok := strings.Cut(in.Workflow, "/")
-	if !ok || !resourceKey.MatchString(projectID) || !resourceKey.MatchString(wid) || strings.TrimSpace(in.Title) == "" || len(in.Title) > 240 {
+	if !ok || projectID != "" && !resourceKey.MatchString(projectID) || !resourceKey.MatchString(wid) || strings.TrimSpace(in.Title) == "" || len(in.Title) > 240 {
 		return nil, ai.ErrQuery
 	}
 	project, _, err := s.resolveScope(projectID, "")
@@ -49,7 +49,11 @@ func (s *workflowState) aiTicket(in ruleInput, actor int64, execute bool) (ai.Re
 	}
 	revision := fingerprint([]any{project, v, s.entities["automations"], in.Title, in.Incident, in.Notify})
 	if !execute {
-		lines := []string{"创建工单 · " + in.Title, fmt.Sprintf("项目 %s · %s", project["name"], projectID), fmt.Sprintf("流程 %s · 已发布版本 %s", w["name"], v["id"]), "无匹配的启用自动化，不发送模块通知"}
+		assignment := "不归属项目"
+		if projectID != "" {
+			assignment = fmt.Sprintf("项目 %s · %s", project["name"], projectID)
+		}
+		lines := []string{"创建工单 · " + in.Title, assignment, fmt.Sprintf("流程 %s · 已发布版本 %s", w["name"], v["id"]), "无匹配的启用自动化，不发送模块通知"}
 		if in.Notify {
 			lines = append(lines, "另向全站共享通知中心发送工单编号，不发送失败日志")
 		}

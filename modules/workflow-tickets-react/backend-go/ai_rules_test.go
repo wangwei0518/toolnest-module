@@ -2,6 +2,30 @@ package main
 
 import "testing"
 
+func TestAITicketWithoutProject(t *testing.T) {
+	s := newState()
+	w := defaultWorkflow("反馈", "", nil, "2025-01-01", true)
+	s.entities["workflows"] = []record{w}
+	in := ruleInput{Workflow: "/" + stringValue(w["id"]), Title: "独立工单"}
+	preview, err := s.aiTicket(in, 1, false)
+	if err != nil || preview["lines"].([]string)[1] != "不归属项目" {
+		t.Fatal(preview, err)
+	}
+	in.Revision = preview["revision"].(string)
+	out, err := s.aiTicket(in, 1, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	row := findRecord(s.entities["tickets"], stringValue(out["ticket_id"]))
+	if row == nil || row["project_id"] != nil || row["milestone_id"] != nil {
+		t.Fatal(row)
+	}
+	in.Workflow = "missing" + in.Workflow
+	if _, err := s.aiTicket(in, 1, false); err == nil {
+		t.Fatal("unknown project silently dropped")
+	}
+}
+
 func TestAIRules(t *testing.T) {
 	s := newState()
 	w := defaultWorkflow("费用审批", "", nil, "2025-01-01", true)
