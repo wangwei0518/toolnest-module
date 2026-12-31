@@ -124,7 +124,7 @@
     {
       "name": "toolnest-ticket-diagnosis",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.153",
+      "skill_version": "0.1.154",
       "min_host_ai_api": 2,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-diagnosis/SKILL.md",
@@ -164,7 +164,7 @@
     {
       "name": "toolnest-workflow-design",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.153",
+      "skill_version": "0.1.154",
       "min_host_ai_api": 2,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-workflow-design/SKILL.md",
@@ -181,11 +181,11 @@
     {
       "name": "toolnest-ticket-create",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.153",
+      "skill_version": "0.1.154",
       "min_host_ai_api": 2,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-ticket-create/SKILL.md",
-      "sha256": "a8032ea68386f56926216312f8667fc0a9ad9671f2978d258fb954411c4b7e62",
+      "sha256": "d5a6ef895539e683e6a5cf02a9232b56d056ad1c7a68e83d4a3307c756991671",
       "contracts": {
         "workflow_plan_create": 1,
         "workflow_create_ticket": 1,
@@ -195,7 +195,7 @@
     {
       "name": "toolnest-workflow-actions",
       "module_id": "workflow-tickets-react",
-      "skill_version": "0.1.153",
+      "skill_version": "0.1.154",
       "min_host_ai_api": 2,
       "language": "zh-CN",
       "source": "modules/workflow-tickets-react/ai/skills/toolnest-workflow-actions/SKILL.md",

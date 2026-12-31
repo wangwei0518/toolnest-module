@@ -190,7 +190,7 @@
     {
       "id": "workflow-tickets-react",
       "name": "工单模板",
-      "version": "0.1.153",
+      "version": "0.1.154",
       "description": "工作流工单与项目协作",
       "author": "ToolNest",
       "icon": "box",
@@ -200,27 +200,27 @@
         "illustration": "data:image/svg+xml;base64,PHN2ZyBpZD0ibW90aW9uIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0idG4taWxsdXMiIHZpZXdCb3g9IjAgMCAxMzYgMTEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSI2OCIgY3k9Ijk0IiByeD0iNDYiIHJ5PSI2IiBmaWxsPSIjMTQ3ODZlIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSI2OSIgaGVpZ2h0PSI3NCIgcng9IjgiIGZpbGw9IiMyYWIzOWMiIHRyYW5zZm9ybT0icm90YXRlKC0xNCA2NCA1NSkiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg5IDczIDUzKSI+PHJlY3QgeD0iNDAiIHk9IjEyIiB3aWR0aD0iNjciIGhlaWdodD0iNzgiIHJ4PSI3IiBmaWxsPSIjZjRmZmZiIiBzdHJva2U9IiMxNDc4NmUiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjU5IiB5PSI3IiB3aWR0aD0iMjgiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjN2NkZGNiIiBzdHJva2U9IiMxNDc4NmUiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggY2xhc3M9InBhcnQtbGlmdCIgZD0iTTU0IDMyaDM0TTU0IDQ0aDQwTTU0IDU2aDI1TTU0IDY4aDE3IiBzdHJva2U9IiM3Y2RkY2IiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz48Y2lyY2xlIGN4PSI5NiIgY3k9Ijc4IiByPSIxOSIgZmlsbD0iIzJhYjM5YyIgc3Ryb2tlPSIjMTQ3ODZlIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBjbGFzcz0icGFydC1kcmF3IiBwYXRoTGVuZ3RoPSIxIiBkPSJtODcgNzggNiA2IDEyLTEzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTQgMTZoOG0tNC00djhtOTgtOGgxMG0tNS01djEwIiBzdHJva2U9IiM3Y2RkY2IiIHN0cm9rZS13aWR0aD0iMiIvPjxzdHlsZT4KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiBuby1wcmVmZXJlbmNlKSB7CkBrZXlmcmFtZXMgYXJ0LWRyYXcgewogIGZyb20gewogICAgc3Ryb2tlLWRhc2hhcnJheTogMTsKICAgIHN0cm9rZS1kYXNob2Zmc2V0OiAxOwogIH0KICB0byB7CiAgICBzdHJva2UtZGFzaGFycmF5OiAxOwogICAgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWRyYXcgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1kcmF3IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KQGtleWZyYW1lcyBhcnQtbGlmdCB7CiAgNDUlIHsKICAgIHRyYW5zbGF0ZTogMCAtNyU7CiAgfQp9CiNtb3Rpb246dGFyZ2V0IC5wYXJ0LWxpZnQgeyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyBhbmltYXRpb246IGFydC1saWZ0IDUwMG1zIGN1YmljLWJlemllciguMiwwLDAsMSk7IH0KfQo8L3N0eWxlPjwvc3ZnPgo="
       },
       "minimum_core_version": ">=0.1.0",
-      "release_notes": "由 module-release-114-2-edfccab 发布。",
+      "release_notes": "由 module-release-115-1-67159cd 发布。",
       "tags": [
         "ToolNest",
         "模块"
       ],
-      "published_at": "2026-12-31T02:04:25.113Z",
+      "published_at": "2026-12-31T03:08:19.238Z",
       "packages": {
         "linux/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-114-2-edfccab/workflow-tickets-react-0.1.153-linux-amd64.tnmod",
-          "sha256": "c90eb300ae64850427a50a2d66a8a43f22b3916f19f1aa833c20b5e2f56da961",
-          "size_bytes": 5434185
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-115-1-67159cd/workflow-tickets-react-0.1.154-linux-amd64.tnmod",
+          "sha256": "ab70fa16249176141474b0ee2f932e1ef9acd19e25c227c0d0f918af3abc63e6",
+          "size_bytes": 5434401
         },
         "linux/arm64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-114-2-edfccab/workflow-tickets-react-0.1.153-linux-arm64.tnmod",
-          "sha256": "42a2139e99cf74455a7d820cae8cc3855998f52049641dbac5c8caa749d237d4",
-          "size_bytes": 4966333
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-115-1-67159cd/workflow-tickets-react-0.1.154-linux-arm64.tnmod",
+          "sha256": "8854dbabe8e4c13d46f2f89ce0d0390100c401a263f3f3c1a810641bddc41ea8",
+          "size_bytes": 4966115
         },
         "windows/amd64": {
-          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-114-2-edfccab/workflow-tickets-react-0.1.153-windows-amd64.tnmod",
-          "sha256": "389992eda3706868a211a0de32910fa66515554c4f71b294b500f41555c5a190",
-          "size_bytes": 5582849
+          "url": "https://github.com/wangwei0518/toolnest-module/releases/download/module-release-115-1-67159cd/workflow-tickets-react-0.1.154-windows-amd64.tnmod",
+          "sha256": "c6daf961534a4dceab23e59f4ec119bc7c254c5d3c8c7ae9bb1a0cd49c4578f8",
+          "size_bytes": 5583095
         }
       }
     },
