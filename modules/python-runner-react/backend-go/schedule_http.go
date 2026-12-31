@@ -49,7 +49,15 @@ func registerScheduleRoutes(routes *http.ServeMux, s *scheduleService) {
 	}
 	routes.Handle("POST /scheduled-tasks/{id}/enable", toggle(true))
 	routes.Handle("POST /scheduled-tasks/{id}/disable", toggle(false))
-	routes.Handle("POST /scheduled-tasks/{id}/run", endpoint(func(_ http.ResponseWriter, r *http.Request) (any, error) {
-		return s.run(r.Context(), r.PathValue("id"))
+	routes.Handle("POST /scheduled-tasks/{id}/run", endpoint(func(w http.ResponseWriter, r *http.Request) (any, error) {
+		var input struct {
+			Security *securityConfirmation `json:"security"`
+		}
+		if r.ContentLength != 0 {
+			if err := readJSON(w, r, &input); err != nil {
+				return nil, err
+			}
+		}
+		return s.run(r.Context(), r.PathValue("id"), input.Security)
 	}))
 }

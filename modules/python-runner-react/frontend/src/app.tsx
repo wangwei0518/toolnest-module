@@ -6415,6 +6415,51 @@ function ScheduleTable({
   );
 }
 
+function useScheduleRun(onSuccess: () => void) {
+  const [confirmation, setConfirmation] = useState<{
+    id: string;
+    scan: SecurityScan;
+  } | null>(null);
+  const run = useMutation({
+    mutationFn: ({ id, scanId }: { id: string; scanId?: string }) =>
+      runSchedule(id, scanId),
+    onSuccess,
+    onError: (error, { id }) => {
+      const scan = extractSecurity(error);
+      if (scan?.scan_id && (scan.risk_level === "medium" || scan.risk_level === "high")) {
+        setConfirmation({ id, scan });
+        return;
+      }
+      runtime?.notify({
+        type: "error",
+        content: scan?.risk_level === "blocked" ? scan.message : errorMessage(error),
+      });
+    },
+  });
+  const dialog = (
+    <ConfirmDialog
+      open={confirmation !== null}
+      onOpenChange={(open) => {
+        if (!open) setConfirmation(null);
+      }}
+      title="确认立即运行定时任务"
+      description={
+        confirmation
+          ? `安全扫描发现 ${securityIssueCount(confirmation.scan)} 项${statusText(confirmation.scan.risk_level)}问题。确认代码来源可信，并继续执行这一次任务吗？`
+          : ""
+      }
+      confirmLabel="确认运行"
+      pending={run.isPending}
+      onConfirm={() => {
+        if (!confirmation || run.isPending) return;
+        setConfirmation(null);
+        run.mutate({ id: confirmation.id, scanId: confirmation.scan.scan_id });
+      }}
+    />
+  );
+  return { run, dialog };
+}
+
 function ScheduleDetailPage({ scheduleId }: { scheduleId: string }) {
   const task = useQuery({
     queryKey: ["python-runner", "schedule-detail", scheduleId],
@@ -6457,14 +6502,9 @@ function ScheduleDetailPage({ scheduleId }: { scheduleId: string }) {
     onError: (error) =>
       runtime?.notify({ type: "error", content: errorMessage(error) }),
   });
-  const run = useMutation({
-    mutationFn: () => runSchedule(scheduleId),
-    onSuccess: () => {
-      void task.refetch();
-      void executions.refetch();
-    },
-    onError: (error) =>
-      runtime?.notify({ type: "error", content: errorMessage(error) }),
+  const { run, dialog: runConfirmation } = useScheduleRun(() => {
+    void task.refetch();
+    void executions.refetch();
   });
   if (task.isPending)
     return (
@@ -6542,7 +6582,7 @@ function ScheduleDetailPage({ scheduleId }: { scheduleId: string }) {
             <BusyButton
               size="sm"
               pending={run.isPending}
-              onClick={() => run.mutate()}
+              onClick={() => run.mutate({ id: scheduleId })}
             >
               <Play aria-hidden="true" data-icon="inline-start" />
               立即运行
@@ -6550,6 +6590,7 @@ function ScheduleDetailPage({ scheduleId }: { scheduleId: string }) {
           </div>
         </div>
 
+        {runConfirmation}
         <div className="tn-python-module__schedule-detail-stack">
           <Card>
             <CardHeader>
@@ -6912,16 +6953,8 @@ function SchedulesPage({
       runtime?.notify({ type: "error", content: errorMessage(error) });
     },
   });
-  const run = useMutation({
-    mutationFn: runSchedule,
-    onSuccess: () => {
-      setPending(undefined);
-      void query.refetch();
-    },
-    onError: (error) => {
-      setPending(undefined);
-      runtime?.notify({ type: "error", content: errorMessage(error) });
-    },
+  const { run, dialog: runConfirmation } = useScheduleRun(() => {
+    void query.refetch();
   });
   const remove = useMutation({
     mutationFn: deleteSchedule,
@@ -7582,12 +7615,9 @@ function SchedulesPage({
                 setPending(`${task.id}:toggle`);
                 toggle.mutate({ id: task.id, enabled: !task.enabled });
               }}
-              onRun={(task) => {
-                setPending(`${task.id}:run`);
-                run.mutate(task.id);
-              }}
+              onRun={(task) => run.mutate({ id: task.id })}
               onDelete={setDeleteTarget}
-              pending={pending}
+              pending={run.isPending ? `${run.variables.id}:run` : pending}
             />
             <PaginationControls
               page={page}
@@ -7620,6 +7650,7 @@ function SchedulesPage({
           if (deleteTarget) remove.mutate(deleteTarget.id);
         }}
       />
+      {runConfirmation}
     </ModuleShell>
   );
 }

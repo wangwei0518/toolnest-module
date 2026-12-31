@@ -558,8 +558,11 @@ export function toggleSchedule(id: string, enabled: boolean) {
     `${base}/scheduled-tasks/${id}/${enabled ? "enable" : "disable"}`,
   );
 }
-export function runSchedule(id: string) {
-  return api().post<ScheduledTask>(`${base}/scheduled-tasks/${id}/run`);
+export function runSchedule(id: string, scanId?: string) {
+  return api().post<ScheduledTask>(
+    `${base}/scheduled-tasks/${id}/run`,
+    scanId ? { security: { risk_confirmed: true, scan_id: scanId } } : undefined,
+  );
 }
 export function deleteSchedule(id: string) {
   return api().delete<null>(`${base}/scheduled-tasks/${id}`);

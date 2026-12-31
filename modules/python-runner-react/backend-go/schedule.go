@@ -302,6 +302,12 @@ func (s *scheduleService) dispatchChecked(ctx context.Context, task schedule, au
 	}
 	persist, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 	defer cancel()
+	var risk *securityError
+	if !automatic && guard == nil && errors.As(runErr, &risk) {
+		_, err = s.db.Exec(persist, `UPDATE pr_scheduled_tasks SET status=CASE WHEN enabled THEN 'enabled' ELSE 'disabled' END,
+			updated_at=NOW() WHERE id=$1`, task.ID)
+		return errors.Join(runErr, err)
+	}
 	if automatic && errors.Is(runErr, errExecutionCapacity) {
 		_, err = s.db.Exec(persist, `UPDATE pr_scheduled_tasks SET status=CASE WHEN enabled THEN 'enabled' ELSE 'disabled' END,
 			next_run_at=CASE WHEN enabled AND next_run_at IS NOT DISTINCT FROM $2 THEN $3 ELSE next_run_at END WHERE id=$1`, task.ID, next, task.Next)
@@ -314,7 +320,7 @@ func (s *scheduleService) dispatchChecked(ctx context.Context, task schedule, au
 	return errors.Join(runErr, err)
 }
 
-func (s *scheduleService) run(ctx context.Context, id string) (json.RawMessage, error) {
+func (s *scheduleService) run(ctx context.Context, id string, confirmation *securityConfirmation) (json.RawMessage, error) {
 	raw, err := s.get(ctx, id)
 	if err != nil {
 		return nil, err
@@ -322,6 +328,9 @@ func (s *scheduleService) run(ctx context.Context, id string) (json.RawMessage, 
 	var task schedule
 	if err := json.Unmarshal(raw, &task); err != nil {
 		return nil, err
+	}
+	if confirmation != nil {
+		task.Source.Security = *confirmation
 	}
 	if err := s.dispatch(ctx, task, false); err != nil {
 		return nil, err
