@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/google/uuid"
 	"github.com/wangwei0518/toolnest-module/sdk/ai"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -15,7 +16,7 @@ import (
 )
 
 func (a *api) registerAI(m *http.ServeMux, token string) {
-	ai.Business(m, token, "transfer.read", "transfer.publish", []string{"list", "status"}, a.aiRead, func(ctx context.Context, owner string, c ai.Command) (ai.Result, error) {
+	apply := func(ctx context.Context, owner string, c ai.Command) (ai.Result, error) {
 		if c.Operation == "receipt" {
 			var id string
 			err := a.store.db.QueryRowContext(ctx, "SELECT t.id FROM transfers t JOIN ai_transfers a ON t.id=a.transfer_id WHERE t.owner_id=? AND (a.prepared=? OR a.published=?)", owner, c.Invocation, c.Invocation).Scan(&id)
@@ -25,7 +26,10 @@ func (a *api) registerAI(m *http.ServeMux, token string) {
 			return a.aiPublish(ctx, owner, c)
 		}
 		return a.aiPrepare(ctx, m, owner, c)
-	})
+	}
+	ai.Actions(m, token, deliveryActions, a.aiDelivery)
+	ai.Business(m, token, "transfer.read", "transfer.publish", []string{"list", "status"}, a.aiRead, apply)
+	ai.RegisterUpload(m, token, "transfer.drafts.create", func() int64 { cfg := a.currentSettings(); return min(cfg.MaxFileBytes, cfg.MaxTotalBytes) }, apply)
 }
 func transferReceipt(id string) ai.Result { return ai.Result{"status": "succeeded", "transfer_id": id} }
 func (a *api) aiRead(ctx context.Context, owner, name string, q ai.Query) (ai.Result, error) {
@@ -46,16 +50,13 @@ func (a *api) aiRead(ctx context.Context, owner, name string, q ai.Query) (ai.Re
 func (a *api) aiPublish(ctx context.Context, owner string, c ai.Command) (ai.Result, error) {
 	var out ai.Result
 	err := a.store.transaction(ctx, func(tx *sql.Tx) error {
-		var name, title, digest string
-		var size, expires, grants int64
-		e := tx.QueryRowContext(ctx, `SELECT t.title,f.filename,f.size,a.digest,t.expires_at,t.max_grants FROM transfers t
- JOIN ai_transfers a ON a.transfer_id=t.id JOIN files f ON f.transfer_id=t.id AND f.id=a.file_id
- WHERE t.owner_id=? AND t.id=? AND t.state='uploading' AND t.revoked_at IS NULL AND t.expires_at>?
- AND a.published IS NULL AND f.state='ready' AND (SELECT COUNT(*) FROM files WHERE transfer_id=t.id)=1`, owner, c.Transfer, nowMS()).Scan(&title, &name, &size, &digest, &expires, &grants)
+		d, e := deliveryDraft(ctx, tx, owner, c.Transfer)
 		if e != nil {
 			return e
 		}
-		out = c.Check(c.Preview([]string{"发布投递 · " + title, c.Transfer, fmt.Sprintf("%s · %d B", name, size), "SHA-256 " + digest, fmt.Sprintf("截止 %s · 最多发放 %d 次授权", time.UnixMilli(expires).UTC().Format(time.RFC3339Nano), grants)}))
+		lines := []string{"发布投递 · " + d.title, c.Transfer, fmt.Sprintf("截止 %s · 最多发放 %d 次授权", time.UnixMilli(d.expires).UTC().Format(time.RFC3339Nano), d.grants)}
+		lines = append(lines, d.lines...)
+		out = c.Check(c.Preview(lines))
 		if out != nil {
 			return nil
 		}
@@ -115,15 +116,21 @@ func (a *api) aiPrepare(ctx context.Context, m *http.ServeMux, owner string, c a
 		return nil, e
 	}
 	base += "/" + fileID
+	src := c.Stream
+	if src == nil {
+		src = bytes.NewReader(c.Data)
+	}
 	for i := 1; i <= countParts(c.Size); i++ {
 		signed, e := post(fmt.Sprintf("%s/parts/%d", base, i), ai.Result{})
 		if e != nil {
 			return nil, e
 		}
 		address, _ := signed["url"].(string)
-		chunk := c.Data[int64(i-1)*partSize : min(int64(i)*partSize, c.Size)]
+		length := min(partSize, c.Size-int64(i-1)*partSize)
+		chunk := io.LimitReader(src, length)
 		if cfg.R2 == nil && strings.HasPrefix(address, publicBase+"/local-upload?") {
-			req := httptest.NewRequestWithContext(ctx, "PUT", "/public"+strings.TrimPrefix(address, publicBase), bytes.NewReader(chunk))
+			req := httptest.NewRequestWithContext(ctx, "PUT", "/public"+strings.TrimPrefix(address, publicBase), chunk)
+			req.ContentLength = length
 
 			req.Header.Set("Content-Type", "application/octet-stream")
 			w := httptest.NewRecorder()
@@ -132,10 +139,11 @@ func (a *api) aiPrepare(ctx context.Context, m *http.ServeMux, owner string, c a
 				return nil, ai.ErrQuery
 			}
 		} else if cfg.R2 != nil && strings.HasPrefix(address, "https://") {
-			req, e := http.NewRequestWithContext(ctx, "PUT", address, bytes.NewReader(chunk))
+			req, e := http.NewRequestWithContext(ctx, "PUT", address, chunk)
 			if e != nil {
 				return nil, e
 			}
+			req.ContentLength = length
 			res, e := http.DefaultTransport.RoundTrip(req)
 			if e != nil {
 				return nil, e

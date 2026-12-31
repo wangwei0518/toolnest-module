@@ -1,5 +1,10 @@
 [
-  {
+  {"name":"compare_companies","scope":"subvoyage.analytics.read","description":"比较授权部队同期收益，缺报不按零计算","handler":"compare_companies_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"company","resource_keys":["company_ids"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/compare_companies.input.v2.json","output_schema":"ai/schemas/compare_companies.output.v2.json"},
+  {"name":"missing_days","scope":"subvoyage.gaps.read","description":"逐日列出未上报日期","handler":"missing_days_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"company","resource_keys":["company_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/missing_days.input.v2.json","output_schema":"ai/schemas/missing_days.output.v2.json"},
+  {"name":"item_contribution","scope":"subvoyage.items.read","description":"汇总已上报物品数量与已知估值，标注缺价","handler":"item_contribution_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"company","resource_keys":["company_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/item_contribution.input.v2.json","output_schema":"ai/schemas/item_contribution.output.v2.json"},
+  {"name":"notification_preview","scope":"subvoyage.notifications.read","description":"仅使用样例预览全站部队通知","handler":"notification_preview_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/notification_preview.input.v2.json","output_schema":"ai/schemas/notification_preview.output.v2.json"},
+  {"name":"notification_update","scope":"subvoyage.notifications.write","description":"调整全站潜航通知开关，不发送测试消息","handler":"notification_update_v2","contract_version":2,"effect":"write","risk_floor":"L4","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/notification_update.input.v2.json","output_schema":"ai/schemas/notification_update.output.v2.json"},
+{
     "name": "companies",
     "contract_version": 1,
     "handler": "companies_v1",

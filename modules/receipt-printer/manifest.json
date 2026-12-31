@@ -2,14 +2,14 @@
   "platform": "toolnest-react-backend",
   "manifest_version": 1,
   "ai": {
-    "schema_version": 1,
-    "min_host_ai_api": 1,
+    "schema_version": 2,
+    "min_host_ai_api": 2,
     "tools": "ai/tools.json",
     "skills": ["ai/skills/toolnest-receipt-compose"]
   },
   "id": "receipt-printer",
   "name": "小票打印机",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "随机生成小票，体验出纸、撕票与票堆翻阅。",
   "author": "ToolNest",
   "icon": "task",

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"project_id":{"type":"string","minLength":1,"maxLength":128},"task_id":{"type":"string","minLength":1,"maxLength":128},"idempotency_key":{"type":"string","minLength":1,"maxLength":128}},"required":["project_id","task_id","idempotency_key"],"additionalProperties":false}

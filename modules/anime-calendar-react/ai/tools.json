@@ -1,5 +1,12 @@
 [
-  {
+  {"name":"detail","scope":"anime.details.read","description":"查询缓存中的番剧详情","handler":"detail_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"shared","resource_keys":["item_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/detail.input.v2.json","output_schema":"ai/schemas/detail.output.v2.json"},
+  {"name":"season","scope":"anime.seasons.read","description":"搜索季度缓存，不触发刷新","handler":"season_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/season.input.v2.json","output_schema":"ai/schemas/season.output.v2.json"},
+  {"name":"season_stats","scope":"anime.statistics.read","description":"按季度统计追番、忽略和播出分布","handler":"season_stats_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/season_stats.input.v2.json","output_schema":"ai/schemas/season_stats.output.v2.json"},
+  {"name":"refresh","scope":"anime.catalog.refresh","description":"强制刷新指定季度共享缓存","handler":"refresh_v2","contract_version":2,"effect":"write","risk_floor":"L4","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/refresh.input.v2.json","output_schema":"ai/schemas/refresh.output.v2.json"},
+  {"name":"refresh_long","scope":"anime.long.refresh","description":"更新全站长篇动画缓存","handler":"refresh_long_v2","contract_version":2,"effect":"write","risk_floor":"L4","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/refresh_long.input.v2.json","output_schema":"ai/schemas/refresh_long.output.v2.json"},
+  {"name":"notification_preview","scope":"anime.notifications.read","description":"查看全站动画提醒状态，不发送","handler":"notification_preview_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/notification_preview.input.v2.json","output_schema":"ai/schemas/notification_preview.output.v2.json"},
+  {"name":"notification_update","scope":"anime.notifications.write","description":"切换全站动画提醒，不立即发送","handler":"notification_update_v2","contract_version":2,"effect":"write","risk_floor":"L4","resource_type":"shared","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/notification_update.input.v2.json","output_schema":"ai/schemas/notification_update.output.v2.json"},
+{
     "name": "list",
     "description": "筛选当前季度的共享缓存",
     "handler": "list_v1",

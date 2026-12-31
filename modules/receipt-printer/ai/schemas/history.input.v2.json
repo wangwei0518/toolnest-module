@@ -1,0 +1,1 @@
+{"type":"object","properties":{"offset":{"type":"integer","minimum":0,"maximum":100000}},"required":[],"additionalProperties":false}

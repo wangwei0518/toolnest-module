@@ -2,14 +2,14 @@
   "platform": "toolnest-react-backend",
   "manifest_version": 1,
   "ai": {
-    "schema_version": 1,
-    "min_host_ai_api": 1,
+    "schema_version": 2,
+    "min_host_ai_api": 2,
     "tools": "ai/tools.json",
     "skills": ["ai/skills/toolnest-transfer"]
   },
   "id": "temporary-transfer",
   "name": "文件邮局",
-  "version": "0.1.29",
+  "version": "0.1.31",
   "description": "跨设备临时文件与文字投递",
   "author": "ToolNest",
   "icon": "box",

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"company_ids":{"type":"array","items":{"type":"string","minLength":1,"maxLength":128}},"from":{"type":"string","minLength":1,"maxLength":128},"to":{"type":"string","minLength":1,"maxLength":128}},"required":["company_ids","from","to"],"additionalProperties":false}

@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"fmt"
 	"github.com/wangwei0518/toolnest-module/sdk/ai"
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -31,7 +32,9 @@ func (s *store) registerAI(m *http.ServeMux, token string) {
 			sendError(w, err)
 		}
 	})
+	ai.Actions(m, token, wallpaperActions, s.aiBatch)
 	ai.Business(m, token, "wallpaper.read", "wallpaper.write", []string{"list", "get", "job_get"}, s.aiRead, s.aiRender)
+	ai.RegisterUpload(m, token, "wallpaper.create", func() int64 { return 16 << 20 }, s.aiRender)
 }
 
 var assetSecret = []byte(rand.Text())
@@ -98,6 +101,13 @@ func (s *store) aiRender(_ context.Context, owner string, c ai.Command) (ai.Resu
 	form := upload{invocation: c.Invocation}
 	var lines []string
 	if c.Ref != "" {
+		if c.Stream != nil {
+			data, err := io.ReadAll(io.LimitReader(c.Stream, (16<<20)+1))
+			if err != nil || int64(len(data)) != c.Size || len(data) > 16<<20 {
+				return nil, ai.ErrQuery
+			}
+			c.Data = data
+		}
 		info, e := inspectImage(c.Data)
 		if e != nil || info.format != "jpg" && info.format != "png" || info.width*info.height > 16000000 || strings.TrimSpace(c.Title) == "" || strings.ContainsAny(c.Title, "/\\\r\n") || len(c.Title) > 80 {
 			return nil, ai.ErrQuery

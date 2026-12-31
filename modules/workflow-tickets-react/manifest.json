@@ -4,13 +4,13 @@
   "id": "workflow-tickets-react",
   "ai": {
     "workflow_rules": 1,
-    "schema_version": 1,
-    "min_host_ai_api": 1,
+    "schema_version": 2,
+    "min_host_ai_api": 2,
     "tools": "ai/tools.json",
-    "skills": ["ai/skills/toolnest-ticket-diagnosis", "ai/skills/toolnest-workflow-design", "ai/skills/toolnest-ticket-create"]
+    "skills": ["ai/skills/toolnest-ticket-diagnosis", "ai/skills/toolnest-workflow-design", "ai/skills/toolnest-ticket-create", "ai/skills/toolnest-workflow-actions"]
   },
   "name": "工单模板",
-  "version": "0.1.152",
+  "version": "0.1.153",
   "description": "工作流工单与项目协作",
   "author": "ToolNest",
   "icon": "box",

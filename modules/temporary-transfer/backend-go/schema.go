@@ -1,6 +1,7 @@
 package main
 
-const schema = `CREATE TABLE IF NOT EXISTS ai_transfers (
+const schema = `CREATE TABLE IF NOT EXISTS ai_delivery_receipts(invocation TEXT PRIMARY KEY,identity TEXT NOT NULL,transfer_id TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS ai_transfers (
  transfer_id TEXT PRIMARY KEY REFERENCES transfers(id) ON DELETE CASCADE, file_id TEXT NOT NULL, digest TEXT NOT NULL,
  prepared TEXT NOT NULL UNIQUE, published TEXT UNIQUE
  );

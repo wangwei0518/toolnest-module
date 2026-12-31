@@ -1,0 +1,1 @@
+{"type":"object","properties":{"wallpaper_id":{"type":"string","minLength":1,"maxLength":128},"revision":{"type":"string","minLength":1,"maxLength":128},"part":{"type":"integer","minimum":0,"maximum":1000000}},"required":["wallpaper_id","revision","part"],"additionalProperties":false}

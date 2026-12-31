@@ -1,0 +1,1 @@
+{"type":"object","properties":{"flow_id":{"type":"string","minLength":1,"maxLength":128},"base_id":{"type":"string","minLength":1,"maxLength":128},"target_id":{"type":"string","minLength":1,"maxLength":128}},"required":["flow_id","base_id","target_id"],"additionalProperties":false}

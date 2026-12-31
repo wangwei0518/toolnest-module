@@ -1,0 +1,1 @@
+{"type":"object","properties":{"item_id":{"type":"string","minLength":1,"maxLength":128}},"required":["item_id"],"additionalProperties":false}

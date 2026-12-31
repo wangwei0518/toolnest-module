@@ -31,6 +31,7 @@ func main() {
 	}
 	m := http.NewServeMux()
 	ai.Register(m, token, id+".read", map[string]ai.Handler{"items_v1": ai.Bind(items)})
+	ai.RegisterReadsV2(m, token, map[string]map[string]ai.Handler{id + ".read": {"items_page_v2": ai.Bind(itemsPage)}})
 	m.HandleFunc("GET /health/ready", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(ai.Result{"ready": true, "module_id": id, "release_id": os.Getenv("TOOLNEST_PLUGIN_RELEASE_ID")})
@@ -50,4 +51,23 @@ func main() {
 	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		panic(err)
 	}
+}
+
+type pageQuery struct {
+	query
+	Limit  int    `json:"limit"`
+	Cursor string `json:"cursor"`
+}
+
+func itemsPage(ctx context.Context, r ai.Reader, q pageQuery) (ai.Result, error) {
+	if q.Limit < 1 || q.Limit > 100 || q.Cursor != "" {
+		return nil, ai.ErrQuery
+	}
+	out, err := items(ctx, r, q.query)
+	if err != nil {
+		return nil, err
+	}
+	out["next_cursor"] = nil
+	out["as_of"] = time.Now().UTC().Format(time.RFC3339)
+	return out, nil
 }

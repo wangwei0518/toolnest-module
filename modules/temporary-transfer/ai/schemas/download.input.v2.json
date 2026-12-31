@@ -1,0 +1,1 @@
+{"type":"object","properties":{"transfer_id":{"type":"string","minLength":1,"maxLength":128},"file_id":{"type":"string","minLength":1,"maxLength":128},"part":{"type":"integer","minimum":0,"maximum":1000000}},"required":["transfer_id","file_id","part"],"additionalProperties":false}

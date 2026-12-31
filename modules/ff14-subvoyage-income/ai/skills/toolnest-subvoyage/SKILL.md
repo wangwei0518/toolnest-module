@@ -11,3 +11,5 @@ description: 通过 ToolNest MCP 查询 FF14 潜艇收益日报、月度汇总�
 4. 列出每期 reported_days / days、missing_dates、known_total_gil 及仅按上报日计算的 average_reported_gil。明确区分已报零值和无报告。无上报日时平均值不可用。unfinished_date 标为暂计。仅当 comparable 为真时解释差额，基期为零不报百分比。
 
 例如前期上报两天，本期仅一天有数据，列出缺失日期，不补零、不推断实际下跌。跨部队同样只在各期 complete 均为真时比较。不得替用户补报或更改设置。
+
+跨部队对比先用 subvoyage_companies 核对 ID，再用 subvoyage_compare_companies 查询同一时间段。按 subvoyage_missing_days 标注缺报，以 subvoyage_item_contribution 归纳已知估值。未上报和缺价均不可按零补齐。共享通知变更前先用 subvoyage_notification_preview 查看样例，仅在用户明确确认全站影响后，提交同一 revision 的 subvoyage_notification_update，等待人工审批。

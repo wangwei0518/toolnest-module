@@ -1,0 +1,1 @@
+{"type":"object","properties":{"export_id":{"type":"string","minLength":1,"maxLength":128},"part":{"type":"integer","minimum":0,"maximum":1000000}},"required":["export_id","part"],"additionalProperties":false}

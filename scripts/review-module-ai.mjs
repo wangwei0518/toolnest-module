@@ -19,11 +19,11 @@ function inspect(dir) {
     for (const key of [...files.keys()].sort()) digest.update(JSON.stringify([key,createHash('sha256').update(files.get(key)).digest('hex')]))
     if (!files.size) return
     for (const tool of JSON.parse(files.get('ai/tools.json'))) {
-      tools[tool.name] = {...tool, output_schema: JSON.parse(files.get(tool.output_schema))}
+      tools[tool.name] = {...tool, input_schema:tool.contract_version === 2 ? JSON.parse(files.get(tool.input_schema)) : tool.input_schema, output_schema: JSON.parse(files.get(tool.output_schema))}
     }
   })
   const { id, version, runtime, permissions, capabilities, author } = manifest
-  return {id, version, author, runtime, permissions, capabilities, tools, skills, declaration_sha256:digest.digest('hex')}
+  return {id, version, author, runtime, permissions, capabilities, host_ai_api:manifest.ai?.min_host_ai_api ?? 1, tools, skills, declaration_sha256:digest.digest('hex')}
 }
 export function review(dir, previous) {
   const current = inspect(dir)

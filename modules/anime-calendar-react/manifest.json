@@ -2,14 +2,14 @@
   "platform": "toolnest-react-backend",
   "manifest_version": 1,
   "ai": {
-    "schema_version": 1,
-    "min_host_ai_api": 1,
+    "schema_version": 2,
+    "min_host_ai_api": 2,
     "tools": "ai/tools.json",
     "skills": ["ai/skills/toolnest-anime"]
   },
   "id": "anime-calendar-react",
   "name": "新番日历",
-  "version": "0.1.66",
+  "version": "0.1.67",
   "description": "按档期与星期浏览新番，管理关注、缓存与通知。",
   "author": "ToolNest",
   "icon": "calendar",

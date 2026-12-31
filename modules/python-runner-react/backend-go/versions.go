@@ -60,6 +60,9 @@ func (s *projectService) impact(ctx context.Context, id string, entries []string
 func (s *projectService) update(ctx context.Context, id string, upload archiveUpload) (map[string]any, error) {
 	s.mutations.Lock()
 	defer s.mutations.Unlock()
+	return s.updateLocked(ctx,id,upload)
+}
+func(s *projectService)updateLocked(ctx context.Context,id string,upload archiveUpload)(map[string]any,error){
 	current, err := s.get(ctx, id)
 	if err != nil {
 		return nil, err
@@ -139,6 +142,9 @@ func (s *projectService) update(ctx context.Context, id string, upload archiveUp
 func (s *projectService) rollback(ctx context.Context, id string, confirmed bool) (map[string]any, error) {
 	s.mutations.Lock()
 	defer s.mutations.Unlock()
+	return s.rollbackLocked(ctx,id,confirmed)
+}
+func(s *projectService)rollbackLocked(ctx context.Context,id string,confirmed bool)(map[string]any,error){
 	current, err := s.get(ctx, id)
 	if err != nil {
 		return nil, err

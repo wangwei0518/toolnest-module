@@ -1,5 +1,9 @@
 [
-  {
+  {"name":"history","scope":"receipt.history.read","description":"查看个人小票草稿历史","handler":"history_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"receipt","resource_keys":[],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/history.input.v2.json","output_schema":"ai/schemas/history.output.v2.json"},
+  {"name":"draft_get","scope":"receipt.drafts.read","description":"核对本人小票金额和明细","handler":"draft_get_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"receipt","resource_keys":["draft_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/draft_get.input.v2.json","output_schema":"ai/schemas/draft_get.output.v2.json"},
+  {"name":"export_png","scope":"receipt.export","description":"渲染个人小票 PNG，金额按分核算，不发送","handler":"export_png_v2","contract_version":2,"effect":"write","risk_floor":"L3","resource_type":"receipt","resource_keys":["draft_id"],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/export_png.input.v2.json","output_schema":"ai/schemas/export_png.output.v2.json"},
+  {"name":"download","scope":"receipt.export.read","description":"分块读取本人已导出的 PNG","handler":"download_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"receipt","resource_keys":["export_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/download.input.v2.json","output_schema":"ai/schemas/download.output.v2.json"},
+{
     "name": "validate",
     "description": "校验小票 v1，币种仅 CNY，单价用整数分。返回复算金额，不保存、不打印。",
     "handler": "validate_v1",

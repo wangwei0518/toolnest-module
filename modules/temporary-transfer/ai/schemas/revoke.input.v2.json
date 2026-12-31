@@ -1,0 +1,1 @@
+{"type":"object","properties":{"transfer_id":{"type":"string","minLength":1,"maxLength":128},"idempotency_key":{"type":"string","minLength":1,"maxLength":128}},"required":["transfer_id","idempotency_key"],"additionalProperties":false}

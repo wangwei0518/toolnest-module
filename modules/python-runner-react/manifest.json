@@ -3,14 +3,14 @@
   "python_environment_recovery": true,
   "manifest_version": 1,
   "ai": {
-    "schema_version": 1,
-    "min_host_ai_api": 1,
+    "schema_version": 2,
+    "min_host_ai_api": 2,
     "tools": "ai/tools.json",
     "skills": ["ai/skills/toolnest-python"]
   },
   "id": "python-runner",
   "name": "Python 工具",
-  "version": "2.0.34",
+  "version": "2.0.35",
   "description": "本地 Python 项目运行、调度和环境管理。",
   "author": "ToolNest",
   "icon": "code",

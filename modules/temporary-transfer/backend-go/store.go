@@ -284,6 +284,9 @@ func randomBytes(n int) ([]byte, error) {
 }
 
 func (s *transferStore) create(ctx context.Context, owner, title, kind string, content *string, expires int64, maxGrants *int64, quota int64) (map[string]any, error) {
+	return s.createWithReceipt(ctx, owner, title, kind, content, expires, maxGrants, quota, nil)
+}
+func (s *transferStore) createWithReceipt(ctx context.Context, owner, title, kind string, content *string, expires int64, maxGrants *int64, quota int64, receipt func(*sql.Tx, string) error) (map[string]any, error) {
 	key, err := randomBytes(24)
 	if err != nil {
 		return nil, err
@@ -330,6 +333,9 @@ func (s *transferStore) create(ctx context.Context, owner, title, kind string, c
 		_, err = tx.ExecContext(ctx, `INSERT INTO transfers
             (id,owner_id,title,text_content,code_salt,code_hash,created_at,expires_at,max_grants,state,content_kind,size_bytes,pickup_hash,pickup_counter)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, id, owner, title, content, salt, hex.EncodeToString(pinBytes), created, expires, maxGrants, state, kind, size, hash, counter)
+		if err == nil && receipt != nil {
+			return receipt(tx, id)
+		}
 		return err
 	})
 	if err != nil {

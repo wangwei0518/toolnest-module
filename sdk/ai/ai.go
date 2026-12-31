@@ -1,4 +1,4 @@
-// Package ai provides the private ToolNest AI API v1.
+// Package ai provides the private ToolNest AI APIs.
 package ai
 
 import (
@@ -16,6 +16,8 @@ import (
 )
 
 const Path = "/_toolnest/ai/v1/invoke"
+const ReadPathV2 = "/_toolnest/ai/v2/read"
+const ActionPathV2 = "/_toolnest/ai/v2/action"
 
 var ErrQuery = errors.New("invalid or unavailable")
 
@@ -70,8 +72,23 @@ func Register(mux *http.ServeMux, internal, scope string, handlers map[string]Ha
 }
 
 func RegisterScopes(mux *http.ServeMux, internal string, scopes map[string]map[string]Handler) {
+	registerRPC(mux, internal, Path, 1, scopes)
+}
+
+// RegisterReadsV2 has no execution or approval endpoint. Keep state-changing
+// handlers on their dedicated routes.
+func RegisterReadsV2(mux *http.ServeMux, internal string, scopes map[string]map[string]Handler) {
+	registerRPC(mux, internal, ReadPathV2, 2, scopes)
+}
+
+// Only the host can request an approved execution or look up its receipt.
+func RegisterActionsV2(mux *http.ServeMux, internal string, scopes map[string]map[string]Handler) {
+	registerRPC(mux, internal, ActionPathV2, 2, scopes)
+}
+
+func registerRPC(mux *http.ServeMux, internal, path string, version int, scopes map[string]map[string]Handler) {
 	secret, release := os.Getenv("TOOLNEST_PLUGIN_AI_TOKEN"), os.Getenv("TOOLNEST_PLUGIN_RELEASE_ID")
-	mux.HandleFunc("POST "+Path, func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST "+path, func(w http.ResponseWriter, r *http.Request) {
 		if !matches(r.Header, "X-Toolnest-Internal-Token", internal) || !matches(r.Header, "X-Toolnest-AI-Token", secret) {
 			w.WriteHeader(401)
 			return
@@ -83,7 +100,7 @@ func RegisterScopes(mux *http.ServeMux, internal string, scopes map[string]map[s
 		}
 		if decode(http.MaxBytesReader(w, r.Body, limit), &c) != nil || c.Actor.ID < 1 || !c.Actor.Admin ||
 			!matches(r.Header, "X-Toolnest-User-Id", strconv.FormatInt(c.Actor.ID, 10)) || !matches(r.Header, "X-Toolnest-User-Is-Admin", "true") ||
-			c.Request == "" || c.Version != 1 || release == "" || c.Release != release ||
+			c.Request == "" || c.Version != version || release == "" || c.Release != release ||
 			len(c.IDs) == 0 || len(c.IDs) > 100 || slices.Contains(c.IDs, "") || scopes[c.Scope][c.Handler] == nil {
 			w.WriteHeader(403)
 			return

@@ -3,13 +3,13 @@
   "manifest_version": 1,
   "id": "ff14-subvoyage-income",
   "ai": {
-    "schema_version": 1,
-    "min_host_ai_api": 1,
+    "schema_version": 2,
+    "min_host_ai_api": 2,
     "tools": "ai/tools.json",
     "skills": ["ai/skills/toolnest-subvoyage"]
   },
   "name": "潜航控制台",
-  "version": "0.1.32",
+  "version": "0.1.33",
   "description": "最终幻想14部队潜水艇收益、返航与道具分析",
   "author": "ToolNest",
   "icon": "box",

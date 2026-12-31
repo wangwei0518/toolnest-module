@@ -17,6 +17,7 @@ func (r markReceipt) result() ai.Result {
 	return ai.Result{"status": "succeeded", "ids": r.IDs, "mark": r.Mark}
 }
 func (s *service) registerAI(m *http.ServeMux, token string) {
+	ai.Actions(m, token, calendarActions, s.calendarAction)
 	ai.Business(m, token, "anime.read", "anime.marks.write", []string{"list", "today", "weekly"}, s.aiRead, s.aiMarks)
 }
 func (s *service) aiRead(_ context.Context, _, name string, q ai.Query) (ai.Result, error) {

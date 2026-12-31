@@ -13,6 +13,7 @@ import (
 
 // Notification rows share the report database so a committed snapshot and its pending work recover together.
 const noticeSchema = `
+CREATE TABLE IF NOT EXISTS ai_notice_receipts (invocation TEXT PRIMARY KEY, identity TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS notification_settings (
  id INTEGER PRIMARY KEY CHECK(id=1), settings BLOB NOT NULL
 );
@@ -49,6 +50,12 @@ func (s *store) updateNoticeSettings(ctx context.Context, next noticeSettings, n
 		return err
 	}
 	defer tx.Rollback()
+	if err = writeNoticeSettings(ctx, tx, next, now); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+func writeNoticeSettings(ctx context.Context, tx *sql.Tx, next noticeSettings, now time.Time) error {
 	before, err := readNoticeSettings(ctx, tx)
 	if err != nil {
 		return err
@@ -76,7 +83,7 @@ func (s *store) updateNoticeSettings(ctx context.Context, next noticeSettings, n
 			return err
 		}
 	}
-	return tx.Commit()
+	return nil
 }
 
 func seedNoticeVoyages(ctx context.Context, tx *sql.Tx, now time.Time) error {

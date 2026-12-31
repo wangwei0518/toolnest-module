@@ -90,6 +90,7 @@ func run(ctx context.Context, c config) error {
 		active: make(map[string]*persistentProcess), restarts: make(map[string]*time.Timer),
 	}
 	registerPersistentRoutes(routes, persistent)
+	schedules.registerProjectAI(routes,c.token,persistent)
 	registerStorageRoutes(routes, projects, persistent)
 	persistentContext, cancelPersistent := context.WithCancel(ctx)
 	defer cancelPersistent()

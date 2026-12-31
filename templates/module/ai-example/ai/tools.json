@@ -1,5 +1,24 @@
 [
   {
+    "name": "items_page",
+    "contract_version": 2,
+    "handler": "items_page_v2",
+    "description": "分页查询授权项目中的条目",
+    "scope": "{{MODULE_ID}}.read",
+    "resource_type": "item",
+    "resource_keys": [
+      "resource_id"
+    ],
+    "effect": "read",
+    "risk_floor": "L1",
+    "operations": [
+      "read"
+    ],
+    "input_schema": "ai/schemas/items_page.input.v2.json",
+    "output_schema": "ai/schemas/items_page.output.v2.json",
+    "idempotent": true
+  },
+  {
     "name": "items",
     "contract_version": 1,
     "handler": "items_v1",

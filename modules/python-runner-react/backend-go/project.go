@@ -138,6 +138,9 @@ func (s *projectService) prepareExecution(ctx context.Context, input executionIn
 	if err := copyProject(root, workspace); err != nil {
 		return preparedExecution{}, err
 	}
+	if g,ok:=ctx.Value(approvedProject{}).(approvedRun);ok{
+		if e:=g.verify(ctx,s,p,workspace);e!=nil{return preparedExecution{},e}
+	}
 	file, err := os.Open(filepath.Join(workspace, filepath.FromSlash(entry)))
 	if err != nil {
 		return preparedExecution{}, err

@@ -74,6 +74,7 @@ func owner(r ai.Reader) string {
 var draftID = regexp.MustCompile("^[0-9a-f]{64}$")
 
 func registerReceipts(m *http.ServeMux, token, dir string) {
+	registerExports(m, token, dir)
 	ai.RegisterScopes(m, token, map[string]map[string]ai.Handler{
 		"receipt.read": {"validate_v1": ai.Bind(func(_ context.Context, r ai.Reader, v receipt) (ai.Result, error) {
 			if owner(r) == "" {

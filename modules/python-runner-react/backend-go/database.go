@@ -61,6 +61,8 @@ func migrateDatabase(ctx context.Context, pool *pgxpool.Pool, schema string) err
 		)`); err != nil {
 			return err
 		}
+		if _,err:=tx.Exec(ctx,`CREATE TABLE IF NOT EXISTS pr_ai_receipts(
+ invocation text PRIMARY KEY, identity text NOT NULL, result jsonb, created_at timestamptz NOT NULL DEFAULT now())`);err!=nil{return err}
 		var applied bool
 		if err := tx.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pr_schema_migrations WHERE version = $1)", initialVersion).Scan(&applied); err != nil {
 			return err

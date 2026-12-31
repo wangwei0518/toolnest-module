@@ -1,4 +1,25 @@
 [
+  {"name":"export_part","scope":"wallpaper.export.read","description":"分块读取本人已完成壁纸的成品","handler":"export_part_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"wallpaper","resource_keys":["wallpaper_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/export_part.input.v2.json","output_schema":"ai/schemas/export_part.output.v2.json"},
+  {"name":"batch_crop","scope":"wallpaper.batch.crop","description":"按同一归一化矩形批量裁剪本人静态壁纸","handler":"batch_crop_v2","contract_version":2,"effect":"write","risk_floor":"L3","resource_type":"wallpaper","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/batch_crop.input.v2.json","output_schema":"ai/schemas/batch_crop.output.v2.json"},
+{
+    "name": "upload",
+    "contract_version": 2,
+    "handler": "upload_v2",
+    "description": "直接上传本人 JPEG 或 PNG 创建壁纸",
+    "scope": "wallpaper.create",
+    "resource_type": "wallpaper",
+    "resource_keys": [],
+    "effect": "upload",
+    "risk_floor": "L2",
+    "operations": [
+      "plan",
+      "execute",
+      "receipt"
+    ],
+    "input_schema": "ai/schemas/upload.input.v2.json",
+    "output_schema": "ai/schemas/upload.output.v2.json",
+    "idempotent": true
+  },
   {
     "name": "list",
     "description": "列出自己的壁纸",

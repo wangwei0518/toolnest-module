@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
+	"io"
 	"net/http"
 	"strconv"
 	"time"
@@ -14,7 +15,9 @@ type Query struct {
 	Offset      int
 }
 type Command struct {
-	Expected                         string `json:"expected_revision"`
+	Ticket, Node, Field              string    `json:"-"`
+	Stream                           io.Reader `json:"-"`
+	Expected                         string    `json:"expected_revision"`
 	Operation, Revision, Title, Mark string
 	IDs                              []string
 	Target                           string `json:"workflow_id"`

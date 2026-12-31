@@ -1,4 +1,28 @@
 [
+  {"name":"files","scope":"transfer.files.read","description":"列出本人投递的文件与进度","handler":"files_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"transfer","resource_keys":["transfer_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/files.input.v2.json","output_schema":"ai/schemas/files.output.v2.json"},
+  {"name":"download","scope":"transfer.download.read","description":"分块读取本人有效投递的文件内容","handler":"download_v2","contract_version":2,"effect":"read","risk_floor":"L1","resource_type":"transfer","resource_keys":["transfer_id","file_id"],"idempotent":true,"operations":["read"],"input_schema":"ai/schemas/download.input.v2.json","output_schema":"ai/schemas/download.output.v2.json"},
+  {"name":"merge","scope":"transfer.drafts.merge","description":"将本人的多个未发布投递合并到首个草稿","handler":"merge_v2","contract_version":2,"effect":"write","risk_floor":"L3","resource_type":"transfer","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/merge.input.v2.json","output_schema":"ai/schemas/merge.output.v2.json"},
+  {"name":"revoke","scope":"transfer.revoke","description":"撤销本人投递并按模块策略清理","handler":"revoke_v2","contract_version":2,"effect":"write","risk_floor":"L4","resource_type":"transfer","resource_keys":["transfer_id"],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/revoke.input.v2.json","output_schema":"ai/schemas/revoke.output.v2.json"},
+  {"name":"text","scope":"transfer.text.create","description":"限时限次发布文本，不返回提取码","handler":"text_v2","contract_version":2,"effect":"write","risk_floor":"L3","resource_type":"transfer","resource_keys":[],"idempotent":true,"operations":["plan","execute","receipt"],"input_schema":"ai/schemas/text.input.v2.json","output_schema":"ai/schemas/text.output.v2.json"},
+{
+    "name": "upload",
+    "contract_version": 2,
+    "handler": "upload_v2",
+    "description": "直接上传文件到本人投递草稿，发布需另行授权",
+    "scope": "transfer.drafts.create",
+    "resource_type": "draft",
+    "resource_keys": [],
+    "effect": "upload",
+    "risk_floor": "L2",
+    "operations": [
+      "plan",
+      "execute",
+      "receipt"
+    ],
+    "input_schema": "ai/schemas/upload.input.v2.json",
+    "output_schema": "ai/schemas/upload.output.v2.json",
+    "idempotent": true
+  },
   {
     "name": "list",
     "description": "列出自己的投递摘要",

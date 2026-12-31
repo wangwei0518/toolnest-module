@@ -140,7 +140,7 @@ type aiReader struct{ ai.Reader }
 var errAIQuery = ai.ErrQuery
 var resourceKey = regexp.MustCompile("^[A-Za-z0-9_-]{1,128}$")
 
-func registerAI(mux *http.ServeMux, token string, store stateRepository) {
+func registerAI(mux *http.ServeMux, token string, store stateRepository, dataDir string) {
 	scopes := map[string]map[string]ai.Handler{"workflow.tickets.read": {
 		"projects_v1": ai.Bind(func(ctx context.Context, r ai.Reader, args struct{}) (ai.Result, error) {
 			return (aiReader{r}).list(ctx, args)
@@ -156,6 +156,8 @@ func registerAI(mux *http.ServeMux, token string, store stateRepository) {
 		}),
 	}}
 	if repo, ok := store.(*repository); ok {
+		repo.registerV2(mux, token)
+		repo.registerAttachment(mux, token, dataDir)
 		scopes["workflow.tickets.create"] = map[string]ai.Handler{"ticket_create_v1": ai.Bind(repo.workflowAI)}
 		for _, scope := range []string{"workflow.draft.write", "workflow.publish"} {
 			scopes[scope] = map[string]ai.Handler{"workflow_rules_v1": ai.Bind(repo.workflowAI)}

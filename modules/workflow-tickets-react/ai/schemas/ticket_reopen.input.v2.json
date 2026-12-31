@@ -1,0 +1,1 @@
+{"type":"object","properties":{"project_id":{"type":"string","minLength":1,"maxLength":128},"ticket_id":{"type":"string","minLength":1,"maxLength":128},"revision":{"type":"string","minLength":1,"maxLength":128},"idempotency_key":{"type":"string","minLength":1,"maxLength":128}},"required":["project_id","ticket_id","revision","idempotency_key"],"additionalProperties":false}
