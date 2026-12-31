@@ -79,7 +79,11 @@ func (a *api) aiPrepare(ctx context.Context, m *http.ServeMux, owner string, c a
 	if cfg.R2 != nil {
 		backend = "R2"
 	}
-	if out := c.Check(c.Preview([]string{"暂存投递 · " + c.Title, fmt.Sprintf("%s · %s · %d B", backend, c.Name, c.Size), "SHA-256 " + c.Digest, fmt.Sprintf("自创建起 %d 分钟 · 最多发放 %d 次授权", c.Minutes, c.Grants)})); out != nil {
+	title := "暂存投递 · "
+	if c.Publish {
+		title = "上传并发布投递 · "
+	}
+	if out := c.Check(c.Preview([]string{title + c.Title, fmt.Sprintf("%s · %s · %d B", backend, c.Name, c.Size), "SHA-256 " + c.Digest, fmt.Sprintf("自创建起 %d 分钟 · 最多发放 %d 次授权", c.Minutes, c.Grants)})); out != nil {
 		return out, nil
 	}
 	// Reuse the owner endpoints in-process. Signed URLs and pickup credentials stay inside this module.
@@ -159,7 +163,27 @@ func (a *api) aiPrepare(ctx context.Context, m *http.ServeMux, owner string, c a
 	if _, e = post(base+"/complete", ai.Result{}); e != nil {
 		return nil, e
 	}
-	_, e = a.store.db.ExecContext(ctx, "INSERT INTO ai_transfers(transfer_id,file_id,digest,prepared) VALUES(?,?,?,?)", id, fileID, c.Digest, c.Invocation)
+	e = a.store.transaction(ctx, func(tx *sql.Tx) error {
+		var published any
+		if c.Publish {
+			if time.Now().Unix() >= c.Deadline {
+				return ai.ErrQuery
+			}
+			ok, err := changed(ctx, tx, `UPDATE transfers SET state='ready' WHERE id=? AND owner_id=?
+				AND state='uploading' AND revoked_at IS NULL AND expires_at>?
+				AND EXISTS(SELECT 1 FROM files WHERE transfer_id=? AND id=? AND state='ready')
+				AND NOT EXISTS(SELECT 1 FROM files WHERE transfer_id=? AND (id<>? OR state<>'ready'))`, id, owner, nowMS(), id, fileID, id, fileID)
+			if err != nil {
+				return err
+			}
+			if !ok {
+				return ai.ErrQuery
+			}
+			published = c.Invocation
+		}
+		_, err := tx.ExecContext(ctx, "INSERT INTO ai_transfers(transfer_id,file_id,digest,prepared,published) VALUES(?,?,?,?,?)", id, fileID, c.Digest, c.Invocation, published)
+		return err
+	})
 	done = e == nil
 	return transferReceipt(id), e
 }

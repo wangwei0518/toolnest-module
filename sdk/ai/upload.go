@@ -20,6 +20,7 @@ const UploadPath = "/_toolnest/ai/v2/upload"
 // Upload metadata travels separately from the body. Neither filenames nor
 // client-supplied paths are ever used for staging.
 type Upload struct {
+	Publish    bool   `json:"publish,omitempty"`
 	Ticket     string `json:"ticket_id,omitempty"`
 	Node       string `json:"node_id,omitempty"`
 	Field      string `json:"field_id,omitempty"`
@@ -68,11 +69,12 @@ func RegisterUpload(mux *http.ServeMux, internal, scope string, limit func() int
 			w.WriteHeader(403)
 			return
 		}
-		if u.Plan == "" || u.Invocation == "" || u.Deadline <= time.Now().Unix() || u.Operation != "preview" && u.Operation != "execute" && u.Operation != "receipt" || u.Operation == "execute" && u.Revision == "" {
+		if u.Publish && scope != "transfer.drafts.create" || u.Plan == "" || u.Invocation == "" || u.Deadline <= time.Now().Unix() || u.Operation != "preview" && u.Operation != "execute" && u.Operation != "receipt" || u.Operation == "execute" && u.Revision == "" {
 			w.WriteHeader(422)
 			return
 		}
 		cmd := Command{Target: target, Ticket: u.Ticket, Node: u.Node, Field: u.Field, Expected: u.Expected, Ref: u.Plan, Plan: u.Plan, Invocation: u.Invocation, Operation: u.Operation, Revision: u.Revision, Deadline: u.Deadline, Title: u.Title, Minutes: u.Minutes, Grants: u.Grants, Name: u.Name, Size: u.Size, Digest: u.Digest}
+		cmd.Publish = u.Publish
 		if u.Operation != "receipt" {
 			if _, err := hex.DecodeString(u.Digest); len(u.Digest) != 64 || err != nil || u.Size < 1 || u.Size > limit() || strings.TrimSpace(u.Name) == "" || u.Name == "." || u.Name == ".." || len(u.Name) > 180 || strings.ContainsAny(u.Name, "/\\\r\n\x00") {
 				w.WriteHeader(422)

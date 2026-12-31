@@ -15,6 +15,7 @@ type Query struct {
 	Offset      int
 }
 type Command struct {
+	Publish                          bool      `json:"-"`
 	Ticket, Node, Field              string    `json:"-"`
 	Stream                           io.Reader `json:"-"`
 	Expected                         string    `json:"expected_revision"`

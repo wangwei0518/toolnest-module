@@ -1,10 +1,45 @@
 package main
 
 import (
+	"crypto/sha256"
+	"fmt"
 	"github.com/wangwei0518/toolnest-module/sdk/ai"
+	"net/http"
 	"testing"
 	"time"
 )
+
+func TestAIUploadAndPublishUseOnePlan(t *testing.T) {
+	a, _ := testAPI(t)
+	ctx := t.Context()
+	mux := a.handler().(*http.ServeMux)
+	c := ai.Command{
+		Publish: true, Operation: "preview", Title: "report", Target: "1", Invocation: "combined",
+		Name: "report.txt", Data: []byte("report"), Size: 6, Minutes: 60, Grants: 2,
+		Deadline: time.Now().Unix() + 60,
+	}
+	c.Digest = fmt.Sprintf("%x", sha256.Sum256(c.Data))
+	preview, err := a.aiPrepare(ctx, mux, "1", c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.Operation = "execute"
+	c.Revision = preview["revision"].(string)
+	c.Publish = false
+	if res, err := a.aiPrepare(ctx, mux, "1", c); err != nil || res["status"] != "revision_conflict" {
+		t.Fatal(res, err)
+	}
+	c.Publish = true
+	out, err := a.aiPrepare(ctx, mux, "1", c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var state, published string
+	err = a.store.db.QueryRowContext(ctx, `SELECT t.state,a.published FROM transfers t JOIN ai_transfers a ON a.transfer_id=t.id WHERE t.id=?`, out["transfer_id"]).Scan(&state, &published)
+	if err != nil || state != "ready" || published != c.Invocation {
+		t.Fatal(state, published, err)
+	}
+}
 
 func TestAIPublishRequiresExactCompletedFile(t *testing.T) {
 	a, _ := testAPI(t)

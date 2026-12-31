@@ -8,7 +8,7 @@
     "name": "upload",
     "contract_version": 2,
     "handler": "upload_v2",
-    "description": "直接上传文件到本人投递草稿，发布需另行授权",
+    "description": "上传文件。仅暂存用 intent=prepare；明确要求发布时用 intent=publish 一次提交上传和发布，须具备发布权限",
     "scope": "transfer.drafts.create",
     "resource_type": "draft",
     "resource_keys": [],
